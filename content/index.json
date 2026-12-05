@@ -1,0 +1,10 @@
+{
+ "cursos": {
+  "pampaul": { "nombre": "Pam&Paul", "unidades": [
+   { "id": "u01", "titulo": "Chewie's Week", "sub": "Me · Days · Weather · Chores · Free time", "emoji": "🐹" },
+   { "id": "u02", "titulo": "Around Town", "sub": "Shops · Directions · Food", "emoji": "🏪", "pronto": true },
+   { "id": "u03", "titulo": "Who took the seeds?", "sub": "Describing people · Clothes · Where is it?", "emoji": "🔍", "pronto": true },
+   { "id": "u04", "titulo": "Around the World", "sub": "Countries · Travel · Feelings", "emoji": "🌍", "pronto": true }
+  ]}
+ }
+}

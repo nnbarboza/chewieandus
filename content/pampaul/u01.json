@@ -1,0 +1,1172 @@
+{
+ "id": "u01",
+ "curso": "pampaul",
+ "titulo": "Chewie's Week",
+ "sub": "Me · Days · Weather · Chores · Free time",
+ "emoji": "🐹",
+ "dic": {
+  "hello": {
+   "en": "Hello!",
+   "es": "¡Hola!",
+   "img": "👋"
+  },
+  "name_q": {
+   "en": "What's your name?",
+   "es": "¿Cómo te llamas?",
+   "voz": "chewie"
+  },
+  "name_a": {
+   "en": "My name's Chewie.",
+   "es": "Me llamo Chewie."
+  },
+  "meet": {
+   "en": "Nice to meet you!",
+   "es": "¡Encantado de conocerte!",
+   "img": "🤝"
+  },
+  "age_q": {
+   "en": "How old are you?",
+   "es": "¿Cuántos años tienes?",
+   "voz": "chewie"
+  },
+  "age_a": {
+   "en": "I'm eight months old.",
+   "es": "Tengo ocho meses."
+  },
+  "from_q": {
+   "en": "Where do you come from?",
+   "es": "¿De dónde eres?",
+   "voz": "chewie"
+  },
+  "from_a": {
+   "en": "I'm a Syrian hamster. My family comes from Syria!",
+   "es": "Soy un hámster sirio. ¡Mi familia viene de Siria!"
+  },
+  "n1": {
+   "en": "one",
+   "es": "uno",
+   "img": "1",
+   "txt": true
+  },
+  "n2": {
+   "en": "two",
+   "es": "dos",
+   "img": "2",
+   "txt": true
+  },
+  "n3": {
+   "en": "three",
+   "es": "tres",
+   "img": "3",
+   "txt": true
+  },
+  "n4": {
+   "en": "four",
+   "es": "cuatro",
+   "img": "4",
+   "txt": true
+  },
+  "n5": {
+   "en": "five",
+   "es": "cinco",
+   "img": "5",
+   "txt": true
+  },
+  "n6": {
+   "en": "six",
+   "es": "seis",
+   "img": "6",
+   "txt": true
+  },
+  "n7": {
+   "en": "seven",
+   "es": "siete",
+   "img": "7",
+   "txt": true
+  },
+  "n8": {
+   "en": "eight",
+   "es": "ocho",
+   "img": "8",
+   "txt": true
+  },
+  "n9": {
+   "en": "nine",
+   "es": "nueve",
+   "img": "9",
+   "txt": true
+  },
+  "n10": {
+   "en": "ten",
+   "es": "diez",
+   "img": "10",
+   "txt": true
+  },
+  "n11": {
+   "en": "eleven",
+   "es": "once",
+   "img": "11",
+   "txt": true
+  },
+  "n12": {
+   "en": "twelve",
+   "es": "doce",
+   "img": "12",
+   "txt": true
+  },
+  "d_mon": {
+   "en": "Monday",
+   "es": "lunes",
+   "img": "Mon",
+   "txt": true
+  },
+  "d_tue": {
+   "en": "Tuesday",
+   "es": "martes",
+   "img": "Tue",
+   "txt": true
+  },
+  "d_wed": {
+   "en": "Wednesday",
+   "es": "miércoles",
+   "img": "Wed",
+   "txt": true
+  },
+  "d_thu": {
+   "en": "Thursday",
+   "es": "jueves",
+   "img": "Thu",
+   "txt": true
+  },
+  "d_fri": {
+   "en": "Friday",
+   "es": "viernes",
+   "img": "Fri",
+   "txt": true
+  },
+  "d_sat": {
+   "en": "Saturday",
+   "es": "sábado",
+   "img": "Sat",
+   "txt": true
+  },
+  "d_sun": {
+   "en": "Sunday",
+   "es": "domingo",
+   "img": "Sun",
+   "txt": true
+  },
+  "today_q": {
+   "en": "What day is it today?",
+   "es": "¿Qué día es hoy?",
+   "voz": "chewie"
+  },
+  "today_tue": {
+   "en": "Today it's Tuesday.",
+   "es": "Hoy es martes."
+  },
+  "today_fri": {
+   "en": "Today it's Friday.",
+   "es": "Hoy es viernes."
+  },
+  "today_sun": {
+   "en": "Today it's Sunday.",
+   "es": "Hoy es domingo."
+  },
+  "after_wed": {
+   "en": "What day comes after Wednesday?",
+   "es": "¿Qué día viene después del miércoles?",
+   "voz": "chewie"
+  },
+  "after_sat": {
+   "en": "What day comes after Saturday?",
+   "es": "¿Qué día viene después del sábado?",
+   "voz": "chewie"
+  },
+  "weekend": {
+   "en": "Saturday and Sunday are the weekend!",
+   "es": "¡El sábado y el domingo son el fin de semana!",
+   "img": "🎉"
+  },
+  "w_sunny": {
+   "en": "It's sunny.",
+   "es": "Hace sol.",
+   "img": "☀️"
+  },
+  "w_rainy": {
+   "en": "It's rainy.",
+   "es": "Está lloviendo.",
+   "img": "🌧️"
+  },
+  "w_windy": {
+   "en": "It's windy.",
+   "es": "Hace viento.",
+   "img": "🌬️"
+  },
+  "w_snowy": {
+   "en": "It's snowy.",
+   "es": "Está nevando.",
+   "img": "❄️"
+  },
+  "w_cloudy": {
+   "en": "It's cloudy.",
+   "es": "Está nublado.",
+   "img": "☁️"
+  },
+  "w_hot": {
+   "en": "It's hot.",
+   "es": "Hace calor.",
+   "img": "🥵"
+  },
+  "w_cold": {
+   "en": "It's cold.",
+   "es": "Hace frío.",
+   "img": "🥶"
+  },
+  "weather_q": {
+   "en": "What's the weather like today?",
+   "es": "¿Qué tiempo hace hoy?",
+   "voz": "chewie"
+  },
+  "c_sunglasses": {
+   "en": "sunglasses",
+   "es": "gafas de sol",
+   "img": "🕶️"
+  },
+  "c_scarf": {
+   "en": "a scarf",
+   "es": "una bufanda",
+   "img": "🧣"
+  },
+  "c_umbrella": {
+   "en": "an umbrella",
+   "es": "un paraguas",
+   "img": "☂️"
+  },
+  "c_jacket": {
+   "en": "a jacket",
+   "es": "una chaqueta",
+   "img": "🧥"
+  },
+  "c_boots": {
+   "en": "boots",
+   "es": "botas",
+   "img": "👢"
+  },
+  "need_rain": {
+   "en": "It's rainy. What do you need?",
+   "es": "Está lloviendo. ¿Qué necesitas?",
+   "img": "🌧️",
+   "voz": "chewie"
+  },
+  "need_cold": {
+   "en": "It's cold and snowy. What do you need?",
+   "es": "Hace frío y nieva. ¿Qué necesitas?",
+   "img": "❄️",
+   "voz": "chewie"
+  },
+  "need_sun": {
+   "en": "It's sunny and hot. What do you need?",
+   "es": "Hace sol y calor. ¿Qué necesitas?",
+   "img": "☀️",
+   "voz": "chewie"
+  },
+  "put_scarf": {
+   "en": "It's cold. I'm putting on my scarf.",
+   "es": "Hace frío. Me pongo la bufanda.",
+   "img": "🧣"
+  },
+  "ch_feed": {
+   "en": "feed Chewie",
+   "es": "dar de comer a Chewie",
+   "img": "🌻"
+  },
+  "ch_water": {
+   "en": "give him water",
+   "es": "darle agua",
+   "img": "💧"
+  },
+  "ch_clean": {
+   "en": "clean his cage",
+   "es": "limpiar su jaula",
+   "img": "🧹"
+  },
+  "ch_play": {
+   "en": "play with him",
+   "es": "jugar con él",
+   "img": "🎾"
+  },
+  "ch_sand": {
+   "en": "give him a sand bath",
+   "es": "darle un baño de arena",
+   "img": "🏖️"
+  },
+  "ch_gentle": {
+   "en": "be gentle",
+   "es": "tener cuidado",
+   "img": "🤲"
+  },
+  "m_feed": {
+   "en": "You must feed Chewie every day.",
+   "es": "Tienes que darle de comer a Chewie cada día.",
+   "img": "🌻"
+  },
+  "m_water": {
+   "en": "You must give him fresh water.",
+   "es": "Tienes que darle agua fresca.",
+   "img": "💧"
+  },
+  "m_clean": {
+   "en": "You must clean his cage every week.",
+   "es": "Tienes que limpiar su jaula cada semana.",
+   "img": "🧹"
+  },
+  "mn_wash": {
+   "en": "You mustn't wash a hamster with water!",
+   "es": "¡No puedes lavar a un hámster con agua!",
+   "img": "🚿"
+  },
+  "mn_wake": {
+   "en": "You mustn't wake him up in the day. Hamsters sleep in the day!",
+   "es": "No debes despertarlo de día. ¡Los hámsters duermen de día!",
+   "img": "😴"
+  },
+  "mn_squeeze": {
+   "en": "You mustn't squeeze him.",
+   "es": "No debes apretarlo.",
+   "img": "✊"
+  },
+  "why_feed": {
+   "en": "Why do you have to feed Chewie?",
+   "es": "¿Por qué tienes que darle de comer a Chewie?",
+   "img": "🌻",
+   "voz": "chewie"
+  },
+  "why_water": {
+   "en": "Why do you have to give him water?",
+   "es": "¿Por qué tienes que darle agua?",
+   "img": "💧",
+   "voz": "chewie"
+  },
+  "b_hungry": {
+   "en": "Because he's hungry.",
+   "es": "Porque tiene hambre.",
+   "img": "😋"
+  },
+  "b_thirsty": {
+   "en": "Because he's thirsty.",
+   "es": "Porque tiene sed.",
+   "img": "🥤"
+  },
+  "b_tired": {
+   "en": "Because he's tired.",
+   "es": "Porque está cansado.",
+   "img": "🥱"
+  },
+  "we_feed": {
+   "en": "We must feed Chewie.",
+   "es": "Tenemos que dar de comer a Chewie."
+  },
+  "a_read": {
+   "en": "I'm reading.",
+   "es": "Estoy leyendo.",
+   "img": "📖"
+  },
+  "a_draw": {
+   "en": "I'm drawing.",
+   "es": "Estoy dibujando.",
+   "img": "🎨"
+  },
+  "a_game": {
+   "en": "I'm playing a video game.",
+   "es": "Estoy jugando a un videojuego.",
+   "img": "🎮"
+  },
+  "a_music": {
+   "en": "I'm listening to music.",
+   "es": "Estoy escuchando música.",
+   "img": "🎧"
+  },
+  "a_tv": {
+   "en": "I'm watching TV.",
+   "es": "Estoy viendo la tele.",
+   "img": "📺"
+  },
+  "a_phone": {
+   "en": "I'm talking on the phone.",
+   "es": "Estoy hablando por teléfono.",
+   "img": "📞"
+  },
+  "doing_q": {
+   "en": "What are you doing?",
+   "es": "¿Qué estás haciendo?",
+   "voz": "chewie"
+  },
+  "chewie_q": {
+   "en": "What is Chewie doing?",
+   "es": "¿Qué está haciendo Chewie?",
+   "voz": "chewie"
+  },
+  "h_wheel": {
+   "en": "He's running on his wheel.",
+   "es": "Está corriendo en su rueda.",
+   "img": "🛞"
+  },
+  "h_sleep": {
+   "en": "He's sleeping.",
+   "es": "Está durmiendo.",
+   "img": "😴"
+  },
+  "h_eat": {
+   "en": "He's eating seeds.",
+   "es": "Está comiendo pipas.",
+   "img": "🌻"
+  },
+  "chore": {
+   "en": "Chore",
+   "es": "Tarea de casa",
+   "img": "🧹"
+  },
+  "fun": {
+   "en": "Fun",
+   "es": "Diversión",
+   "img": "🎉"
+  },
+  "x_bed": {
+   "en": "make your bed",
+   "es": "hacer la cama",
+   "img": "🛏️"
+  },
+  "x_rubbish": {
+   "en": "take out the rubbish",
+   "es": "sacar la basura",
+   "img": "🗑️"
+  },
+  "x_game": {
+   "en": "play a video game",
+   "es": "jugar a un videojuego",
+   "img": "🎮"
+  },
+  "x_draw": {
+   "en": "draw a picture",
+   "es": "hacer un dibujo",
+   "img": "🎨"
+  },
+  "s1": {
+   "en": "On Monday it's sunny. I'm running on my wheel!",
+   "es": "El lunes hace sol. ¡Estoy corriendo en mi rueda!",
+   "img": "☀️🐹🛞",
+   "voz": "chewie"
+  },
+  "s2": {
+   "en": "On Tuesday it's rainy. Gina is reading a book.",
+   "es": "El martes llueve. Gina está leyendo un libro.",
+   "img": "🌧️👧📖",
+   "voz": "chewie"
+  },
+  "s3": {
+   "en": "On Wednesday it's windy. Gina must clean my cage.",
+   "es": "El miércoles hace viento. Gina tiene que limpiar mi jaula.",
+   "img": "🌬️🧹🏠",
+   "voz": "chewie"
+  },
+  "s4": {
+   "en": "On Thursday it's cold. I'm sleeping in my little house.",
+   "es": "El jueves hace frío. Estoy durmiendo en mi casita.",
+   "img": "🥶😴🏠",
+   "voz": "chewie"
+  },
+  "s5": {
+   "en": "On Friday it's snowy! Gina is putting on her scarf.",
+   "es": "¡El viernes nieva! Gina se está poniendo la bufanda.",
+   "img": "❄️👧🧣",
+   "voz": "chewie"
+  },
+  "s6": {
+   "en": "On Saturday it's hot. I'm drinking water. I'm thirsty!",
+   "es": "El sábado hace calor. Estoy bebiendo agua. ¡Tengo sed!",
+   "img": "🥵🐹💧",
+   "voz": "chewie"
+  },
+  "s7": {
+   "en": "On Sunday… surprise! Gina gives me sunflower seeds. Yummy!",
+   "es": "El domingo… ¡sorpresa! Gina me da pipas. ¡Qué ricas!",
+   "img": "🎁🌻😋",
+   "voz": "chewie"
+  },
+  "sq_wed": {
+   "en": "What's the weather like on Wednesday?",
+   "es": "¿Qué tiempo hace el miércoles?",
+   "voz": "chewie"
+  },
+  "sq_mon": {
+   "en": "What is Chewie doing on Monday?",
+   "es": "¿Qué hace Chewie el lunes?",
+   "voz": "chewie"
+  },
+  "sq_sat": {
+   "en": "Why is Chewie drinking water?",
+   "es": "¿Por qué bebe agua Chewie?",
+   "voz": "chewie"
+  },
+  "sq_sun": {
+   "en": "What does Chewie get on Sunday?",
+   "es": "¿Qué le dan a Chewie el domingo?",
+   "voz": "chewie"
+  },
+  "seeds": {
+   "en": "Sunflower seeds",
+   "es": "Pipas de girasol",
+   "img": "🌻"
+  },
+  "book": {
+   "en": "A book",
+   "es": "Un libro",
+   "img": "📖"
+  },
+  "s_reading": {
+   "en": "He's reading.",
+   "es": "Está leyendo.",
+   "img": "📖"
+  }
+ },
+ "lecciones": [
+  {
+   "id": "l1",
+   "titulo": "Hello, Chewie!",
+   "emoji": "👋",
+   "pasos": [
+    {
+     "t": "aprende",
+     "ids": [
+      "hello",
+      "name_q",
+      "name_a",
+      "meet"
+     ]
+    },
+    {
+     "t": "pregunta",
+     "q": "name_q",
+     "op": [
+      "name_a",
+      "age_a",
+      "meet"
+     ],
+     "ok": "name_a"
+    },
+    {
+     "t": "frase",
+     "id": "name_a",
+     "extra": [
+      "your",
+      "is"
+     ]
+    },
+    {
+     "t": "aprende",
+     "ids": [
+      "age_q",
+      "age_a",
+      "from_q",
+      "from_a"
+     ]
+    },
+    {
+     "t": "pregunta",
+     "q": "age_q",
+     "op": [
+      "age_a",
+      "name_a",
+      "hello"
+     ],
+     "ok": "age_a"
+    },
+    {
+     "t": "pregunta",
+     "q": "from_q",
+     "op": [
+      "from_a",
+      "age_a",
+      "meet"
+     ],
+     "ok": "from_a"
+    },
+    {
+     "t": "aprende",
+     "ids": [
+      "n1",
+      "n2",
+      "n3",
+      "n4",
+      "n5",
+      "n6",
+      "n7",
+      "n8",
+      "n9",
+      "n10",
+      "n11",
+      "n12"
+     ]
+    },
+    {
+     "t": "escucha",
+     "id": "n8",
+     "op": [
+      "n3",
+      "n8",
+      "n11"
+     ]
+    },
+    {
+     "t": "escucha",
+     "id": "n12",
+     "op": [
+      "n12",
+      "n2",
+      "n10"
+     ]
+    },
+    {
+     "t": "parejas",
+     "ids": [
+      "n3",
+      "n5",
+      "n9",
+      "n12"
+     ]
+    },
+    {
+     "t": "repite",
+     "id": "name_a"
+    },
+    {
+     "t": "frase",
+     "id": "age_q",
+     "extra": [
+      "your",
+      "is"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "l2",
+   "titulo": "Days of the week",
+   "emoji": "📅",
+   "pasos": [
+    {
+     "t": "aprende",
+     "ids": [
+      "d_mon",
+      "d_tue",
+      "d_wed",
+      "d_thu",
+      "d_fri",
+      "d_sat",
+      "d_sun"
+     ]
+    },
+    {
+     "t": "escucha",
+     "id": "d_thu",
+     "op": [
+      "d_tue",
+      "d_thu",
+      "d_sat"
+     ]
+    },
+    {
+     "t": "escucha",
+     "id": "d_wed",
+     "op": [
+      "d_wed",
+      "d_mon",
+      "d_fri"
+     ]
+    },
+    {
+     "t": "orden",
+     "ids": [
+      "d_mon",
+      "d_tue",
+      "d_wed",
+      "d_thu",
+      "d_fri",
+      "d_sat",
+      "d_sun"
+     ]
+    },
+    {
+     "t": "pregunta",
+     "q": "after_wed",
+     "op": [
+      "d_thu",
+      "d_tue",
+      "d_sun"
+     ],
+     "ok": "d_thu"
+    },
+    {
+     "t": "pregunta",
+     "q": "after_sat",
+     "op": [
+      "d_mon",
+      "d_sun",
+      "d_fri"
+     ],
+     "ok": "d_sun"
+    },
+    {
+     "t": "aprende",
+     "ids": [
+      "today_q",
+      "today_tue",
+      "weekend"
+     ]
+    },
+    {
+     "t": "pregunta",
+     "q": "today_q",
+     "cal": "fri",
+     "op": [
+      "today_tue",
+      "today_fri",
+      "today_sun"
+     ],
+     "ok": "today_fri"
+    },
+    {
+     "t": "pregunta",
+     "q": "today_q",
+     "cal": "sun",
+     "op": [
+      "today_sun",
+      "today_fri",
+      "today_tue"
+     ],
+     "ok": "today_sun"
+    },
+    {
+     "t": "frase",
+     "id": "today_tue",
+     "extra": [
+      "is",
+      "day"
+     ]
+    },
+    {
+     "t": "repite",
+     "id": "today_q"
+    }
+   ]
+  },
+  {
+   "id": "l3",
+   "titulo": "What's the weather like?",
+   "emoji": "🌦️",
+   "pasos": [
+    {
+     "t": "aprende",
+     "ids": [
+      "w_sunny",
+      "w_rainy",
+      "w_windy",
+      "w_snowy",
+      "w_cloudy",
+      "w_hot",
+      "w_cold"
+     ]
+    },
+    {
+     "t": "escucha",
+     "id": "w_windy",
+     "op": [
+      "w_windy",
+      "w_sunny",
+      "w_snowy"
+     ]
+    },
+    {
+     "t": "escucha",
+     "id": "w_cold",
+     "op": [
+      "w_hot",
+      "w_cloudy",
+      "w_cold"
+     ]
+    },
+    {
+     "t": "parejas",
+     "ids": [
+      "w_sunny",
+      "w_rainy",
+      "w_snowy",
+      "w_hot"
+     ]
+    },
+    {
+     "t": "pregunta",
+     "q": "weather_q",
+     "img": "🌧️",
+     "op": [
+      "w_rainy",
+      "w_sunny",
+      "w_hot"
+     ],
+     "ok": "w_rainy"
+    },
+    {
+     "t": "aprende",
+     "ids": [
+      "c_sunglasses",
+      "c_scarf",
+      "c_umbrella",
+      "c_jacket",
+      "c_boots"
+     ]
+    },
+    {
+     "t": "pregunta",
+     "q": "need_rain",
+     "op": [
+      "c_umbrella",
+      "c_sunglasses",
+      "c_scarf"
+     ],
+     "ok": "c_umbrella"
+    },
+    {
+     "t": "pregunta",
+     "q": "need_cold",
+     "op": [
+      "c_sunglasses",
+      "c_scarf",
+      "c_umbrella"
+     ],
+     "ok": "c_scarf"
+    },
+    {
+     "t": "pregunta",
+     "q": "need_sun",
+     "op": [
+      "c_boots",
+      "c_jacket",
+      "c_sunglasses"
+     ],
+     "ok": "c_sunglasses"
+    },
+    {
+     "t": "frase",
+     "id": "put_scarf",
+     "extra": [
+      "sunny"
+     ]
+    },
+    {
+     "t": "repite",
+     "id": "weather_q"
+    }
+   ]
+  },
+  {
+   "id": "l4",
+   "titulo": "Looking after Chewie",
+   "emoji": "🌻",
+   "pasos": [
+    {
+     "t": "aprende",
+     "ids": [
+      "ch_feed",
+      "ch_water",
+      "ch_clean",
+      "ch_play",
+      "ch_sand",
+      "ch_gentle"
+     ]
+    },
+    {
+     "t": "escucha",
+     "id": "ch_clean",
+     "op": [
+      "ch_play",
+      "ch_clean",
+      "ch_feed"
+     ]
+    },
+    {
+     "t": "parejas",
+     "ids": [
+      "ch_feed",
+      "ch_water",
+      "ch_sand",
+      "ch_gentle"
+     ]
+    },
+    {
+     "t": "aprende",
+     "ids": [
+      "m_feed",
+      "mn_wash",
+      "mn_wake"
+     ]
+    },
+    {
+     "t": "dos",
+     "id": "m_water",
+     "hueco": "must",
+     "bot": [
+      "must",
+      "mustn't"
+     ]
+    },
+    {
+     "t": "dos",
+     "id": "mn_squeeze",
+     "hueco": "mustn't",
+     "bot": [
+      "must",
+      "mustn't"
+     ]
+    },
+    {
+     "t": "dos",
+     "id": "mn_wash",
+     "hueco": "mustn't",
+     "bot": [
+      "must",
+      "mustn't"
+     ]
+    },
+    {
+     "t": "dos",
+     "id": "m_clean",
+     "hueco": "must",
+     "bot": [
+      "must",
+      "mustn't"
+     ]
+    },
+    {
+     "t": "pregunta",
+     "q": "why_feed",
+     "op": [
+      "b_hungry",
+      "b_thirsty",
+      "b_tired"
+     ],
+     "ok": "b_hungry"
+    },
+    {
+     "t": "pregunta",
+     "q": "why_water",
+     "op": [
+      "b_tired",
+      "b_hungry",
+      "b_thirsty"
+     ],
+     "ok": "b_thirsty"
+    },
+    {
+     "t": "frase",
+     "id": "we_feed",
+     "extra": [
+      "mustn't",
+      "him"
+     ]
+    },
+    {
+     "t": "repite",
+     "id": "mn_wash"
+    }
+   ]
+  },
+  {
+   "id": "l5",
+   "titulo": "What are you doing?",
+   "emoji": "🎨",
+   "pasos": [
+    {
+     "t": "aprende",
+     "ids": [
+      "a_read",
+      "a_draw",
+      "a_game",
+      "a_music",
+      "a_tv",
+      "a_phone"
+     ]
+    },
+    {
+     "t": "escucha",
+     "id": "a_music",
+     "op": [
+      "a_music",
+      "a_tv",
+      "a_read"
+     ]
+    },
+    {
+     "t": "escucha",
+     "id": "a_phone",
+     "op": [
+      "a_game",
+      "a_draw",
+      "a_phone"
+     ]
+    },
+    {
+     "t": "parejas",
+     "ids": [
+      "a_read",
+      "a_draw",
+      "a_game",
+      "a_tv"
+     ]
+    },
+    {
+     "t": "pregunta",
+     "q": "doing_q",
+     "img": "🎨",
+     "op": [
+      "a_read",
+      "a_draw",
+      "a_tv"
+     ],
+     "ok": "a_draw"
+    },
+    {
+     "t": "aprende",
+     "ids": [
+      "h_wheel",
+      "h_sleep",
+      "h_eat"
+     ]
+    },
+    {
+     "t": "pregunta",
+     "q": "chewie_q",
+     "img": "🐹🛞",
+     "op": [
+      "h_wheel",
+      "h_sleep",
+      "h_eat"
+     ],
+     "ok": "h_wheel"
+    },
+    {
+     "t": "pregunta",
+     "q": "chewie_q",
+     "img": "🐹😴",
+     "op": [
+      "h_eat",
+      "h_wheel",
+      "h_sleep"
+     ],
+     "ok": "h_sleep"
+    },
+    {
+     "t": "dos",
+     "id": "x_bed",
+     "bot": [
+      "chore",
+      "fun"
+     ],
+     "ok": "chore"
+    },
+    {
+     "t": "dos",
+     "id": "x_draw",
+     "bot": [
+      "chore",
+      "fun"
+     ],
+     "ok": "fun"
+    },
+    {
+     "t": "dos",
+     "id": "x_rubbish",
+     "bot": [
+      "chore",
+      "fun"
+     ],
+     "ok": "chore"
+    },
+    {
+     "t": "frase",
+     "id": "a_music",
+     "extra": [
+      "TV"
+     ]
+    },
+    {
+     "t": "repite",
+     "id": "doing_q"
+    }
+   ]
+  },
+  {
+   "id": "l6",
+   "titulo": "Story: Chewie's week",
+   "emoji": "📖",
+   "pasos": [
+    {
+     "t": "historia",
+     "ids": [
+      "s1",
+      "s2",
+      "s3",
+      "s4",
+      "s5",
+      "s6",
+      "s7"
+     ]
+    },
+    {
+     "t": "pregunta",
+     "q": "sq_mon",
+     "op": [
+      "h_sleep",
+      "h_wheel",
+      "s_reading"
+     ],
+     "ok": "h_wheel"
+    },
+    {
+     "t": "pregunta",
+     "q": "sq_wed",
+     "op": [
+      "w_sunny",
+      "w_snowy",
+      "w_windy"
+     ],
+     "ok": "w_windy"
+    },
+    {
+     "t": "pregunta",
+     "q": "sq_sat",
+     "op": [
+      "b_thirsty",
+      "b_tired",
+      "b_hungry"
+     ],
+     "ok": "b_thirsty"
+    },
+    {
+     "t": "pregunta",
+     "q": "sq_sun",
+     "op": [
+      "c_scarf",
+      "seeds",
+      "book"
+     ],
+     "ok": "seeds"
+    },
+    {
+     "t": "repite",
+     "id": "s7"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,371 @@
+{
+ "ui": {
+  "learn": {
+   "en": "Listen and learn!",
+   "es": "Escucha y aprende"
+  },
+  "listen": {
+   "en": "Listen and find!",
+   "es": "Escucha y encuentra"
+  },
+  "match": {
+   "en": "Find the pairs!",
+   "es": "Encuentra las parejas"
+  },
+  "build": {
+   "en": "Build the sentence!",
+   "es": "Construye la frase"
+  },
+  "answer": {
+   "en": "Choose the answer!",
+   "es": "Elige la respuesta"
+  },
+  "must": {
+   "en": "Must or mustn't?",
+   "es": "¿Debes o no debes?"
+  },
+  "pick": {
+   "en": "Choose the right one!",
+   "es": "Elige la correcta"
+  },
+  "order": {
+   "en": "Put them in order!",
+   "es": "Ponlos en orden"
+  },
+  "repeat": {
+   "en": "Now you! Repeat after me.",
+   "es": "¡Ahora tú! Repite después de mí"
+  },
+  "story": {
+   "en": "Story time!",
+   "es": "¡Hora del cuento!"
+  },
+  "great": {
+   "en": "Great job!",
+   "es": "¡Muy bien!"
+  },
+  "super": {
+   "en": "Super!",
+   "es": "¡Genial!"
+  },
+  "yes": {
+   "en": "Yes! Well done!",
+   "es": "¡Sí! ¡Bien hecho!"
+  },
+  "oops": {
+   "en": "Oops! Try again!",
+   "es": "¡Ups! Prueba otra vez"
+  },
+  "finish": {
+   "en": "You did it! Look at all your seeds!",
+   "es": "¡Lo lograste! ¡Mira cuántas pipas!"
+  },
+  "hi": {
+   "en": "Hi! Ready for a new adventure?",
+   "es": "¡Hola! ¿Lista para una nueva aventura?"
+  },
+  "review": {
+   "en": "Let's practise the tricky words!",
+   "es": "¡Practiquemos las palabras difíciles!"
+  },
+  "chest": {
+   "en": "Wow! A treasure chest!",
+   "es": "¡Hala! ¡Un cofre del tesoro!"
+  },
+  "thanks": {
+   "en": "Thank you! I love it!",
+   "es": "¡Gracias! ¡Me encanta!"
+  },
+  "house": {
+   "en": "This is my house!",
+   "es": "¡Esta es mi casa!"
+  }
+ },
+ "casa": [
+  {
+   "id": "bowl",
+   "en": "a bowl of seeds",
+   "es": "un cuenco de pipas",
+   "img": "🥣",
+   "precio": 8,
+   "sitio": "suelo"
+  },
+  {
+   "id": "bottle",
+   "en": "a water bottle",
+   "es": "un bebedero",
+   "img": "🍼",
+   "precio": 8,
+   "sitio": "pared"
+  },
+  {
+   "id": "flower",
+   "en": "a sunflower",
+   "es": "un girasol",
+   "img": "🌻",
+   "precio": 6,
+   "sitio": "suelo"
+  },
+  {
+   "id": "wheel",
+   "en": "a wheel",
+   "es": "una rueda",
+   "img": "🛞",
+   "precio": 12,
+   "sitio": "suelo"
+  },
+  {
+   "id": "ladder",
+   "en": "a ladder",
+   "es": "una escalera",
+   "img": "🪜",
+   "precio": 12,
+   "sitio": "pared"
+  },
+  {
+   "id": "house",
+   "en": "a little house",
+   "es": "una casita",
+   "img": "🏠",
+   "precio": 15,
+   "sitio": "suelo"
+  },
+  {
+   "id": "book",
+   "en": "a book",
+   "es": "un libro",
+   "img": "📖",
+   "precio": 12,
+   "sitio": "suelo"
+  },
+  {
+   "id": "ball",
+   "en": "a ball",
+   "es": "una pelota",
+   "img": "⚽",
+   "precio": 10,
+   "sitio": "suelo"
+  },
+  {
+   "id": "scarf",
+   "en": "a scarf",
+   "es": "una bufanda",
+   "img": "🧣",
+   "precio": 20,
+   "sitio": "chewie"
+  },
+  {
+   "id": "sunglasses",
+   "en": "sunglasses",
+   "es": "gafas de sol",
+   "img": "🕶️",
+   "precio": 25,
+   "sitio": "chewie"
+  },
+  {
+   "id": "hat",
+   "en": "a hat",
+   "es": "un sombrero",
+   "img": "🎩",
+   "precio": 25,
+   "sitio": "chewie"
+  },
+  {
+   "id": "crown",
+   "en": "a crown",
+   "es": "una corona",
+   "img": "👑",
+   "precio": 40,
+   "sitio": "chewie"
+  }
+ ],
+ "glos": {
+  "a": "un/una",
+  "an": "un/una",
+  "the": "el/la",
+  "i": "yo",
+  "i'm": "yo soy/estoy",
+  "you": "tú",
+  "he": "él",
+  "he's": "él es/está",
+  "she": "ella",
+  "she's": "ella es/está",
+  "we": "nosotros",
+  "my": "mi",
+  "your": "tu",
+  "his": "su (de él)",
+  "her": "su (de ella)",
+  "him": "él/lo",
+  "me": "me/mí",
+  "is": "es/está",
+  "are": "son/están",
+  "it's": "es/está/hace",
+  "what's": "¿qué es?",
+  "what": "qué",
+  "who": "quién",
+  "where": "dónde",
+  "why": "por qué",
+  "how": "cómo",
+  "because": "porque",
+  "and": "y",
+  "or": "o",
+  "in": "en",
+  "on": "en/sobre",
+  "to": "a/para",
+  "with": "con",
+  "from": "de/desde",
+  "after": "después de",
+  "every": "cada",
+  "hello": "hola",
+  "hi": "hola",
+  "name": "nombre",
+  "name's": "nombre es",
+  "nice": "encantado",
+  "meet": "conocer",
+  "old": "de edad/viejo",
+  "months": "meses",
+  "years": "años",
+  "come": "venir",
+  "comes": "viene",
+  "family": "familia",
+  "syrian": "sirio",
+  "syria": "Siria",
+  "hamster": "hámster",
+  "hamsters": "hámsters",
+  "day": "día",
+  "days": "días",
+  "today": "hoy",
+  "week": "semana",
+  "weekend": "fin de semana",
+  "monday": "lunes",
+  "tuesday": "martes",
+  "wednesday": "miércoles",
+  "thursday": "jueves",
+  "friday": "viernes",
+  "saturday": "sábado",
+  "sunday": "domingo",
+  "weather": "el tiempo",
+  "like": "como",
+  "sunny": "soleado",
+  "rainy": "lluvioso",
+  "windy": "ventoso",
+  "snowy": "nevado",
+  "cloudy": "nublado",
+  "hot": "caliente/calor",
+  "cold": "frío",
+  "need": "necesitar",
+  "do": "hacer",
+  "putting": "poniendo",
+  "scarf": "bufanda",
+  "umbrella": "paraguas",
+  "jacket": "chaqueta",
+  "boots": "botas",
+  "sunglasses": "gafas de sol",
+  "must": "tener que/deber",
+  "mustn't": "no deber",
+  "have": "tener",
+  "feed": "dar de comer",
+  "give": "dar",
+  "gives": "da",
+  "water": "agua",
+  "fresh": "fresca",
+  "clean": "limpiar",
+  "cage": "jaula",
+  "play": "jugar",
+  "sand": "arena",
+  "bath": "baño",
+  "gentle": "suave/con cuidado",
+  "wash": "lavar",
+  "wake": "despertar",
+  "up": "arriba",
+  "sleep": "dormir",
+  "squeeze": "apretar",
+  "hungry": "con hambre",
+  "thirsty": "con sed",
+  "tired": "cansado",
+  "reading": "leyendo",
+  "drawing": "dibujando",
+  "playing": "jugando",
+  "game": "juego",
+  "video": "vídeo",
+  "listening": "escuchando",
+  "music": "música",
+  "watching": "viendo",
+  "tv": "tele",
+  "talking": "hablando",
+  "phone": "teléfono",
+  "doing": "haciendo",
+  "running": "corriendo",
+  "wheel": "rueda",
+  "sleeping": "durmiendo",
+  "eating": "comiendo",
+  "seeds": "pipas/semillas",
+  "sunflower": "girasol",
+  "chore": "tarea de casa",
+  "fun": "diversión",
+  "make": "hacer",
+  "bed": "cama",
+  "rubbish": "basura",
+  "take": "llevar/sacar",
+  "out": "fuera",
+  "draw": "dibujar",
+  "picture": "dibujo",
+  "book": "libro",
+  "little": "pequeño/a",
+  "house": "casa",
+  "drinking": "bebiendo",
+  "surprise": "sorpresa",
+  "yummy": "¡qué rico!",
+  "get": "recibir",
+  "great": "genial",
+  "job": "trabajo",
+  "well": "bien",
+  "done": "hecho",
+  "try": "intentar",
+  "again": "otra vez",
+  "listen": "escucha",
+  "learn": "aprende",
+  "find": "encuentra",
+  "pairs": "parejas",
+  "build": "construye",
+  "sentence": "frase",
+  "choose": "elige",
+  "answer": "respuesta",
+  "repeat": "repite",
+  "now": "ahora",
+  "story": "cuento",
+  "time": "hora/tiempo",
+  "ready": "preparado/a",
+  "new": "nuevo/a",
+  "adventure": "aventura",
+  "practise": "practicar",
+  "tricky": "difícil",
+  "words": "palabras",
+  "love": "encantar",
+  "thank": "gracias",
+  "wow": "¡hala!",
+  "treasure": "tesoro",
+  "chest": "cofre",
+  "look": "mira",
+  "all": "todos",
+  "did": "hiciste",
+  "right": "correcta",
+  "order": "orden",
+  "put": "pon",
+  "them": "los/las",
+  "one": "uno",
+  "two": "dos",
+  "three": "tres",
+  "four": "cuatro",
+  "five": "cinco",
+  "six": "seis",
+  "seven": "siete",
+  "eight": "ocho",
+  "nine": "nueve",
+  "ten": "diez",
+  "eleven": "once",
+  "twelve": "doce",
+  "at": "en",
+  "home": "casa"
+ }
+}

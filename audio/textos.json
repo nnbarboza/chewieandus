@@ -1,0 +1,662 @@
+[
+{
+"file": "ui/learn.mp3",
+"text": "Listen and learn!",
+"voz": "chewie"
+},
+{
+"file": "ui/listen.mp3",
+"text": "Listen and find!",
+"voz": "chewie"
+},
+{
+"file": "ui/match.mp3",
+"text": "Find the pairs!",
+"voz": "chewie"
+},
+{
+"file": "ui/build.mp3",
+"text": "Build the sentence!",
+"voz": "chewie"
+},
+{
+"file": "ui/answer.mp3",
+"text": "Choose the answer!",
+"voz": "chewie"
+},
+{
+"file": "ui/must.mp3",
+"text": "Must or mustn't?",
+"voz": "chewie"
+},
+{
+"file": "ui/pick.mp3",
+"text": "Choose the right one!",
+"voz": "chewie"
+},
+{
+"file": "ui/order.mp3",
+"text": "Put them in order!",
+"voz": "chewie"
+},
+{
+"file": "ui/repeat.mp3",
+"text": "Now you! Repeat after me.",
+"voz": "chewie"
+},
+{
+"file": "ui/story.mp3",
+"text": "Story time!",
+"voz": "chewie"
+},
+{
+"file": "ui/great.mp3",
+"text": "Great job!",
+"voz": "chewie"
+},
+{
+"file": "ui/super.mp3",
+"text": "Super!",
+"voz": "chewie"
+},
+{
+"file": "ui/yes.mp3",
+"text": "Yes! Well done!",
+"voz": "chewie"
+},
+{
+"file": "ui/oops.mp3",
+"text": "Oops! Try again!",
+"voz": "chewie"
+},
+{
+"file": "ui/finish.mp3",
+"text": "You did it! Look at all your seeds!",
+"voz": "chewie"
+},
+{
+"file": "ui/hi.mp3",
+"text": "Hi! Ready for a new adventure?",
+"voz": "chewie"
+},
+{
+"file": "ui/review.mp3",
+"text": "Let's practise the tricky words!",
+"voz": "chewie"
+},
+{
+"file": "ui/chest.mp3",
+"text": "Wow! A treasure chest!",
+"voz": "chewie"
+},
+{
+"file": "ui/thanks.mp3",
+"text": "Thank you! I love it!",
+"voz": "chewie"
+},
+{
+"file": "ui/house.mp3",
+"text": "This is my house!",
+"voz": "chewie"
+},
+{
+"file": "casa/bowl.mp3",
+"text": "a bowl of seeds",
+"voz": "nativa"
+},
+{
+"file": "casa/bottle.mp3",
+"text": "a water bottle",
+"voz": "nativa"
+},
+{
+"file": "casa/flower.mp3",
+"text": "a sunflower",
+"voz": "nativa"
+},
+{
+"file": "casa/wheel.mp3",
+"text": "a wheel",
+"voz": "nativa"
+},
+{
+"file": "casa/ladder.mp3",
+"text": "a ladder",
+"voz": "nativa"
+},
+{
+"file": "casa/house.mp3",
+"text": "a little house",
+"voz": "nativa"
+},
+{
+"file": "casa/book.mp3",
+"text": "a book",
+"voz": "nativa"
+},
+{
+"file": "casa/ball.mp3",
+"text": "a ball",
+"voz": "nativa"
+},
+{
+"file": "casa/scarf.mp3",
+"text": "a scarf",
+"voz": "nativa"
+},
+{
+"file": "casa/sunglasses.mp3",
+"text": "sunglasses",
+"voz": "nativa"
+},
+{
+"file": "casa/hat.mp3",
+"text": "a hat",
+"voz": "nativa"
+},
+{
+"file": "casa/crown.mp3",
+"text": "a crown",
+"voz": "nativa"
+},
+{
+"file": "u01/hello.mp3",
+"text": "Hello!",
+"voz": "nativa"
+},
+{
+"file": "u01/name_q.mp3",
+"text": "What's your name?",
+"voz": "chewie"
+},
+{
+"file": "u01/name_a.mp3",
+"text": "My name's Chewie.",
+"voz": "nativa"
+},
+{
+"file": "u01/meet.mp3",
+"text": "Nice to meet you!",
+"voz": "nativa"
+},
+{
+"file": "u01/age_q.mp3",
+"text": "How old are you?",
+"voz": "chewie"
+},
+{
+"file": "u01/age_a.mp3",
+"text": "I'm eight months old.",
+"voz": "nativa"
+},
+{
+"file": "u01/from_q.mp3",
+"text": "Where do you come from?",
+"voz": "chewie"
+},
+{
+"file": "u01/from_a.mp3",
+"text": "I'm a Syrian hamster. My family comes from Syria!",
+"voz": "nativa"
+},
+{
+"file": "u01/n1.mp3",
+"text": "one",
+"voz": "nativa"
+},
+{
+"file": "u01/n2.mp3",
+"text": "two",
+"voz": "nativa"
+},
+{
+"file": "u01/n3.mp3",
+"text": "three",
+"voz": "nativa"
+},
+{
+"file": "u01/n4.mp3",
+"text": "four",
+"voz": "nativa"
+},
+{
+"file": "u01/n5.mp3",
+"text": "five",
+"voz": "nativa"
+},
+{
+"file": "u01/n6.mp3",
+"text": "six",
+"voz": "nativa"
+},
+{
+"file": "u01/n7.mp3",
+"text": "seven",
+"voz": "nativa"
+},
+{
+"file": "u01/n8.mp3",
+"text": "eight",
+"voz": "nativa"
+},
+{
+"file": "u01/n9.mp3",
+"text": "nine",
+"voz": "nativa"
+},
+{
+"file": "u01/n10.mp3",
+"text": "ten",
+"voz": "nativa"
+},
+{
+"file": "u01/n11.mp3",
+"text": "eleven",
+"voz": "nativa"
+},
+{
+"file": "u01/n12.mp3",
+"text": "twelve",
+"voz": "nativa"
+},
+{
+"file": "u01/d_mon.mp3",
+"text": "Monday",
+"voz": "nativa"
+},
+{
+"file": "u01/d_tue.mp3",
+"text": "Tuesday",
+"voz": "nativa"
+},
+{
+"file": "u01/d_wed.mp3",
+"text": "Wednesday",
+"voz": "nativa"
+},
+{
+"file": "u01/d_thu.mp3",
+"text": "Thursday",
+"voz": "nativa"
+},
+{
+"file": "u01/d_fri.mp3",
+"text": "Friday",
+"voz": "nativa"
+},
+{
+"file": "u01/d_sat.mp3",
+"text": "Saturday",
+"voz": "nativa"
+},
+{
+"file": "u01/d_sun.mp3",
+"text": "Sunday",
+"voz": "nativa"
+},
+{
+"file": "u01/today_q.mp3",
+"text": "What day is it today?",
+"voz": "chewie"
+},
+{
+"file": "u01/today_tue.mp3",
+"text": "Today it's Tuesday.",
+"voz": "nativa"
+},
+{
+"file": "u01/today_fri.mp3",
+"text": "Today it's Friday.",
+"voz": "nativa"
+},
+{
+"file": "u01/today_sun.mp3",
+"text": "Today it's Sunday.",
+"voz": "nativa"
+},
+{
+"file": "u01/after_wed.mp3",
+"text": "What day comes after Wednesday?",
+"voz": "chewie"
+},
+{
+"file": "u01/after_sat.mp3",
+"text": "What day comes after Saturday?",
+"voz": "chewie"
+},
+{
+"file": "u01/weekend.mp3",
+"text": "Saturday and Sunday are the weekend!",
+"voz": "nativa"
+},
+{
+"file": "u01/w_sunny.mp3",
+"text": "It's sunny.",
+"voz": "nativa"
+},
+{
+"file": "u01/w_rainy.mp3",
+"text": "It's rainy.",
+"voz": "nativa"
+},
+{
+"file": "u01/w_windy.mp3",
+"text": "It's windy.",
+"voz": "nativa"
+},
+{
+"file": "u01/w_snowy.mp3",
+"text": "It's snowy.",
+"voz": "nativa"
+},
+{
+"file": "u01/w_cloudy.mp3",
+"text": "It's cloudy.",
+"voz": "nativa"
+},
+{
+"file": "u01/w_hot.mp3",
+"text": "It's hot.",
+"voz": "nativa"
+},
+{
+"file": "u01/w_cold.mp3",
+"text": "It's cold.",
+"voz": "nativa"
+},
+{
+"file": "u01/weather_q.mp3",
+"text": "What's the weather like today?",
+"voz": "chewie"
+},
+{
+"file": "u01/c_sunglasses.mp3",
+"text": "sunglasses",
+"voz": "nativa"
+},
+{
+"file": "u01/c_scarf.mp3",
+"text": "a scarf",
+"voz": "nativa"
+},
+{
+"file": "u01/c_umbrella.mp3",
+"text": "an umbrella",
+"voz": "nativa"
+},
+{
+"file": "u01/c_jacket.mp3",
+"text": "a jacket",
+"voz": "nativa"
+},
+{
+"file": "u01/c_boots.mp3",
+"text": "boots",
+"voz": "nativa"
+},
+{
+"file": "u01/need_rain.mp3",
+"text": "It's rainy. What do you need?",
+"voz": "chewie"
+},
+{
+"file": "u01/need_cold.mp3",
+"text": "It's cold and snowy. What do you need?",
+"voz": "chewie"
+},
+{
+"file": "u01/need_sun.mp3",
+"text": "It's sunny and hot. What do you need?",
+"voz": "chewie"
+},
+{
+"file": "u01/put_scarf.mp3",
+"text": "It's cold. I'm putting on my scarf.",
+"voz": "nativa"
+},
+{
+"file": "u01/ch_feed.mp3",
+"text": "feed Chewie",
+"voz": "nativa"
+},
+{
+"file": "u01/ch_water.mp3",
+"text": "give him water",
+"voz": "nativa"
+},
+{
+"file": "u01/ch_clean.mp3",
+"text": "clean his cage",
+"voz": "nativa"
+},
+{
+"file": "u01/ch_play.mp3",
+"text": "play with him",
+"voz": "nativa"
+},
+{
+"file": "u01/ch_sand.mp3",
+"text": "give him a sand bath",
+"voz": "nativa"
+},
+{
+"file": "u01/ch_gentle.mp3",
+"text": "be gentle",
+"voz": "nativa"
+},
+{
+"file": "u01/m_feed.mp3",
+"text": "You must feed Chewie every day.",
+"voz": "nativa"
+},
+{
+"file": "u01/m_water.mp3",
+"text": "You must give him fresh water.",
+"voz": "nativa"
+},
+{
+"file": "u01/m_clean.mp3",
+"text": "You must clean his cage every week.",
+"voz": "nativa"
+},
+{
+"file": "u01/mn_wash.mp3",
+"text": "You mustn't wash a hamster with water!",
+"voz": "nativa"
+},
+{
+"file": "u01/mn_wake.mp3",
+"text": "You mustn't wake him up in the day. Hamsters sleep in the day!",
+"voz": "nativa"
+},
+{
+"file": "u01/mn_squeeze.mp3",
+"text": "You mustn't squeeze him.",
+"voz": "nativa"
+},
+{
+"file": "u01/why_feed.mp3",
+"text": "Why do you have to feed Chewie?",
+"voz": "chewie"
+},
+{
+"file": "u01/why_water.mp3",
+"text": "Why do you have to give him water?",
+"voz": "chewie"
+},
+{
+"file": "u01/b_hungry.mp3",
+"text": "Because he's hungry.",
+"voz": "nativa"
+},
+{
+"file": "u01/b_thirsty.mp3",
+"text": "Because he's thirsty.",
+"voz": "nativa"
+},
+{
+"file": "u01/b_tired.mp3",
+"text": "Because he's tired.",
+"voz": "nativa"
+},
+{
+"file": "u01/we_feed.mp3",
+"text": "We must feed Chewie.",
+"voz": "nativa"
+},
+{
+"file": "u01/a_read.mp3",
+"text": "I'm reading.",
+"voz": "nativa"
+},
+{
+"file": "u01/a_draw.mp3",
+"text": "I'm drawing.",
+"voz": "nativa"
+},
+{
+"file": "u01/a_game.mp3",
+"text": "I'm playing a video game.",
+"voz": "nativa"
+},
+{
+"file": "u01/a_music.mp3",
+"text": "I'm listening to music.",
+"voz": "nativa"
+},
+{
+"file": "u01/a_tv.mp3",
+"text": "I'm watching TV.",
+"voz": "nativa"
+},
+{
+"file": "u01/a_phone.mp3",
+"text": "I'm talking on the phone.",
+"voz": "nativa"
+},
+{
+"file": "u01/doing_q.mp3",
+"text": "What are you doing?",
+"voz": "chewie"
+},
+{
+"file": "u01/chewie_q.mp3",
+"text": "What is Chewie doing?",
+"voz": "chewie"
+},
+{
+"file": "u01/h_wheel.mp3",
+"text": "He's running on his wheel.",
+"voz": "nativa"
+},
+{
+"file": "u01/h_sleep.mp3",
+"text": "He's sleeping.",
+"voz": "nativa"
+},
+{
+"file": "u01/h_eat.mp3",
+"text": "He's eating seeds.",
+"voz": "nativa"
+},
+{
+"file": "u01/chore.mp3",
+"text": "Chore",
+"voz": "nativa"
+},
+{
+"file": "u01/fun.mp3",
+"text": "Fun",
+"voz": "nativa"
+},
+{
+"file": "u01/x_bed.mp3",
+"text": "make your bed",
+"voz": "nativa"
+},
+{
+"file": "u01/x_rubbish.mp3",
+"text": "take out the rubbish",
+"voz": "nativa"
+},
+{
+"file": "u01/x_game.mp3",
+"text": "play a video game",
+"voz": "nativa"
+},
+{
+"file": "u01/x_draw.mp3",
+"text": "draw a picture",
+"voz": "nativa"
+},
+{
+"file": "u01/s1.mp3",
+"text": "On Monday it's sunny. I'm running on my wheel!",
+"voz": "chewie"
+},
+{
+"file": "u01/s2.mp3",
+"text": "On Tuesday it's rainy. Gina is reading a book.",
+"voz": "chewie"
+},
+{
+"file": "u01/s3.mp3",
+"text": "On Wednesday it's windy. Gina must clean my cage.",
+"voz": "chewie"
+},
+{
+"file": "u01/s4.mp3",
+"text": "On Thursday it's cold. I'm sleeping in my little house.",
+"voz": "chewie"
+},
+{
+"file": "u01/s5.mp3",
+"text": "On Friday it's snowy! Gina is putting on her scarf.",
+"voz": "chewie"
+},
+{
+"file": "u01/s6.mp3",
+"text": "On Saturday it's hot. I'm drinking water. I'm thirsty!",
+"voz": "chewie"
+},
+{
+"file": "u01/s7.mp3",
+"text": "On Sunday… surprise! Gina gives me sunflower seeds. Yummy!",
+"voz": "chewie"
+},
+{
+"file": "u01/sq_wed.mp3",
+"text": "What's the weather like on Wednesday?",
+"voz": "chewie"
+},
+{
+"file": "u01/sq_mon.mp3",
+"text": "What is Chewie doing on Monday?",
+"voz": "chewie"
+},
+{
+"file": "u01/sq_sat.mp3",
+"text": "Why is Chewie drinking water?",
+"voz": "chewie"
+},
+{
+"file": "u01/sq_sun.mp3",
+"text": "What does Chewie get on Sunday?",
+"voz": "chewie"
+},
+{
+"file": "u01/seeds.mp3",
+"text": "Sunflower seeds",
+"voz": "nativa"
+},
+{
+"file": "u01/book.mp3",
+"text": "A book",
+"voz": "nativa"
+},
+{
+"file": "u01/s_reading.mp3",
+"text": "He's reading.",
+"voz": "nativa"
+}
+]

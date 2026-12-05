@@ -200,6 +200,9 @@ PIMG = {'🌧️':'img/u01/w_rainy.webp','🎨':'img/u01/a_draw.webp','🐹🛞'
 for l in L:
     for p in l['pasos']:
         if p.get('img') in PIMG: p['img'] = PIMG[p['img']]
+for l in L:
+    f = 'img/u01/lec_%s.webp' % l['id']
+    if os.path.exists(f): l['icono'] = f
 U = dict(id='u01', curso='pampaul', titulo="Chewie's Week", sub='Me · Days · Weather · Chores · Free time',
          emoji='🐹', dic=D, lecciones=L)
 # comprobación: todo id usado existe

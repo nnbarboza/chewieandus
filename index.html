@@ -103,7 +103,7 @@ body.cargando::before{content:'';position:fixed;top:0;left:0;height:3px;width:40
 /* nav */
 #nav{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:center;gap:8px;padding:8px 16px calc(8px + env(safe-area-inset-bottom));background:rgba(251,246,238,.94);backdrop-filter:blur(8px);border-top:2px solid var(--linea);z-index:20}
 #nav.oculta{display:none}
-#nav button{flex:1;max-width:160px;display:flex;flex-direction:column;align-items:center;font-family:var(--tit);font-weight:700;font-size:14px;color:var(--muted);padding:4px}
+#nav button{flex:1;max-width:120px;display:flex;flex-direction:column;align-items:center;font-family:var(--tit);font-weight:700;font-size:14px;color:var(--muted);padding:4px}
 #nav button span{font-size:26px;line-height:1.1}
 #nav button.on{color:var(--pri)}
 
@@ -126,6 +126,53 @@ body.cargando::before{content:'';position:fixed;top:0;left:0;height:3px;width:40
 .pareja .op img.pic{height:62px}
 .img-grande img.pic{height:170px;max-width:100%;object-fit:contain}
 .escena img.pic{width:100%;height:auto;border-radius:14px}
+/* iconos a color */
+.i-pipa{height:1.05em;width:auto;vertical-align:-.18em}
+.i-est{height:1.15em;width:auto;vertical-align:-.2em;margin:0 1px}
+.bocadillo .alt img{width:22px;opacity:.9}
+.nodo .bola img{width:58px;height:58px;object-fit:contain}
+/* jaula */
+.jaula{position:relative;aspect-ratio:3/2;border-radius:var(--r);overflow:hidden;border:2px solid var(--linea);box-shadow:var(--sombra);background:#EDE0F2 url(img/casa/jaula.webp) center/cover;touch-action:pan-y}
+.jaula .obj{position:absolute;transform:translate(-50%,-100%);touch-action:none;-webkit-user-drag:none;cursor:grab;filter:drop-shadow(0 3px 2px rgba(62,51,80,.2));transition:filter .15s}
+.jaula .obj.sel{filter:drop-shadow(0 0 0 #fff) drop-shadow(0 0 3px var(--pri)) drop-shadow(0 3px 2px rgba(62,51,80,.2))}
+.jaula .obj.arrastrando{cursor:grabbing;filter:drop-shadow(0 10px 8px rgba(62,51,80,.3))}
+.jaula-pista{position:absolute;left:8px;top:8px;background:rgba(255,253,248,.85);border-radius:10px;padding:3px 9px;font-size:12px;color:var(--muted);pointer-events:none}
+.barra-obj{display:flex;align-items:center;gap:8px;margin:10px 0 0;padding:8px 10px;min-height:64px}
+.barra-obj .nombre{flex:1;font-family:var(--tit);font-weight:700;font-size:18px;line-height:1.1;text-align:left}
+.barra-obj .nombre small{display:block;font-family:var(--txt);font-weight:600;font-size:12px;color:var(--muted)}
+.barra-obj .btn{padding:7px 10px;font-size:14px;border-radius:12px;line-height:1.05}
+.barra-obj .btn small{display:block;font-family:var(--txt);font-size:10px;font-weight:600;opacity:.75}
+.seccion{display:flex;align-items:baseline;justify-content:space-between;margin:18px 0 0}
+.prod.bloq img.pic{filter:brightness(0);opacity:.18}
+.prod.bloq .en{color:var(--muted)}
+/* medallas */
+.medallas{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px}
+.med{padding:10px 6px;text-align:center}
+.med img{width:84px;height:84px;object-fit:contain}
+.med.no img{filter:grayscale(1);opacity:.35}
+.med b{display:block;font-family:var(--tit);font-size:15px;line-height:1.1;margin-top:2px}
+.med small{display:block;font-size:11.5px;color:var(--muted);line-height:1.2;margin-top:2px}
+.med .prog{height:6px;border-radius:9px;background:#EDE5F2;margin:6px 6px 0;overflow:hidden}
+.med .prog i{display:block;height:100%;background:var(--sec)}
+.premio-hoja img.grande{width:180px;max-width:70%;margin:6px auto;display:block}
+/* compis */
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:2px 0 8px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:none;font-family:var(--tit);font-weight:700;font-size:15px;padding:6px 12px;border-radius:99px;background:var(--card);border:2px solid var(--linea)}
+.tab.on{background:var(--pri);color:#fff;border-color:var(--pri-d)}
+.fila{display:block;width:100%;text-align:left;padding:8px 12px;margin-bottom:8px}
+.fila.yo{border-color:var(--pri);background:#F4EDF8}
+.fila .cab{display:flex;align-items:center;gap:10px}
+.fila .pos{font-family:var(--tit);font-weight:800;font-size:18px;width:24px;text-align:center;color:var(--muted)}
+.fila .av{position:relative;width:48px;height:48px;flex:none}
+.fila .av img.a{width:48px;height:48px;border-radius:50%;object-fit:cover;background:var(--acc)}
+.fila .av img.podio{position:absolute;right:-6px;bottom:-4px;width:24px}
+.fila .n{flex:1;font-family:var(--tit);font-weight:700;font-size:18px}
+.fila .v{font-family:var(--tit);font-weight:800;font-size:19px;display:flex;align-items:center;gap:4px}
+.fila .det{display:none;margin-top:8px;padding-top:8px;border-top:2px dashed var(--linea);font-size:14px}
+.fila.abierta .det{display:block}
+.fila .det .meds{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+.fila .det .meds img{width:38px;height:38px}
 .ic{display:inline-block;width:1em;height:1em;background:currentColor;-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat;vertical-align:-.14em}
 .escena:has(img){padding:0;background:none;overflow:hidden}
 .u-ico{width:54px;height:54px;vertical-align:middle;margin-right:6px}
@@ -185,7 +232,9 @@ body.cargando::before{content:'';position:fixed;top:0;left:0;height:3px;width:40
 .fin{text-align:center;padding-top:30px}
 .fin img{width:150px}
 .fin h1{font-size:34px;margin:8px 0}
-.estrellas{font-size:46px;letter-spacing:6px;margin:6px 0}
+.estrellas{margin:6px 0}
+.fin .estrellas img{width:auto;height:52px;margin:0 3px}
+.fin img.i-pipa{width:auto;height:30px}
 .premio{display:inline-flex;align-items:center;gap:8px;font-family:var(--tit);font-weight:800;font-size:30px;background:var(--card);border:2px solid var(--linea);border-radius:99px;padding:6px 22px;margin:12px 0 24px;box-shadow:var(--sombra)}
 
 /* casa */
@@ -249,10 +298,14 @@ body.cargando::before{content:'';position:fixed;top:0;left:0;height:3px;width:40
   <section class="screen" id="s-casa"></section>
   <section class="screen" id="s-les"></section>
   <section class="screen" id="s-fin"></section>
+  <section class="screen" id="s-medallas"></section>
+  <section class="screen" id="s-compis"></section>
 </div>
 <nav id="nav" class="oculta">
   <button data-s="mapa"><span><i class="ic" style="--m:url(img/ui/mapa.png)"></i></span>Map</button>
-  <button data-s="casa"><span><i class="ic" style="--m:url(img/ui/casa.png)"></i></span>Chewie's house</button>
+  <button data-s="casa"><span><i class="ic" style="--m:url(img/ui/casa.png)"></i></span>Cage</button>
+  <button data-s="medallas"><span><i class="ic" style="--m:url(img/ui/medalla.png)"></i></span>Medals</button>
+  <button data-s="compis"><span><i class="ic" style="--m:url(img/ui/compis.png)"></i></span>Compis</button>
 </nav>
 <div id="glosa"></div>
 <div id="toast"></div>
@@ -262,7 +315,7 @@ body.cargando::before{content:'';position:fixed;top:0;left:0;height:3px;width:40
    Chewie&Us — app de inglés para Gina y sus compis
    Al subir versión: APP_VERSION aquí y CACHE en sw.js a la vez.
    ============================================================ */
-const APP_VERSION = '0.1.7';
+const APP_VERSION = '0.2.0';
 /* URL /exec del Apps Script (Implementar › Aplicación web). Vacía = solo funciona en el móvil. */
 const BACKEND_URL = 'https://script.google.com/macros/s/AKfycbxEFRbAeptFOth3ENSU6jZAkj0JgFLdZqyvgflRMfXxIwet06aYr7TB_eAm4kT1riYf/exec';
 
@@ -284,14 +337,14 @@ const DIA = 864e5;
 const state = {
   usuarios: [], invitados: leer(LS.inv, []), user: leer(LS.user, ''), screen: '',
   est: leer(LS.est, {}),            // progreso por usuario (fuente: este móvil + Sheet)
-  idx: null, comun: null, unidades: {}, les: null, invForm: null
+  idx: null, comun: null, unidades: {}, les: null, invForm: null, selObj: null, tabCompis: 'ganadas', filaAbierta: ''
 };
 const SEED_USUARIOS = [{ username:'gina', nombre:'Gina', color:'#C9A7EB', tienePin:true, curso:'pampaul' }];
 function E(u){
   u = u || state.user;
   const e = state.est[u] = state.est[u] || {};
   e.pipas = e.pipas || 0; e.lec = e.lec || {}; e.rep = e.rep || {}; e.casa = e.casa || []; e.puesto = e.puesto || [];
-  e.cofres = e.cofres || {}; e.hist = e.hist || [];
+  e.cofres = e.cofres || {}; e.hist = e.hist || []; e.st = e.st || {}; e.med = e.med || {}; e.jaula = e.jaula || {}; e.guardado = e.guardado || [];
   return e;
 }
 const todosUsuarios = () => state.usuarios.concat(state.invitados);
@@ -399,7 +452,7 @@ const chewSrc = p => `img/chewie/${p || 'alegre'}.webp`;
 function chewie(k, pose, peq){
   const t = UI(k);
   return `<div class="chew ${peq ? 'peq' : ''}"><img src="${chewSrc(pose)}" alt="Chewie">
-    <button class="bocadillo" data-ui="${k}"><span class="alt">🔊</span><b>${conGlosa(t.en)}</b><small>${esc(t.es)}</small></button></div>`;
+    <button class="bocadillo" data-ui="${k}"><span class="alt"><img src="img/ui/altavoz_color.webp" alt=""></span><b>${conGlosa(t.en)}</b><small>${esc(t.es)}</small></button></div>`;
 }
 document.addEventListener('click', e => { const b = e.target.closest('[data-ui]'); if(b && !e.target.closest('.w.g')) decirUI(b.dataset.ui); });
 
@@ -410,25 +463,31 @@ function goScreen(s){
   callar(); state.screen = s;
   $$('.screen').forEach(el => el.classList.toggle('active', el.id === 's-' + s));
   $$('#nav button').forEach(b => b.classList.toggle('on', b.dataset.s === s));
-  $('#nav').classList.toggle('oculta', !(s === 'mapa' || s === 'casa'));
+  $('#nav').classList.toggle('oculta', ['mapa', 'casa', 'medallas', 'compis'].indexOf(s) < 0);
   if(s === 'quien') renderQuien();
   if(s === 'mapa') renderMapa();
-  if(s === 'casa') renderCasa();
+  if(s === 'casa'){ state.selObj = null; renderCasa(); }
+  if(s === 'medallas') renderMedallas();
+  if(s === 'compis') renderCompis();
   window.scrollTo(0, 0);
 }
 $('#nav').addEventListener('click', e => { const b = e.target.closest('button[data-s]'); if(b) goScreen(b.dataset.s); });
+const PIPA = '<img class="i-pipa" src="img/ui/pipa.webp" alt="">';
+const estrellas = n => '<img class="i-est" src="img/ui/estrella.webp" alt="⭐">'.repeat(n) + '<img class="i-est" src="img/ui/estrella_vacia.webp" alt="">'.repeat(3 - n);
 function cabecera(){
   const u = yo();
   return `<div class="top"><button class="av-btn" data-acc="perfil" ${u.color ? `style="background:${esc(u.color)}"` : ''}>${avatarHTML(u)}</button>
-    <div class="nom">Hi, ${esc(u.nombre || '')}!</div><div class="pipas">🌻 <span id="nPipas">${E().pipas}</span></div></div>`;
+    <div class="nom">Hi, ${esc(u.nombre || '')}!</div><div class="pipas">${PIPA} <span id="nPipas">${E().pipas}</span></div></div>`;
 }
 
 /* ============================================================
    ¿QUIÉN ERES? + PIN + PERFIL (heredado de AventurApp)
    ============================================================ */
-const CARAS = ['🐰', '🦊', '🐼', '🐸', '🐯', '🐨', '🐶', '🐱'];
+const CARAS = ['bunny', 'fox', 'panda', 'frog', 'tiger', 'koala', 'puppy', 'kitten', 'owl'];
+const caraSrc = c => `img/invitados/${CARAS.indexOf(c) >= 0 ? c : 'bunny'}.webp`;
 const avatarSrc = u => u.avatar ? 'img/' + String(u.avatar).trim().replace(/^img\//, '') : `img/avatares/${String(u.username).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '')}.webp`;
-const avatarHTML = u => u.invitado ? `<span class="emo" style="font-size:30px;line-height:46px">${esc(u.cara || '🐰')}</span>` : `<img src="${esc(avatarSrc(u))}" alt="">`;
+const avatarDe = u => u.invitado ? caraSrc(u.cara) : avatarSrc(u);
+const avatarHTML = u => `<img src="${esc(avatarDe(u))}" alt="">`;
 function renderQuien(){
   let h = `${state.user ? `<div><button class="btn chico" data-acc="volver">← Back</button></div>` : ''}
     <img class="logo-img" src="img/logo.webp" alt="Chewie&amp;Us"><div class="lema">English adventures with Chewie</div>
@@ -437,14 +496,14 @@ function renderQuien(){
     .slice().sort((x, y) => String(x.nombre || x.username).localeCompare(String(y.nombre || y.username), 'es')).forEach(u => {
     h += `<button class="card u" data-user="${esc(u.username)}" style="background:${esc(u.color || '#FFFDF8')}"><img src="${esc(avatarSrc(u))}" alt="">${esc(u.nombre || u.username)}</button>`;
   });
-  state.invitados.forEach(u => { h += `<button class="card u" data-user="${esc(u.username)}"><span class="emo">${esc(u.cara)}</span>${esc(u.nombre)}</button>`; });
-  if(!state.invForm) h += `<button class="card u" data-acc="nuevo"><span class="emo">➕</span>Invitado/a</button>`;
+  state.invitados.forEach(u => { h += `<button class="card u" data-user="${esc(u.username)}"><img src="${caraSrc(u.cara)}" alt="">${esc(u.nombre)}</button>`; });
+  if(!state.invForm) h += `<button class="card u" data-acc="nuevo"><span class="emo" style="color:var(--pri);font-size:46px">${ic('mas')}</span>Invitado/a</button>`;
   h += `</div>`;
   if(state.invForm){
     const f = state.invForm;
     h += `<div class="card inv-form"><label for="invNombre"><b>¿Cómo te llamas?</b></label>
       <input id="invNombre" maxlength="16" autocomplete="off" value="${esc(f.nombre)}" placeholder="Tu nombre">
-      <b>Elige tu cara</b><div class="caras">${CARAS.map(c => `<button class="${f.cara === c ? 'on' : ''}" data-cara="${c}">${c}</button>`).join('')}</div>
+      <b>Elige tu cara</b><div class="caras">${CARAS.map(c => `<button class="${f.cara === c ? 'on' : ''}" data-cara="${c}"><img src="${caraSrc(c)}" alt="" style="width:100%;height:100%;object-fit:contain"></button>`).join('')}</div>
       <p class="muted" style="margin:0 0 10px;font-size:14px">Tu progreso se guarda en este móvil.</p>
       <div style="display:flex;gap:10px"><button class="btn" data-acc="cancelar">Cancelar</button><button class="btn prim" data-acc="crear" style="flex:1">¡Listo!</button></div></div>`;
   }
@@ -477,7 +536,7 @@ function entrarComo(username){ state.user = username; guardar(LS.user, username)
 function tecladoPin(u, titulo, msg0, paso, boton){
   let pin = '';
   const v = document.createElement('div'); v.className = 'velo';
-  v.innerHTML = `<div class="hoja" role="dialog"><button class="hoja-x" data-pin="x">✕</button>
+  v.innerHTML = `<div class="hoja" role="dialog"><button class="hoja-x" data-pin="x">${ic('cerrar')}</button>
     <img src="${esc(avatarSrc(u))}" alt="" class="pin-av" ${u.color ? `style="background:${esc(u.color)}"` : ''}><h2>${esc(titulo)}</h2>
     <p class="muted pin-msg" style="margin:4px 0 12px">${msg0}</p><div class="pin-dots">${'<i></i>'.repeat(4)}</div>
     <div class="pin-pad">${['1','2','3','4','5','6','7','8','9','','0','<'].map(k => k === '' ? '<span></span>' : `<button data-pin="${k}" class="pin-k">${k === '<' ? '⌫' : k}</button>`).join('')}</div>
@@ -523,8 +582,8 @@ const PALETA = ['#F6C445', '#F4A7B9', '#C9A7EB', '#9CCBE8', '#A8D8B0', '#B9D98B'
 function abrirPerfil(){
   const u = yo(), fijo = !u.invitado;
   const v = document.createElement('div'); v.className = 'velo';
-  v.innerHTML = `<div class="hoja" role="dialog"><button class="hoja-x" data-p="cerrar">✕</button>
-    ${fijo ? `<img src="${esc(avatarSrc(u))}" alt="" class="pin-av" ${u.color ? `style="background:${esc(u.color)}"` : ''}>` : `<div style="font-size:64px">${esc(u.cara)}</div>`}
+  v.innerHTML = `<div class="hoja" role="dialog"><button class="hoja-x" data-p="cerrar">${ic('cerrar')}</button>
+    ${fijo ? `<img src="${esc(avatarSrc(u))}" alt="" class="pin-av" ${u.color ? `style="background:${esc(u.color)}"` : ''}>` : `<img src="${caraSrc(u.cara)}" alt="" class="pin-av">`}
     <h2>${esc(u.nombre || '')}</h2><p class="muted" style="margin:4px 0 14px">${fijo ? 'Este móvil es tuyo' : 'Juegas como invitado/a'}</p>
     ${fijo ? `<p class="pal-t">Mi color</p><div class="paleta">${PALETA.map(c => `<button class="pal ${String(u.color || '').toUpperCase() === c ? 'on' : ''}" data-color="${c}" style="background:${c}"></button>`).join('')}</div>` : ''}
     <div class="perfil-acc">${fijo && BACKEND_URL ? `<button class="btn" data-p="pin">Cambiar mi PIN</button>` : ''}<button class="btn" data-p="cambiar">Cambiar de jugador</button></div>
@@ -569,9 +628,9 @@ function renderMapa(){
   const rep = pendientesRepaso();
   let h = cabecera() + chewie('hi', 'alegre');
   h += `<button class="card semana" data-acc="cofre" style="width:100%;text-align:left"><div class="pts">${Array.from({ length:META_SEMANA }, (_, i) => `<i class="${i < n ? 'on' : ''}"></i>`).join('')}</div>
-    <div class="t"><b>${e.cofres[semanaClave()] ? 'Chest opened! 🎉' : cofreListo ? 'Open your chest!' : 'Weekly chest'}</b>${e.cofres[semanaClave()] ? 'Vuelve la semana que viene' : `${Math.min(n, META_SEMANA)}/${META_SEMANA} lecciones esta semana`}</div>
+    <div class="t"><b>${e.cofres[semanaClave()] ? 'Chest opened!' : cofreListo ? 'Open your chest!' : 'Weekly chest'}</b>${e.cofres[semanaClave()] ? 'Vuelve la semana que viene' : `${Math.min(n, META_SEMANA)}/${META_SEMANA} lecciones esta semana · ¡trae un tesoro!`}</div>
     <div class="cofre ${cofreListo ? 'listo' : ''}"><img src="img/ui/${e.cofres[semanaClave()] ? 'cofre_abierto' : 'cofre'}.webp" alt=""></div></button>`;
-  if(rep.length >= 3) h += `<button class="card mochila" data-acc="repaso"><div class="e" style="color:var(--pri)">${ic('mochila')}</div><div><b>Chewie's backpack</b><span class="muted" style="font-size:14px">${rep.length} palabras para repasar · +🌻</span></div></button>`;
+  if(rep.length >= 3) h += `<button class="card mochila" data-acc="repaso"><img src="img/ui/repaso.webp" alt="" style="width:56px"><div><b>Chewie's backpack</b><span class="muted" style="font-size:14px">${rep.length} palabras para repasar · +${PIPA}</span></div></button>`;
   unidadesCurso().forEach(u => {
     const tit = `<h2>${u.icono ? `<img class="u-ico" src="${esc(u.icono)}" alt="">` : esc(u.emoji) + ' '}${esc(u.titulo)}</h2>`;
     if(u.pronto){ h += `<div class="card unidad pronto">${tit}<div class="sub">${esc(u.sub)} · Coming soon</div></div>`; return; }
@@ -582,8 +641,8 @@ function renderMapa(){
     U.lecciones.forEach((l, i) => {
       const r = e.lec[claveLec(U.id, l.id)], hecho = !!r, toca = !hecho && abierta;
       h += `<button class="nodo ${hecho ? 'hecho' : toca ? 'toca' : 'cerrado'}" ${hecho || toca ? `data-les="${U.id}|${l.id}"` : ''}>
-        <div class="bola">${hecho || toca ? esc(l.emoji) : `<span style="color:#A99BB5;font-size:28px">${ic('candado')}</span>`}</div><div class="info"><b>${esc(l.titulo)}</b>
-        <span class="est">${hecho ? '⭐'.repeat(r.est) + '☆'.repeat(3 - r.est) : toca ? '<span class="muted" style="font-size:14px">¡Te toca!</span>' : ''}</span></div></button>`;
+        <div class="bola">${hecho || toca ? (l.icono ? `<img src="${esc(l.icono)}" alt="">` : esc(l.emoji)) : `<span style="color:#A99BB5;font-size:28px">${ic('candado')}</span>`}</div><div class="info"><b>${esc(l.titulo)}</b>
+        <span class="est">${hecho ? estrellas(r.est) : toca ? '<span class="muted" style="font-size:14px">¡Te toca!</span>' : ''}</span></div></button>`;
       if(!hecho) abierta = false;
     });
     h += `</div></div>`;
@@ -601,7 +660,36 @@ function abrirCofre(){
   const e = E(), k = semanaClave();
   if(e.cofres[k]) return toast('Ya abriste el cofre de esta semana 🎁');
   if(leccionesSemana() < META_SEMANA) return toast(`Haz ${META_SEMANA - leccionesSemana()} lección(es) más esta semana para abrirlo`);
-  e.cofres[k] = true; e.pipas += 15; guardarEstado(true); decirUI('chest'); toast('🧰 +15 🌻 ¡Cofre abierto!'); renderMapa();
+  e.cofres[k] = true; e.st.cofres = (e.st.cofres || 0) + 1;
+  const faltan = state.comun.casa.filter(c => c.tesoro && e.casa.indexOf(c.id) < 0);
+  const t = faltan.length ? barajar(faltan)[0] : null;
+  if(t){ e.casa.push(t.id); if(t.tipo === 'ropa') e.puesto = [t.id]; } else e.pipas += 30;
+  guardarEstado(true); renderMapa();
+  hoja(`<img src="img/ui/cofre_abierto.webp" alt="" style="width:110px">
+    <h2 style="margin:4px 0">${t ? 'A treasure!' : 'Seeds!'}</h2>
+    ${t ? `<img class="grande" src="${esc(esImg(`img/casa/chewie_${t.id}.webp`) ? `img/casa/chewie_${t.id}.webp` : t.img)}" alt="">
+      <button class="btn amar" data-hoja="oir" style="margin:4px 0 6px">${ic('altavoz')} ${esc(t.en)}</button>
+      <p class="muted" style="margin:0 0 14px">${esc(t.es)} · solo se consigue en el cofre</p>`
+      : `<p class="premio">+30 ${PIPA}</p><p class="muted">¡Ya tienes todos los tesoros!</p>`}
+    <button class="btn prim full" data-hoja="${t ? 'jaula' : 'ok'}">${t ? 'Put it in my cage' : 'Great!'}</button>`, a => {
+      if(a === 'oir') hablar('casa/' + t.id, t.en, 'nativa');
+      if(a === 'jaula'){ state.selObj = t.tipo === 'ropa' ? 'chewie' : t.id; goScreen('casa'); return true; }
+      if(a === 'ok') return true;
+    });
+  setTimeout(() => decirUI(t ? 'treasure' : 'chest'), 300);
+  revisarMedallas();
+}
+/* Hoja inferior genérica: cb(acción) devuelve true para cerrar */
+function hoja(html, cb){
+  const v = document.createElement('div'); v.className = 'velo';
+  v.innerHTML = `<div class="hoja premio-hoja" role="dialog"><button class="hoja-x" data-hoja="x">${ic('cerrar')}</button>${html}</div>`;
+  document.body.appendChild(v);
+  v.addEventListener('click', e => {
+    if(e.target === v) return v.remove();
+    const b = e.target.closest('[data-hoja]'); if(!b) return;
+    if(b.dataset.hoja === 'x' || (cb && cb(b.dataset.hoja))) v.remove();
+  });
+  return v;
 }
 
 /* ============================================================
@@ -612,7 +700,7 @@ const EVALUA = { escucha:1, parejas:1, frase:1, orden:1, pregunta:1, dos:1 };
 async function empezarLeccion(uId, lId){
   const U = await unidad(uId), L = U.lecciones.find(l => l.id === lId);
   Object.values(U.dic).forEach(d => { if(esImg(d.img)){ const i = new Image(); i.src = d.img; } });  // precarga
-  state.les = { U, L, uId, lId, pasos:L.pasos, i:0, aciertos:0, total:L.pasos.filter(p => EVALUA[p.t]).length, fallos:new Set(), extra:0 };
+  state.les = { U, L, uId, lId, pasos:L.pasos, i:0, aciertos:0, total:L.pasos.filter(p => EVALUA[p.t]).length, fallos:new Set(), extra:0, nErr:0, t0:Date.now() };
   goScreen('les'); pintarPaso();
 }
 async function empezarRepaso(){
@@ -625,7 +713,7 @@ async function empezarRepaso(){
     const pool = Object.keys(U.dic).filter(k => k !== id && !!U.dic[k].img === !!U.dic[id].img && !!U.dic[k].txt === !!U.dic[id].txt && U.dic[k].en.split(' ').length < 9);
     pasos.push({ t:'escucha', id, op:barajar([id].concat(barajar(pool).slice(0, 2))), u:U.id });
   });
-  state.les = { U:null, repaso:true, pasos:barajar(pasos), i:0, aciertos:0, total:pasos.length, fallos:new Set(), extra:0 };
+  state.les = { U:null, repaso:true, pasos:barajar(pasos), i:0, aciertos:0, total:pasos.length, fallos:new Set(), extra:0, nErr:0, t0:Date.now() };
   goScreen('les'); pintarPaso();
 }
 /* Cada paso puede venir de otra unidad (repaso): */
@@ -647,7 +735,7 @@ function pintarPaso(){
   if(!p) return terminar();
   S.resuelto = false; S.err = false; S.sel = null; S.tmp = {};
   const pct = Math.round(100 * S.i / S.pasos.length);
-  let h = `<div class="les-top"><button class="x" data-l="salir">✕</button><div class="barra"><i style="width:${pct}%"></i></div><div class="pp">🌻 ${S.aciertos}</div></div>`;
+  let h = `<div class="les-top"><button class="x" data-l="salir">${ic('cerrar')}</button><div class="barra"><i style="width:${pct}%"></i></div><div class="pp">${PIPA} ${S.aciertos}</div></div>`;
   const U = Udel(p), D = id => item(p, id);
   const instr = p.t === 'dos' ? (p.hueco ? 'must' : 'pick') : INSTR[p.t];
   if(p.t !== 'pregunta') h += chewie(instr, p.t === 'historia' ? 'leyendo' : p.t === 'aprende' ? 'alegre' : 'pensativo', true);
@@ -679,7 +767,7 @@ function pintarPaso(){
   }
   if(p.t === 'pregunta'){
     const q = D(p.q);
-    h += `<div class="chew peq"><img src="${chewSrc('pensativo')}" alt=""><button class="bocadillo" data-l="repetir"><span class="alt">🔊</span><b>${conGlosa(q.en)}</b><small>${esc(q.es)}</small></button></div>`;
+    h += `<div class="chew peq"><img src="${chewSrc('pensativo')}" alt=""><button class="bocadillo" data-l="repetir"><span class="alt"><img src="img/ui/altavoz_color.webp" alt=""></span><b>${conGlosa(q.en)}</b><small>${esc(q.es)}</small></button></div>`;
     if(p.cal) z += `<div class="cal">${CAL.map(c => `<span class="${c === p.cal ? 'hoy' : ''}">${c.slice(0, 1).toUpperCase() + c.slice(1)}</span>`).join('')}</div>`;
     else if(p.img || q.img) z += `<div class="img-grande">${ico(p.img || q.img)}</div>`;
     z += `<div class="lista">` + p.op.map(id => { const d = D(id);
@@ -719,8 +807,8 @@ function pie(modo, msg, sol){
   const S = state.les, p = S.pasos[S.i], el = $('#pieLes'); if(!el) return;
   el.className = 'pie-les ' + (modo === 'bien' ? 'bien' : modo === 'mal' ? 'mal' : '');
   let h = '';
-  if(modo === 'bien') h = `<div class="msg">✅ ${esc(msg || 'Great job!')}</div>${sol ? `<div class="sol">${sol}</div>` : ''}<button class="btn ok full" data-l="seguir">Continue</button>`;
-  else if(modo === 'mal') h = `<div class="msg">💡 ${esc(msg || 'Oops! Try again!')}</div>${sol ? `<div class="sol">${sol}</div>` : ''}${S.resuelto ? `<button class="btn full" data-l="seguir" style="background:#fff">Continue</button>` : ''}`;
+  if(modo === 'bien') h = `<div class="msg">${ic('check')} ${esc(msg || 'Great job!')}</div>${sol ? `<div class="sol">${sol}</div>` : ''}<button class="btn ok full" data-l="seguir">Continue</button>`;
+  else if(modo === 'mal') h = `<div class="msg">${ic('bombilla')} ${esc(msg || 'Oops! Try again!')}</div>${sol ? `<div class="sol">${sol}</div>` : ''}${S.resuelto ? `<button class="btn full" data-l="seguir" style="background:#fff">Continue</button>` : ''}`;
   else {
     if(p.t === 'aprende') h = `<button class="btn prim full" data-l="seguir" ${S.tmp.oidos && S.tmp.oidos.size >= p.ids.length ? '' : 'disabled'}>Continue</button>`;
     else if(p.t === 'repite' || p.t === 'historia') h = `<button class="btn prim full" data-l="${p.t === 'historia' ? 'pag' : 'seguir'}">${p.t === 'repite' ? 'Continue' : 'Next ▶'}</button>`;
@@ -730,17 +818,19 @@ function pie(modo, msg, sol){
   $('.in', el).innerHTML = h;
 }
 function acierto(msg, sol){
-  const S = state.les; S.resuelto = true;
+  const S = state.les, p = S.pasos[S.i], st = E().st; S.resuelto = true;
   if(!S.err){ S.aciertos++; }
+  if(p.t === 'escucha' && !S.err){ st.escRacha = (st.escRacha || 0) + 1; st.escMax = Math.max(st.escMax || 0, st.escRacha); }
   const k = ['great', 'super', 'yes'][Math.floor(Math.random() * 3)];
   pie('bien', msg || UI(k).en, sol); poseChewie('riendo');
   if(!sol) decirUI(k);
-  const pp = $('.les-top .pp'); if(pp) pp.textContent = '🌻 ' + S.aciertos;
+  const pp = $('.les-top .pp'); if(pp) pp.innerHTML = PIPA + ' ' + S.aciertos;
 }
 function poseChewie(p){ const c = $('#s-les .chew img'); if(c) c.src = chewSrc(p); }
 function fallo(idFallo, sol, definitivo){
   const S = state.les, p = S.pasos[S.i];
-  S.err = true;
+  S.err = true; S.nErr++;
+  if(p.t === 'escucha') E().st.escRacha = 0;
   if(idFallo) S.fallos.add((p.u || (S.U && S.U.id)) + ':' + idFallo);
   if(definitivo) S.resuelto = true;
   pie('mal', definitivo ? 'Not quite!' : UI('oops').en, sol); poseChewie('oops');
@@ -753,7 +843,7 @@ $('#s-les').addEventListener('click', e => {
   const l = e.target.closest('[data-l]');
   if(l){
     const a = l.dataset.l;
-    if(a === 'salir'){ if(confirm('¿Salir de la lección? Se pierde lo de esta vez.')){ state.les = null; goScreen('mapa'); } return; }
+    if(a === 'salir'){ if(confirm('¿Salir de la lección? Se pierde lo de esta vez.')){ state.les = null; cerrarMicro(); goScreen('mapa'); } return; }
     if(a === 'seguir'){ S.i++; return pintarPaso(); }
     if(a === 'repetir') return decirItem(U, p.t === 'pregunta' ? p.q : p.id);
     if(a === 'es'){ l.outerHTML = `<div class="muted" style="margin-top:4px">${esc(U.dic[p.id].es)}</div>`; return; }
@@ -789,7 +879,7 @@ $('#s-les').addEventListener('click', e => {
       if(S.tmp.hechos >= p.ids.length) acierto();
     } else {
       [el, otro.el].forEach(x => { x.classList.remove('sel'); x.classList.add('mal'); setTimeout(() => x.classList.remove('mal'), 400); });
-      S.err = true; S.fallos.add(U.id + ':' + (lado === 'w' ? id : otro.id)); S.tmp.par = null; decirUI('oops'); poseChewie('oops');
+      S.err = true; S.nErr++; S.fallos.add(U.id + ':' + (lado === 'w' ? id : otro.id)); S.tmp.par = null; decirUI('oops'); poseChewie('oops');
     }
     return;
   }
@@ -839,7 +929,7 @@ function comprobar(){
 function pintarPagina(){
   const S = state.les, p = S.pasos[S.i], U = Udel(p), id = p.ids[S.tmp.pag], d = U.dic[id];
   $('#hist').innerHTML = `<div class="escena">${ico(d.img)}</div><div class="frase-grande">${conGlosa(d.en)}</div>
-    <div style="text-align:center"><button class="btn chico" data-l="oirpag" style="margin-right:6px">🔊</button><button class="es-btn" data-l="espag">Ver en español</button></div>
+    <div style="text-align:center"><button class="btn chico" data-l="oirpag" style="margin-right:6px">${ic('altavoz')}</button><button class="es-btn" data-l="espag">Ver en español</button></div>
     <div class="dots">${p.ids.map((_, i) => `<i class="${i === S.tmp.pag ? 'on' : ''}"></i>`).join('')}</div>`;
   setTimeout(() => decirItem(U, id), 200);
 }
@@ -849,28 +939,37 @@ $('#s-les').addEventListener('click', e => {
   if(b.dataset.l === 'oirpag') decirItem(U, id); else b.outerHTML = `<div class="muted">${esc(U.dic[id].es)}</div>`;
 });
 /* Repite: graba su voz (no sale del móvil) y la compara a oído con la de Chewie */
-let grabador = null;
+let grabador = null, micStream = null;
+/* El iPhone pide permiso cada vez que se abre el micro: lo abrimos una vez por lección y lo reutilizamos. */
+async function micro(){
+  if(micStream && micStream.getAudioTracks().some(t => t.readyState === 'live')) return micStream;
+  micStream = await navigator.mediaDevices.getUserMedia({ audio:true });
+  return micStream;
+}
+function cerrarMicro(){ try{ if(micStream) micStream.getTracks().forEach(t => t.stop()); }catch(_){} micStream = null; }
 async function grabar(btn){
   const S = state.les;
   if(grabador && grabador.state === 'recording'){ grabador.stop(); return; }
   if(!navigator.mediaDevices || !window.MediaRecorder){ toast('¡Dilo en voz alta! 🗣️'); return; }
   try{
-    const st = await navigator.mediaDevices.getUserMedia({ audio:true }), trozos = [];
+    const st = await micro(), trozos = [];
     grabador = new MediaRecorder(st);
     grabador.ondataavailable = ev => trozos.push(ev.data);
     grabador.onstop = () => {
-      st.getTracks().forEach(t => t.stop()); btn.classList.remove('grabando'); btn.innerHTML = ic('micro') + ' Again';
+      btn.classList.remove('grabando'); btn.innerHTML = ic('micro') + ' Again';
       S.tmp.miAudio = URL.createObjectURL(new Blob(trozos, { type:grabador.mimeType }));
       if(!S.tmp.grabado){ S.tmp.grabado = true; S.extra++; }
+      E().st.grabaciones = (E().st.grabaciones || 0) + 1;
       $('#miVoz').innerHTML = `<button class="btn amar" data-l="escuchame">${ic('play')} Listen to me</button><p class="muted" style="font-size:14px">¿Suena como Chewie? 🐹</p>`;
       callar(); sonando = new Audio(S.tmp.miAudio); sonando.play().catch(() => {});
     };
-    grabador.start(); btn.classList.add('grabando'); btn.textContent = '⏹ Stop';
+    grabador.start(); btn.classList.add('grabando'); btn.innerHTML = '⏹ Stop';
     setTimeout(() => { if(grabador && grabador.state === 'recording') grabador.stop(); }, 6000);
   }catch(err){ toast('Sin micrófono: ¡dilo en voz alta! 🗣️'); }
 }
 function terminar(){
-  const S = state.les, e = E(), now = Date.now();
+  const S = state.les, e = E(), now = Date.now(), st = e.st;
+  cerrarMicro();
   const ratio = S.total ? S.aciertos / S.total : 1, est = ratio >= .9 ? 3 : ratio >= .6 ? 2 : 1;
   let pipas = S.aciertos + S.extra, primera = false;
   /* Repaso (mochila de Chewie): lo acertado sube de caja; lo fallado vuelve mañana */
@@ -879,7 +978,7 @@ function terminar(){
     S.pasos.forEach(p => {
       const k = p.u + ':' + p.id, r = e.rep[k]; if(!r) return;
       if(S.fallos.has(k)){ r.caja = 0; r.prox = now + DIA / 2; }
-      else { r.caja = (r.caja || 0) + 1; if(r.caja >= CAJAS.length) delete e.rep[k]; else r.prox = now + CAJAS[r.caja] * DIA; }
+      else { st.repasadas = (st.repasadas || 0) + 1; r.caja = (r.caja || 0) + 1; if(r.caja >= CAJAS.length) delete e.rep[k]; else r.prox = now + CAJAS[r.caja] * DIA; }
     });
     pipas += 3;
   } else {
@@ -887,7 +986,19 @@ function terminar(){
     primera = !prev; if(primera) pipas += 5;
     e.lec[k] = { est:Math.max(est, prev ? prev.est : 0), veces:(prev ? prev.veces : 0) + 1, ts:new Date().toISOString() };
     S.fallos.forEach(k => { e.rep[k] = { caja:0, prox:now + DIA }; });
+    st.lecciones = (st.lecciones || 0) + 1;
+    if(est === 3) st.perfectas = (st.perfectas || 0) + 1;
+    if(S.L.pasos.some(p => p.t === 'historia')) st.cuentos = (st.cuentos || 0) + 1;
+    if(now - S.t0 < 180000) st.rapidas = (st.rapidas || 0) + 1;
   }
+  /* hábitos */
+  const d = new Date(), hora = d.getHours() + d.getMinutes() / 60, hoy = d.toISOString().slice(0, 10);
+  st.dias = Array.from(new Set((st.dias || []).concat(hoy))).slice(-400);
+  if(hora < 8.5) st.madrugada = (st.madrugada || 0) + 1;
+  if(hora >= 21) st.noche = (st.noche || 0) + 1;
+  if(d.getDay() === 6 || d.getDay() === 0){ st.finde = st.finde || {}; const w = semanaClave(); st.finde[w] = (st.finde[w] || 0) | (d.getDay() === 6 ? 1 : 2); }
+  st.fallos = (st.fallos || 0) + S.nErr;
+  st.ganadas = (st.ganadas || 0) + pipas;
   e.pipas += pipas; e.hist = e.hist.concat(new Date().toISOString()).slice(-40);
   guardarEstado(true);
   if(!yo().invitado) encolar('saveLeccion', { id:uid(), ts:new Date().toISOString(), username:state.user, unidad:S.repaso ? 'repaso' : S.uId,
@@ -895,49 +1006,198 @@ function terminar(){
   state.les = null;
   $('#s-fin').innerHTML = `<div class="fin"><img src="${chewSrc(est === 3 ? 'animando' : 'riendo')}" alt="">
     <h1>${est === 3 ? 'Amazing!' : est === 2 ? 'Great job!' : 'Well done!'}</h1>
-    <div class="estrellas">${'⭐'.repeat(est)}${'☆'.repeat(3 - est)}</div>
+    <div class="estrellas">${estrellas(est)}</div>
     <div class="muted">${S.aciertos} / ${S.total} a la primera${primera ? ' · +5 por lección nueva' : ''}</div>
-    <div class="premio">+${pipas} 🌻</div>
+    <div class="premio">+${pipas} ${PIPA}</div>
     ${S.fallos.size && !S.repaso ? `<p class="muted" style="font-size:14px">🎒 ${S.fallos.size} palabra(s) a la mochila de Chewie para repasar</p>` : ''}
     <button class="btn prim full" data-acc="mapa">Continue</button>
-    <button class="btn full" data-acc="casa" style="margin-top:10px">🏠 Spend seeds at Chewie's house</button></div>`;
+    <button class="btn full" data-acc="casa" style="margin-top:10px">${ic('casa')} Spend seeds in Chewie's cage</button></div>`;
   goScreen('fin'); decirUI('finish');
+  setTimeout(revisarMedallas, 1600);
 }
 $('#s-fin').addEventListener('click', e => { const a = e.target.closest('[data-acc]'); if(a && a.dataset.acc !== 'perfil') goScreen(a.dataset.acc); });
 
 /* ============================================================
    LA CASA DE CHEWIE — crece con el uso
    ============================================================ */
+const CHEWIE_ANCHO = 14;
+const objDe = id => state.comun.casa.find(c => c.id === id);
+function posDe(id){
+  const e = E(), c = objDe(id);
+  if(!e.jaula[id]){
+    const z = Math.max(0, ...Object.values(e.jaula).map(p => p.z || 0)) + 1;
+    e.jaula[id] = id === 'chewie' ? { x:50, y:86, z:999 } : { x:c.x, y:c.y, z };
+  }
+  return e.jaula[id];
+}
 function renderCasa(){
   const e = E(), C = state.comun.casa, mio = id => e.casa.indexOf(id) >= 0;
-  const de = sitio => C.filter(c => c.sitio === sitio && mio(c.id));
   const puesto = e.puesto.filter(id => mio(id))[0];
-  const yoImg = puesto ? `img/casa/chewie_${puesto}.webp` : chewSrc(e.casa.length ? 'riendo' : 'oops');
-  let h = cabecera() + `<div class="casa" data-ui="house"><div class="pared">${de('pared').map(c => ico(c.img)).join('')}</div>
-    <div class="suelo">${de('suelo').map(c => ico(c.img)).join('')}</div>
-    <div class="yo"><img src="${yoImg}" alt="Chewie"></div></div>
-    ${e.casa.length ? '' : `<p class="muted" style="text-align:center;font-size:14px;margin:8px 0 0">Mi casa está vacía… ¡cómprame cosas con tus pipas! 🌻</p>`}
-    <h2 style="margin:18px 0 0">Shop</h2><p class="muted" style="margin:2px 0 0;font-size:14px">Toca para oír el nombre. Gana pipas 🌻 en las lecciones.</p><div class="tienda">`;
-  C.forEach(c => {
-    const tengo = mio(c.id), lleva = puesto === c.id;
-    h += `<button class="card prod ${tengo ? 'mio' : e.pipas < c.precio ? 'caro' : ''}" data-prod="${c.id}">${tengo ? '<span class="tick">✓</span>' : ''}
-      ${ico(c.img, 'im')}<div class="en">${esc(c.en)}</div>
-      <div class="pr">${tengo ? (c.sitio === 'chewie' ? (lleva ? 'Take off' : 'Put on') : 'Mine!') : '🌻 ' + c.precio}</div></button>`;
-  });
-  $('#s-casa').innerHTML = h + `</div>`;
+  const yoImg = puesto ? `img/casa/chewie_${puesto}.webp` : chewSrc(e.casa.length ? 'alegre' : 'oops');
+  const enJaula = C.filter(c => c.tipo === 'obj' && mio(c.id) && e.guardado.indexOf(c.id) < 0);
+  const objs = enJaula.map(c => ({ id:c.id, img:c.img, ancho:c.ancho })).concat([{ id:'chewie', img:yoImg, ancho:CHEWIE_ANCHO }]);
+  let h = cabecera() + `<div class="jaula" id="jaula">${!e.casa.length ? '<div class="jaula-pista">¡Cómprame cosas con tus pipas!</div>' : '<div class="jaula-pista">Arrastra las cosas · Drag them!</div>'}` +
+    objs.map(o => { const p = posDe(o.id);
+      return `<img class="obj ${state.selObj === o.id ? 'sel' : ''}" data-o="${o.id}" src="${esc(o.img)}" alt="" draggable="false" style="left:${p.x}%;top:${p.y}%;width:${o.ancho}%;z-index:${p.z || 1}">`; }).join('') + `</div>`;
+  h += barraObjeto();
+  const tienda = C.filter(c => !c.tesoro), tesoros = C.filter(c => c.tesoro);
+  h += `<div class="seccion"><h2>Shop</h2><span class="muted" style="font-size:13px">Toca para oír el nombre</span></div><div class="tienda">` + tienda.map(c => prodHTML(c, mio, puesto)).join('') + `</div>`;
+  h += `<div class="seccion"><h2>Treasures</h2><span class="muted" style="font-size:13px">Solo en el cofre semanal</span></div><div class="tienda">` + tesoros.map(c => prodHTML(c, mio, puesto)).join('') + `</div>`;
+  $('#s-casa').innerHTML = h;
 }
+function prodHTML(c, mio, puesto){
+  const e = E(), tengo = mio(c.id), lleva = puesto === c.id, fuera = e.guardado.indexOf(c.id) >= 0;
+  const accion = !tengo ? (c.tesoro ? 'Chest' : PIPA + ' ' + c.precio) : c.tipo === 'ropa' ? (lleva ? 'Take off' : 'Put on') : fuera ? 'Put back' : 'In my cage';
+  return `<button class="card prod ${tengo ? 'mio' : c.tesoro ? 'bloq' : e.pipas < c.precio ? 'caro' : ''}" data-prod="${c.id}">${tengo ? `<span class="tick">${ic('check')}</span>` : ''}
+    ${ico(c.img, 'im')}<div class="en">${esc(c.en)}</div><div class="pr">${accion}</div></button>`;
+}
+function barraObjeto(){
+  const id = state.selObj; if(!id) return `<div class="card barra-obj"><div class="nombre">Toca algo de la jaula<small>para moverlo delante, atrás o guardarlo</small></div></div>`;
+  const c = id === 'chewie' ? { en:'Chewie', es:'¡Soy yo!' } : objDe(id);
+  return `<div class="card barra-obj"><button class="nombre" data-b="oir">${esc(c.en)}<small>${esc(c.es)}</small></button>
+    <button class="btn" data-b="front">Front<small>delante</small></button><button class="btn" data-b="back">Back<small>atrás</small></button>
+    ${id !== 'chewie' ? `<button class="btn" data-b="away">Put away<small>guardar</small></button>` : ''}</div>`;
+}
+function pintarBarra(){ const b = $('#s-casa .barra-obj'); if(b) b.outerHTML = barraObjeto(); $$('#jaula .obj').forEach(o => o.classList.toggle('sel', o.dataset.o === state.selObj)); }
+/* Arrastrar con el dedo (pointer events) */
+let arrastre = null;
+$('#s-casa').addEventListener('pointerdown', e => {
+  const o = e.target.closest('#jaula .obj'); if(!o) return;
+  e.preventDefault();
+  const j = $('#jaula').getBoundingClientRect(), p = posDe(o.dataset.o);
+  arrastre = { o, id:o.dataset.o, j, dx:e.clientX - (j.left + p.x / 100 * j.width), dy:e.clientY - (j.top + p.y / 100 * j.height), movido:false };
+  o.setPointerCapture(e.pointerId);
+  if(state.selObj !== arrastre.id){ state.selObj = arrastre.id; pintarBarra(); hablarObj(arrastre.id); }
+});
+$('#s-casa').addEventListener('pointermove', e => {
+  if(!arrastre) return;
+  const { j, o, id } = arrastre, p = posDe(id);
+  p.x = Math.max(4, Math.min(96, (e.clientX - arrastre.dx - j.left) / j.width * 100));
+  p.y = Math.max(id === 'bottle' || id === 'balloon' ? 18 : 40, Math.min(97, (e.clientY - arrastre.dy - j.top) / j.height * 100));
+  o.style.left = p.x + '%'; o.style.top = p.y + '%'; o.classList.add('arrastrando'); arrastre.movido = true;
+});
+const soltar = () => { if(!arrastre) return; arrastre.o.classList.remove('arrastrando'); if(arrastre.movido) guardarEstado(true); arrastre = null; };
+$('#s-casa').addEventListener('pointerup', soltar); $('#s-casa').addEventListener('pointercancel', soltar);
+function hablarObj(id){ if(id === 'chewie') return decirUI('house'); const c = objDe(id); if(c) hablar('casa/' + c.id, c.en, 'nativa'); }
 $('#s-casa').addEventListener('click', e => {
-  const b = e.target.closest('[data-prod]'); if(!b) return;
-  const E_ = E(), c = state.comun.casa.find(x => x.id === b.dataset.prod);
-  hablar('casa/' + c.id, c.en, 'nativa');
-  if(E_.casa.indexOf(c.id) >= 0){
-    if(c.sitio === 'chewie'){ E_.puesto = E_.puesto[0] === c.id ? [] : [c.id]; guardarEstado(true); renderCasa(); }  // una prenda a la vez
-    return;
+  const E_ = E();
+  const bb = e.target.closest('[data-b]');
+  if(bb){
+    const id = state.selObj, p = posDe(id), zs = Object.values(E_.jaula).map(q => q.z || 0);
+    if(bb.dataset.b === 'oir') return hablarObj(id);
+    if(bb.dataset.b === 'front'){ p.z = Math.max(...zs) + 1; decirUI('front'); }
+    if(bb.dataset.b === 'back'){ p.z = Math.min(...zs) - 1; decirUI('back'); }
+    if(bb.dataset.b === 'away'){ E_.guardado.push(id); state.selObj = null; decirUI('away'); }
+    guardarEstado(true); renderCasa(); return;
   }
-  if(E_.pipas < c.precio) return toast(`Te faltan ${c.precio - E_.pipas} 🌻`);
+  const b = e.target.closest('[data-prod]'); if(!b) return;
+  const c = objDe(b.dataset.prod), tengo = E_.casa.indexOf(c.id) >= 0;
+  hablar('casa/' + c.id, c.en, 'nativa');
+  if(tengo){
+    if(c.tipo === 'ropa'){
+      const poner = E_.puesto[0] !== c.id; E_.puesto = poner ? [c.id] : [];
+      if(poner){ E_.st.probadas = Array.from(new Set((E_.st.probadas || []).concat(c.id))); }
+      state.selObj = 'chewie';
+    } else {
+      const i = E_.guardado.indexOf(c.id); if(i >= 0){ E_.guardado.splice(i, 1); posDe(c.id).z = 998; }
+      state.selObj = c.id;
+    }
+    guardarEstado(true); renderCasa(); revisarMedallas(); window.scrollTo({ top:0, behavior:'smooth' }); return;
+  }
+  if(c.tesoro) return toast('Este tesoro sale del cofre semanal 🎁');
+  if(E_.pipas < c.precio) return toast(`Te faltan ${c.precio - E_.pipas} pipas 🌻`);
   if(b.dataset.seguro !== '1'){ b.dataset.seguro = '1'; $('.pr', b).textContent = '¿Comprar?'; return; }
-  E_.pipas -= c.precio; E_.casa.push(c.id); if(c.sitio === 'chewie') E_.puesto = [c.id];
-  guardarEstado(true); renderCasa(); setTimeout(() => decirUI('thanks'), 900);
+  E_.pipas -= c.precio; E_.casa.push(c.id); E_.st.compras = (E_.st.compras || 0) + 1;
+  if(c.tipo === 'ropa'){ E_.puesto = [c.id]; E_.st.probadas = Array.from(new Set((E_.st.probadas || []).concat(c.id))); state.selObj = 'chewie'; }
+  else { posDe(c.id).z = 998; state.selObj = c.id; }
+  guardarEstado(true); renderCasa(); setTimeout(() => decirUI('thanks'), 900); revisarMedallas();
+  window.scrollTo({ top:0, behavior:'smooth' });
+});
+
+/* ============================================================
+   MEDALLAS (transversales, con progreso visible)
+   ============================================================ */
+const unidadesCompletas = e => Object.values(state.unidades).filter(U => U.lecciones.every(l => e.lec[claveLec(U.id, l.id)])).length;
+const MEDALLAS = [
+  { id:'first_steps', en:'First Steps', es:'Tu primera lección', meta:1, v:(st) => st.lecciones || 0 },
+  { id:'bookworm', en:'Bookworm', es:'Lee un cuento entero', meta:1, v:(st) => st.cuentos || 0 },
+  { id:'perfect', en:'Perfect!', es:'5 lecciones con 3 estrellas', meta:5, v:(st) => st.perfectas || 0 },
+  { id:'parrot', en:'Parrot', es:'Grábate 10 veces', meta:10, v:(st) => st.grabaciones || 0 },
+  { id:'early_bird', en:'Early Bird', es:'Juega antes de las 8:30', meta:1, v:(st) => st.madrugada || 0 },
+  { id:'night_owl', en:'Night Owl', es:'Juega después de las 21:00', meta:1, v:(st) => st.noche || 0 },
+  { id:'oops_master', en:'Oops Master', es:'20 fallos… ¡así se aprende!', meta:20, v:(st) => st.fallos || 0 },
+  { id:'deja_vu', en:'Déjà vu', es:'Repite una lección 3 veces', meta:3, v:(st, e) => Math.max(0, ...Object.values(e.lec).map(l => l.veces || 0)) },
+  { id:'backpack_hero', en:'Backpack Hero', es:'Repasa 10 palabras de la mochila', meta:10, v:(st) => st.repasadas || 0 },
+  { id:'shopaholic', en:'Shopaholic', es:'Compra 5 cosas', meta:5, v:(st) => st.compras || 0 },
+  { id:'fashion', en:'Fashion Hamster', es:'Prueba 4 accesorios', meta:4, v:(st) => (st.probadas || []).length },
+  { id:'treasure_hunter', en:'Treasure Hunter', es:'Abre 3 cofres', meta:3, v:(st) => st.cofres || 0 },
+  { id:'millionaire', en:'Seed Millionaire', es:'Gana 200 pipas', meta:200, v:(st) => st.ganadas || 0 },
+  { id:'weekend', en:'Weekend Warrior', es:'Juega sábado y domingo', meta:1, v:(st) => Object.values(st.finde || {}).some(x => x === 3) ? 1 : 0 },
+  { id:'champion', en:'Unit Champion', es:'Termina una unidad entera', meta:1, v:(st, e) => unidadesCompletas(e) },
+  { id:'sharp_ears', en:'Sharp Ears', es:'10 «Listen and find» seguidos', meta:10, v:(st) => st.escMax || 0 },
+  { id:'speedy', en:'Speedy', es:'Una lección en menos de 3 min', meta:1, v:(st) => st.rapidas || 0 },
+  { id:'best_friends', en:'Best Friends', es:'Juega 10 días distintos', meta:10, v:(st) => (st.dias || []).length }
+];
+function revisarMedallas(){
+  const e = E(), nuevas = [];
+  MEDALLAS.forEach(m => { if(!e.med[m.id] && m.v(e.st, e) >= m.meta){ e.med[m.id] = new Date().toISOString(); nuevas.push(m); } });
+  if(!nuevas.length) return;
+  guardarEstado(true);
+  const una = i => {
+    const m = nuevas[i]; if(!m) return;
+    decirUI('medal');
+    hoja(`<p class="muted" style="margin:0">New medal!</p><img class="grande" src="img/medallas/${m.id}.webp" alt="">
+      <h2>${esc(m.en)}</h2><p class="muted" style="margin:4px 0 16px">${esc(m.es)}</p>
+      <button class="btn prim full" data-hoja="ok">${nuevas[i + 1] ? 'Next ▶' : 'Yay!'}</button>`, a => { if(a === 'ok'){ setTimeout(() => una(i + 1), 250); return true; } });
+  };
+  una(0);
+}
+function renderMedallas(){
+  const e = E(), n = MEDALLAS.filter(m => e.med[m.id]).length;
+  let h = cabecera() + `<div class="seccion" style="margin-top:4px"><h2>My medals</h2><span class="pipas">${n} / ${MEDALLAS.length}</span></div><div class="medallas">`;
+  MEDALLAS.forEach(m => {
+    const v = Math.min(m.meta, m.v(e.st, e)), ok = !!e.med[m.id];
+    h += `<div class="card med ${ok ? '' : 'no'}"><img src="img/medallas/${m.id}.webp" alt=""><b>${esc(m.en)}</b><small>${esc(m.es)}</small>
+      ${ok ? '' : m.meta > 1 ? `<div class="prog"><i style="width:${Math.round(100 * v / m.meta)}%"></i></div><small>${v}/${m.meta}</small>` : ''}</div>`;
+  });
+  $('#s-medallas').innerHTML = h + `</div>`;
+}
+
+/* ============================================================
+   COMPIS — ranking de la clase
+   ============================================================ */
+const RANKINGS = [
+  { id:'ganadas', en:'Seeds', es:'pipas ganadas', v:e => (e.st || {}).ganadas || 0, ico:() => PIPA },
+  { id:'lecciones', en:'Lessons', es:'lecciones', v:e => (e.st || {}).lecciones || 0, ico:() => '' },
+  { id:'estrellas', en:'Stars', es:'estrellas', v:e => Object.values(e.lec || {}).reduce((a, l) => a + (l.est || 0), 0), ico:() => '<img class="i-est" src="img/ui/estrella.webp" alt="">' },
+  { id:'medallas', en:'Medals', es:'medallas', v:e => Object.keys(e.med || {}).length, ico:() => '' },
+  { id:'dias', en:'Days', es:'días jugados', v:e => ((e.st || {}).dias || []).length, ico:() => '' }
+];
+function renderCompis(){
+  const R = RANKINGS.find(r => r.id === state.tabCompis) || RANKINGS[0];
+  const gente = state.usuarios.filter(u => String(u.activo).toUpperCase() !== 'FALSE').map(u => ({ u, e:state.est[u.username] || state.est[norm(u.username)] || {} }));
+  if(yo().invitado) gente.push({ u:yo(), e:E() });
+  gente.forEach(g => g.val = R.v(g.e));
+  gente.sort((a, b) => b.val - a.val || String(a.u.nombre).localeCompare(String(b.u.nombre), 'es'));
+  let pos = 0, prev = null;
+  let h = cabecera() + chewie('friends', 'riendo', true) + `<div class="tabs">${RANKINGS.map(r => `<button class="tab ${r.id === R.id ? 'on' : ''}" data-tab="${r.id}">${esc(r.en)}</button>`).join('')}</div>`;
+  gente.forEach((g, i) => {
+    if(g.val !== prev){ pos = i + 1; prev = g.val; }
+    const podio = g.val > 0 && pos <= 3 ? `<img class="podio" src="img/ui/${['oro', 'plata', 'bronce'][pos - 1]}.webp" alt="">` : '';
+    const meds = MEDALLAS.filter(m => (g.e.med || {})[m.id]);
+    const tes = (g.e.casa || []).filter(id => (objDe(id) || {}).tesoro).length;
+    h += `<button class="card fila ${g.u.username === state.user ? 'yo' : ''} ${state.filaAbierta === g.u.username ? 'abierta' : ''}" data-fila="${esc(g.u.username)}">
+      <div class="cab"><span class="pos">${pos}</span><span class="av"><img class="a" src="${esc(avatarDe(g.u))}" alt="" ${g.u.color ? `style="background:${esc(g.u.color)}"` : ''}>${podio}</span>
+      <span class="n">${esc(g.u.nombre || g.u.username)}</span><span class="v">${R.ico()} ${g.val}</span></div>
+      <div class="det">${PIPA} ${(g.e.st || {}).ganadas || 0} pipas · ${(g.e.st || {}).lecciones || 0} lecciones · ${RANKINGS[2].v(g.e)} estrellas · ${(g.e.casa || []).length} cosas en la jaula · ${tes} tesoros
+        <div class="meds">${meds.length ? meds.map(m => `<img src="img/medallas/${m.id}.webp" alt="${esc(m.en)}" title="${esc(m.en)}">`).join('') : '<span class="muted">Aún sin medallas</span>'}</div></div></button>`;
+  });
+  h += `<p class="muted" style="text-align:center;font-size:13px">Los resultados de los compis se actualizan al abrir la app.</p>`;
+  $('#s-compis').innerHTML = h;
+}
+$('#s-compis').addEventListener('click', e => {
+  const t = e.target.closest('[data-tab]'); if(t){ state.tabCompis = t.dataset.tab; state.filaAbierta = ''; return renderCompis(); }
+  const f = e.target.closest('[data-fila]'); if(f){ state.filaAbierta = state.filaAbierta === f.dataset.fila ? '' : f.dataset.fila; renderCompis(); }
 });
 
 /* ============================================================
@@ -985,6 +1245,7 @@ function unirEstado(local, remoto){
   r.casa = Array.from(new Set((local.casa || []).concat(remoto.casa || [])));
   r.cofres = Object.assign({}, remoto.cofres, local.cofres);
   r.hist = Array.from(new Set((local.hist || []).concat(remoto.hist || []))).sort().slice(-40);
+  r.med = Object.assign({}, remoto.med, local.med);
   return r;
 }
 function forzarActualizacion(){
@@ -994,7 +1255,7 @@ function forzarActualizacion(){
     .then(() => window.caches ? caches.keys().then(ks => Promise.all(ks.map(k => caches.delete(k)))) : null)
     .catch(() => {}).then(fin);
 }
-function repintar(){ if(state.screen === 'mapa') renderMapa(); if(state.screen === 'casa') renderCasa(); if(state.screen === 'quien') renderQuien(); }
+function repintar(){ ({ mapa:renderMapa, casa:renderCasa, quien:renderQuien, medallas:renderMedallas, compis:renderCompis }[state.screen] || (() => {}))(); }
 function arrancarPantalla(){
   if(!state.user || !todosUsuarios().some(u => u.username === state.user)) goScreen('quien'); else goScreen('mapa');
 }

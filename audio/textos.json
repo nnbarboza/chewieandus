@@ -100,6 +100,41 @@
 "voz": "chewie"
 },
 {
+"file": "ui/front.mp3",
+"text": "Bring it to the front!",
+"voz": "chewie"
+},
+{
+"file": "ui/back.mp3",
+"text": "Send it to the back!",
+"voz": "chewie"
+},
+{
+"file": "ui/away.mp3",
+"text": "Put it away!",
+"voz": "chewie"
+},
+{
+"file": "ui/drag.mp3",
+"text": "Drag the things around my cage!",
+"voz": "chewie"
+},
+{
+"file": "ui/medal.mp3",
+"text": "Wow! You got a new medal!",
+"voz": "chewie"
+},
+{
+"file": "ui/treasure.mp3",
+"text": "A treasure for my cage!",
+"voz": "chewie"
+},
+{
+"file": "ui/friends.mp3",
+"text": "Look at my friends!",
+"voz": "chewie"
+},
+{
 "file": "casa/bowl.mp3",
 "text": "a bowl of seeds",
 "voz": "nativa"
@@ -157,6 +192,51 @@
 {
 "file": "casa/crown.mp3",
 "text": "a crown",
+"voz": "nativa"
+},
+{
+"file": "casa/golden_wheel.mp3",
+"text": "a golden wheel",
+"voz": "nativa"
+},
+{
+"file": "casa/castle.mp3",
+"text": "a castle",
+"voz": "nativa"
+},
+{
+"file": "casa/rocket.mp3",
+"text": "a rocket",
+"voz": "nativa"
+},
+{
+"file": "casa/balloon.mp3",
+"text": "a hot-air balloon",
+"voz": "nativa"
+},
+{
+"file": "casa/treehouse.mp3",
+"text": "a treehouse",
+"voz": "nativa"
+},
+{
+"file": "casa/pirate_ship.mp3",
+"text": "a pirate ship",
+"voz": "nativa"
+},
+{
+"file": "casa/pirate_hat.mp3",
+"text": "a pirate hat",
+"voz": "nativa"
+},
+{
+"file": "casa/wizard_hat.mp3",
+"text": "a wizard hat",
+"voz": "nativa"
+},
+{
+"file": "casa/cape.mp3",
+"text": "a superhero cape",
 "voz": "nativa"
 },
 {

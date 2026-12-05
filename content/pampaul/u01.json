@@ -649,7 +649,8 @@
       "is"
      ]
     }
-   ]
+   ],
+   "icono": "img/u01/lec_l1.webp"
   },
   {
    "id": "l2",
@@ -760,7 +761,8 @@
      "t": "repite",
      "id": "today_q"
     }
-   ]
+   ],
+   "icono": "img/u01/lec_l2.webp"
   },
   {
    "id": "l3",
@@ -868,7 +870,8 @@
      "t": "repite",
      "id": "weather_q"
     }
-   ]
+   ],
+   "icono": "img/u01/lec_l3.webp"
   },
   {
    "id": "l4",
@@ -980,7 +983,8 @@
      "t": "repite",
      "id": "mn_wash"
     }
-   ]
+   ],
+   "icono": "img/u01/lec_l4.webp"
   },
   {
    "id": "l5",
@@ -1104,7 +1108,8 @@
      "t": "repite",
      "id": "doing_q"
     }
-   ]
+   ],
+   "icono": "img/u01/lec_l5.webp"
   },
   {
    "id": "l6",
@@ -1167,7 +1172,8 @@
      "t": "repite",
      "id": "s7"
     }
-   ]
+   ],
+   "icono": "img/u01/lec_l6.webp"
   }
  ]
 }

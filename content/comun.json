@@ -79,6 +79,34 @@
   "house": {
    "en": "This is my house!",
    "es": "¡Esta es mi casa!"
+  },
+  "front": {
+   "en": "Bring it to the front!",
+   "es": "¡Tráelo delante!"
+  },
+  "back": {
+   "en": "Send it to the back!",
+   "es": "¡Mándalo atrás!"
+  },
+  "away": {
+   "en": "Put it away!",
+   "es": "¡Guárdalo!"
+  },
+  "drag": {
+   "en": "Drag the things around my cage!",
+   "es": "¡Arrastra las cosas por mi jaula!"
+  },
+  "medal": {
+   "en": "Wow! You got a new medal!",
+   "es": "¡Hala! ¡Una medalla nueva!"
+  },
+  "treasure": {
+   "en": "A treasure for my cage!",
+   "es": "¡Un tesoro para mi jaula!"
+  },
+  "friends": {
+   "en": "Look at my friends!",
+   "es": "¡Mira a mis amigos!"
   }
  },
  "casa": [
@@ -88,7 +116,11 @@
    "es": "un cuenco de pipas",
    "img": "img/casa/bowl.webp",
    "precio": 8,
-   "sitio": "suelo"
+   "tipo": "obj",
+   "ancho": 10,
+   "x": 78,
+   "y": 84,
+   "tesoro": null
   },
   {
    "id": "bottle",
@@ -96,7 +128,11 @@
    "es": "un bebedero",
    "img": "img/casa/bottle.webp",
    "precio": 8,
-   "sitio": "pared"
+   "tipo": "obj",
+   "ancho": 7,
+   "x": 88,
+   "y": 52,
+   "tesoro": null
   },
   {
    "id": "flower",
@@ -104,7 +140,11 @@
    "es": "un girasol",
    "img": "img/casa/flower.webp",
    "precio": 6,
-   "sitio": "suelo"
+   "tipo": "obj",
+   "ancho": 9,
+   "x": 14,
+   "y": 80,
+   "tesoro": null
   },
   {
    "id": "wheel",
@@ -112,7 +152,11 @@
    "es": "una rueda",
    "img": "img/casa/wheel.webp",
    "precio": 12,
-   "sitio": "suelo"
+   "tipo": "obj",
+   "ancho": 24,
+   "x": 50,
+   "y": 74,
+   "tesoro": null
   },
   {
    "id": "ladder",
@@ -120,7 +164,11 @@
    "es": "una escalera",
    "img": "img/casa/ladder.webp",
    "precio": 12,
-   "sitio": "pared"
+   "tipo": "obj",
+   "ancho": 12,
+   "x": 32,
+   "y": 70,
+   "tesoro": null
   },
   {
    "id": "house",
@@ -128,7 +176,11 @@
    "es": "una casita",
    "img": "img/casa/house.webp",
    "precio": 15,
-   "sitio": "suelo"
+   "tipo": "obj",
+   "ancho": 22,
+   "x": 22,
+   "y": 78,
+   "tesoro": null
   },
   {
    "id": "book",
@@ -136,7 +188,11 @@
    "es": "un libro",
    "img": "img/casa/book.webp",
    "precio": 12,
-   "sitio": "suelo"
+   "tipo": "obj",
+   "ancho": 8,
+   "x": 62,
+   "y": 88,
+   "tesoro": null
   },
   {
    "id": "ball",
@@ -144,7 +200,11 @@
    "es": "una pelota",
    "img": "img/casa/ball.webp",
    "precio": 10,
-   "sitio": "suelo"
+   "tipo": "obj",
+   "ancho": 7,
+   "x": 40,
+   "y": 88,
+   "tesoro": null
   },
   {
    "id": "scarf",
@@ -152,7 +212,11 @@
    "es": "una bufanda",
    "img": "img/casa/scarf.webp",
    "precio": 20,
-   "sitio": "chewie"
+   "tipo": "ropa",
+   "ancho": 0,
+   "x": 0,
+   "y": 0,
+   "tesoro": null
   },
   {
    "id": "sunglasses",
@@ -160,7 +224,11 @@
    "es": "gafas de sol",
    "img": "img/casa/sunglasses.webp",
    "precio": 25,
-   "sitio": "chewie"
+   "tipo": "ropa",
+   "ancho": 0,
+   "x": 0,
+   "y": 0,
+   "tesoro": null
   },
   {
    "id": "hat",
@@ -168,7 +236,11 @@
    "es": "un sombrero",
    "img": "img/casa/hat.webp",
    "precio": 25,
-   "sitio": "chewie"
+   "tipo": "ropa",
+   "ancho": 0,
+   "x": 0,
+   "y": 0,
+   "tesoro": null
   },
   {
    "id": "crown",
@@ -176,7 +248,119 @@
    "es": "una corona",
    "img": "img/casa/crown.webp",
    "precio": 40,
-   "sitio": "chewie"
+   "tipo": "ropa",
+   "ancho": 0,
+   "x": 0,
+   "y": 0,
+   "tesoro": null
+  },
+  {
+   "id": "golden_wheel",
+   "en": "a golden wheel",
+   "es": "una rueda dorada",
+   "img": "img/casa/golden_wheel.webp",
+   "precio": 0,
+   "tipo": "obj",
+   "ancho": 24,
+   "x": 70,
+   "y": 74,
+   "tesoro": true
+  },
+  {
+   "id": "castle",
+   "en": "a castle",
+   "es": "un castillo",
+   "img": "img/casa/castle.webp",
+   "precio": 0,
+   "tipo": "obj",
+   "ancho": 26,
+   "x": 30,
+   "y": 76,
+   "tesoro": true
+  },
+  {
+   "id": "rocket",
+   "en": "a rocket",
+   "es": "un cohete",
+   "img": "img/casa/rocket.webp",
+   "precio": 0,
+   "tipo": "obj",
+   "ancho": 15,
+   "x": 84,
+   "y": 74,
+   "tesoro": true
+  },
+  {
+   "id": "balloon",
+   "en": "a hot-air balloon",
+   "es": "un globo aerostático",
+   "img": "img/casa/balloon.webp",
+   "precio": 0,
+   "tipo": "obj",
+   "ancho": 15,
+   "x": 62,
+   "y": 46,
+   "tesoro": true
+  },
+  {
+   "id": "treehouse",
+   "en": "a treehouse",
+   "es": "una casa del árbol",
+   "img": "img/casa/treehouse.webp",
+   "precio": 0,
+   "tipo": "obj",
+   "ancho": 24,
+   "x": 18,
+   "y": 62,
+   "tesoro": true
+  },
+  {
+   "id": "pirate_ship",
+   "en": "a pirate ship",
+   "es": "un barco pirata",
+   "img": "img/casa/pirate_ship.webp",
+   "precio": 0,
+   "tipo": "obj",
+   "ancho": 24,
+   "x": 56,
+   "y": 86,
+   "tesoro": true
+  },
+  {
+   "id": "pirate_hat",
+   "en": "a pirate hat",
+   "es": "un sombrero pirata",
+   "img": "img/casa/pirate_hat.webp",
+   "precio": 0,
+   "tipo": "ropa",
+   "ancho": 0,
+   "x": 0,
+   "y": 0,
+   "tesoro": true
+  },
+  {
+   "id": "wizard_hat",
+   "en": "a wizard hat",
+   "es": "un sombrero de mago",
+   "img": "img/casa/wizard_hat.webp",
+   "precio": 0,
+   "tipo": "ropa",
+   "ancho": 0,
+   "x": 0,
+   "y": 0,
+   "tesoro": true
+  },
+  {
+   "id": "cape",
+   "en": "a superhero cape",
+   "es": "una capa de superhéroe",
+   "img": "img/casa/cape.webp",
+   "precio": 0,
+   "tipo": "ropa",
+   "ancho": 0,
+   "x": 0,
+   "y": 0,
+   "tesoro": true
   }
  ],
  "glos": {

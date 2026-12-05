@@ -158,19 +158,17 @@ function handleSaveEstado(p) {
 
 /* ============================================================
    VOCES (Google Cloud Text-to-Speech) — se generan una vez y van al repo como MP3.
-   Script Properties: TTS_KEY (voces clásicas) y GCP_PROJECT (número de proyecto, para las Gemini).
-   Las Gemini van con OAuth: appsscript.json necesita el permiso cloud-platform (ver repo).
+   Script Properties: TTS_KEY (la misma clave de AventurApp). Sin permisos extra: solo voces clásicas.
    ============================================================ */
-/* Chewie: voz Gemini expresiva. Nativa: voz británica clara para palabras y respuestas. */
+/* Chewie: voz Chirp3-HD expresiva. Nativa: voz británica clara para palabras y respuestas. Se eligen con probarVoces(). */
 const VOZ = {
-  chewie: { name: 'Puck', languageCode: 'en-GB', model: 'gemini-3.1-flash-tts-preview',
-            prompt: 'Read aloud in a cheerful, playful British English accent, like a cute little hamster talking to a 9-year-old child. Speak clearly and a little slowly.' },
+  chewie: { name: 'en-GB-Chirp3-HD-Puck', speakingRate: 0.95 },
   nativa: { name: 'en-GB-Chirp3-HD-Aoede', speakingRate: 0.9 }
 };
 
 function _tts(texto, voz) {
   const props = PropertiesService.getScriptProperties(), key = props.getProperty('TTS_KEY');
-  const oauth = !!voz.model, proyecto = props.getProperty('GCP_PROJECT') || '21070261983';
+  const oauth = !!voz.model, proyecto = props.getProperty('GCP_PROJECT') || '';
   if (!oauth && !key) throw new Error('Falta TTS_KEY en Propiedades del script.');
   const audioConfig = { audioEncoding: 'MP3', speakingRate: voz.speakingRate || 1 };
   const input = { text: texto }; if (voz.prompt) input.prompt = voz.prompt;
@@ -188,20 +186,16 @@ function _carpeta(nombre, padre) {
   return it.hasNext() ? it.next() : (padre ? padre.createFolder(nombre) : DriveApp.createFolder(nombre));
 }
 
-/** 1) Muestras para elegir voces: británicas clásicas (palabras) y Gemini (Chewie). Drive › Chewie&Us voces › pruebas. */
+/** 1) Una muestra por cada voz británica (Chirp3-HD, Studio, Neural2) en Drive › Chewie&Us voces › pruebas. */
 function probarVoces() {
   const key = PropertiesService.getScriptProperties().getProperty('TTS_KEY');
+  if (!key) throw new Error('Falta TTS_KEY en Propiedades del script.');
   const f = _carpeta('pruebas ' + Utilities.formatDate(new Date(), 'Europe/Madrid', 'dd-MM HH.mm'), _carpeta('Chewie&Us voces'));
+  const r = JSON.parse(UrlFetchApp.fetch('https://texttospeech.googleapis.com/v1/voices?languageCode=en-GB&key=' + encodeURIComponent(key), { muteHttpExceptions: true }).getContentText());
+  if (!r.voices) throw new Error(JSON.stringify(r).slice(0, 300));
   let n = 0;
-  if (key) {
-    const r = JSON.parse(UrlFetchApp.fetch('https://texttospeech.googleapis.com/v1/voices?languageCode=en-GB&key=' + encodeURIComponent(key), { muteHttpExceptions: true }).getContentText());
-    (r.voices || []).map(v => v.name).filter(x => /^en-GB-(Neural2|Studio|Chirp3-HD)/.test(x)).sort().slice(0, 30).forEach(name => {
-      try { f.createFile(Utilities.newBlob(_tts("Today it's Tuesday. It's sunny and windy. I'm putting on my sunglasses.", { name: name, speakingRate: 0.9 }), 'audio/mpeg', 'palabras ' + name + '.mp3')); n++; }
-      catch (e) { Logger.log('✗ ' + name + ': ' + e.message); }
-    });
-  }
-  ['Puck', 'Algieba', 'Fenrir', 'Leda', 'Zephyr', 'Kore'].forEach(name => {
-    try { f.createFile(Utilities.newBlob(_tts("Hi! I'm Chewie! You mustn't wash a hamster with water. I love sunflower seeds!", Object.assign({}, VOZ.chewie, { name: name })), 'audio/mpeg', 'chewie ' + name + '.mp3')); n++; }
+  r.voices.map(v => v.name).filter(x => /^en-GB-(Chirp3-HD|Studio|Neural2)/.test(x)).sort().slice(0, 40).forEach(name => {
+    try { f.createFile(Utilities.newBlob(_tts("Hi! I'm Chewie! Today it's Tuesday and it's sunny. You mustn't wash a hamster with water!", { name: name, speakingRate: 0.95 }), 'audio/mpeg', name.replace('en-GB-', '') + '.mp3')); n++; }
     catch (e) { Logger.log('✗ ' + name + ': ' + e.message); }
   });
   Logger.log('✅ ' + n + ' muestras: ' + f.getUrl());

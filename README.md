@@ -21,10 +21,10 @@ PWA para practicar inglés (Kids&Us · Pam&Paul) con Chewie de guía. Hecha por 
 - Sheet: `Usuarios`, `Lecciones` (una fila por lección), `Estado` (JSON por usuario), `Invitados`, `Config`.
 
 ## Backend
-1. Sheet › Extensiones › Apps Script › pegar `Code.gs`. En Configuración del proyecto marcar «Mostrar appsscript.json» y pegar `appsscript.json`.
+1. Sheet › Extensiones › Apps Script › pegar `Code.gs`.
 2. Ejecutar `setup()`.
 3. Implementar › Nueva implementación › Aplicación web (Ejecutar como: yo · Acceso: cualquier usuario) → URL `/exec` en `BACKEND_URL` de `index.html`.
 4. Cambios en handlers → Gestionar implementaciones › ✏️ › Versión nueva.
 
 ## Voces
-Propiedades del script: `TTS_KEY` y `GCP_PROJECT` (las de AventurApp). `probarVoces()` → muestras en Drive. `generarAudios()` → Drive › Chewie&Us voces › audio (repetir hasta «Todo listo»). Descargar la carpeta y subirla a `audio/`.
+Propiedad del script: `TTS_KEY` (la de AventurApp). `probarVoces()` → muestras en Drive. `generarAudios()` → Drive › Chewie&Us voces › audio (repetir hasta «Todo listo»). Descargar la carpeta y subirla a `audio/`.

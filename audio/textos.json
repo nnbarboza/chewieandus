@@ -135,18 +135,8 @@
 "voz": "chewie"
 },
 {
-"file": "casa/bowl.mp3",
-"text": "a bowl of seeds",
-"voz": "nativa"
-},
-{
-"file": "casa/bottle.mp3",
-"text": "a water bottle",
-"voz": "nativa"
-},
-{
-"file": "casa/flower.mp3",
-"text": "a sunflower",
+"file": "casa/house.mp3",
+"text": "a little house",
 "voz": "nativa"
 },
 {
@@ -160,8 +150,108 @@
 "voz": "nativa"
 },
 {
-"file": "casa/house.mp3",
-"text": "a little house",
+"file": "casa/bottle.mp3",
+"text": "a water bottle",
+"voz": "nativa"
+},
+{
+"file": "casa/log.mp3",
+"text": "a log tunnel",
+"voz": "nativa"
+},
+{
+"file": "casa/bridge.mp3",
+"text": "a bridge",
+"voz": "nativa"
+},
+{
+"file": "casa/nest.mp3",
+"text": "a cosy bed",
+"voz": "nativa"
+},
+{
+"file": "casa/hammock.mp3",
+"text": "a hammock",
+"voz": "nativa"
+},
+{
+"file": "casa/mushroom.mp3",
+"text": "a mushroom house",
+"voz": "nativa"
+},
+{
+"file": "casa/coconut.mp3",
+"text": "a coconut house",
+"voz": "nativa"
+},
+{
+"file": "casa/box.mp3",
+"text": "a cardboard box",
+"voz": "nativa"
+},
+{
+"file": "casa/bookshelf.mp3",
+"text": "a bookshelf",
+"voz": "nativa"
+},
+{
+"file": "casa/rug.mp3",
+"text": "a rug",
+"voz": "nativa"
+},
+{
+"file": "casa/bowl.mp3",
+"text": "a bowl of seeds",
+"voz": "nativa"
+},
+{
+"file": "casa/apple.mp3",
+"text": "an apple",
+"voz": "nativa"
+},
+{
+"file": "casa/carrot.mp3",
+"text": "a carrot",
+"voz": "nativa"
+},
+{
+"file": "casa/strawberry.mp3",
+"text": "a strawberry",
+"voz": "nativa"
+},
+{
+"file": "casa/broccoli.mp3",
+"text": "some broccoli",
+"voz": "nativa"
+},
+{
+"file": "casa/cucumber.mp3",
+"text": "a cucumber",
+"voz": "nativa"
+},
+{
+"file": "casa/blueberries.mp3",
+"text": "some blueberries",
+"voz": "nativa"
+},
+{
+"file": "casa/banana.mp3",
+"text": "a banana",
+"voz": "nativa"
+},
+{
+"file": "casa/oats.mp3",
+"text": "some oats",
+"voz": "nativa"
+},
+{
+"file": "casa/sunflower_head.mp3",
+"text": "a big sunflower",
+"voz": "nativa"
+},
+{
+"file": "casa/ball.mp3",
+"text": "a ball",
 "voz": "nativa"
 },
 {
@@ -170,8 +260,98 @@
 "voz": "nativa"
 },
 {
-"file": "casa/ball.mp3",
-"text": "a ball",
+"file": "casa/seesaw.mp3",
+"text": "a seesaw",
+"voz": "nativa"
+},
+{
+"file": "casa/slide.mp3",
+"text": "a slide",
+"voz": "nativa"
+},
+{
+"file": "casa/swing.mp3",
+"text": "a swing",
+"voz": "nativa"
+},
+{
+"file": "casa/tube_maze.mp3",
+"text": "a tube maze",
+"voz": "nativa"
+},
+{
+"file": "casa/piano.mp3",
+"text": "a piano",
+"voz": "nativa"
+},
+{
+"file": "casa/guitar.mp3",
+"text": "a guitar",
+"voz": "nativa"
+},
+{
+"file": "casa/easel.mp3",
+"text": "an easel",
+"voz": "nativa"
+},
+{
+"file": "casa/teddy.mp3",
+"text": "a teddy bear",
+"voz": "nativa"
+},
+{
+"file": "casa/tent.mp3",
+"text": "a tent",
+"voz": "nativa"
+},
+{
+"file": "casa/flower.mp3",
+"text": "a sunflower",
+"voz": "nativa"
+},
+{
+"file": "casa/hanging_plant.mp3",
+"text": "a hanging plant",
+"voz": "nativa"
+},
+{
+"file": "casa/fairy_lights.mp3",
+"text": "fairy lights",
+"voz": "nativa"
+},
+{
+"file": "casa/cactus.mp3",
+"text": "a cactus",
+"voz": "nativa"
+},
+{
+"file": "casa/lamp.mp3",
+"text": "a lamp",
+"voz": "nativa"
+},
+{
+"file": "casa/picture.mp3",
+"text": "a picture",
+"voz": "nativa"
+},
+{
+"file": "casa/stones.mp3",
+"text": "some stones",
+"voz": "nativa"
+},
+{
+"file": "casa/fountain.mp3",
+"text": "a fountain",
+"voz": "nativa"
+},
+{
+"file": "casa/garland.mp3",
+"text": "some flags",
+"voz": "nativa"
+},
+{
+"file": "casa/cushion.mp3",
+"text": "a cushion",
 "voz": "nativa"
 },
 {
@@ -192,6 +372,31 @@
 {
 "file": "casa/crown.mp3",
 "text": "a crown",
+"voz": "nativa"
+},
+{
+"file": "casa/bow_tie.mp3",
+"text": "a bow tie",
+"voz": "nativa"
+},
+{
+"file": "casa/flower_crown.mp3",
+"text": "a flower crown",
+"voz": "nativa"
+},
+{
+"file": "casa/beanie.mp3",
+"text": "a beanie",
+"voz": "nativa"
+},
+{
+"file": "casa/headphones.mp3",
+"text": "headphones",
+"voz": "nativa"
+},
+{
+"file": "casa/backpack.mp3",
+"text": "a backpack",
 "voz": "nativa"
 },
 {

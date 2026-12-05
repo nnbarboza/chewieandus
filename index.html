@@ -315,7 +315,7 @@ body.cargando::before{content:'';position:fixed;top:0;left:0;height:3px;width:40
    Chewie&Us — app de inglés para Gina y sus compis
    Al subir versión: APP_VERSION aquí y CACHE en sw.js a la vez.
    ============================================================ */
-const APP_VERSION = '0.2.0';
+const APP_VERSION = '0.2.1';
 /* URL /exec del Apps Script (Implementar › Aplicación web). Vacía = solo funciona en el móvil. */
 const BACKEND_URL = 'https://script.google.com/macros/s/AKfycbxEFRbAeptFOth3ENSU6jZAkj0JgFLdZqyvgflRMfXxIwet06aYr7TB_eAm4kT1riYf/exec';
 
@@ -1021,6 +1021,7 @@ $('#s-fin').addEventListener('click', e => { const a = e.target.closest('[data-a
    LA CASA DE CHEWIE — crece con el uso
    ============================================================ */
 const CHEWIE_ANCHO = 14;
+const CATS = [['home', 'Home'], ['food', 'Food'], ['toys', 'Toys'], ['deco', 'Deco'], ['clothes', 'Clothes'], ['treasures', 'Treasures']];
 const objDe = id => state.comun.casa.find(c => c.id === id);
 function posDe(id){
   const e = E(), c = objDe(id);
@@ -1040,9 +1041,10 @@ function renderCasa(){
     objs.map(o => { const p = posDe(o.id);
       return `<img class="obj ${state.selObj === o.id ? 'sel' : ''}" data-o="${o.id}" src="${esc(o.img)}" alt="" draggable="false" style="left:${p.x}%;top:${p.y}%;width:${o.ancho}%;z-index:${p.z || 1}">`; }).join('') + `</div>`;
   h += barraObjeto();
-  const tienda = C.filter(c => !c.tesoro), tesoros = C.filter(c => c.tesoro);
-  h += `<div class="seccion"><h2>Shop</h2><span class="muted" style="font-size:13px">Toca para oír el nombre</span></div><div class="tienda">` + tienda.map(c => prodHTML(c, mio, puesto)).join('') + `</div>`;
-  h += `<div class="seccion"><h2>Treasures</h2><span class="muted" style="font-size:13px">Solo en el cofre semanal</span></div><div class="tienda">` + tesoros.map(c => prodHTML(c, mio, puesto)).join('') + `</div>`;
+  const cat = state.tabTienda || 'home', lista = C.filter(c => (c.cat || 'home') === cat);
+  h += `<div class="seccion"><h2>Shop</h2><span class="muted" style="font-size:13px">${cat === 'treasures' ? 'Solo en el cofre semanal' : 'Toca para oír el nombre'}</span></div>
+    <div class="tabs" style="margin-top:8px">${CATS.map(k => `<button class="tab ${k[0] === cat ? 'on' : ''}" data-cat="${k[0]}">${k[1]}</button>`).join('')}</div>
+    <div class="tienda" style="margin-top:4px">` + lista.map(c => prodHTML(c, mio, puesto)).join('') + `</div>`;
   $('#s-casa').innerHTML = h;
 }
 function prodHTML(c, mio, puesto){
@@ -1073,7 +1075,7 @@ $('#s-casa').addEventListener('pointermove', e => {
   if(!arrastre) return;
   const { j, o, id } = arrastre, p = posDe(id);
   p.x = Math.max(4, Math.min(96, (e.clientX - arrastre.dx - j.left) / j.width * 100));
-  p.y = Math.max(id === 'bottle' || id === 'balloon' ? 18 : 40, Math.min(97, (e.clientY - arrastre.dy - j.top) / j.height * 100));
+  p.y = Math.max((objDe(id) || {}).cuelga ? 12 : 40, Math.min(97, (e.clientY - arrastre.dy - j.top) / j.height * 100));
   o.style.left = p.x + '%'; o.style.top = p.y + '%'; o.classList.add('arrastrando'); arrastre.movido = true;
 });
 const soltar = () => { if(!arrastre) return; arrastre.o.classList.remove('arrastrando'); if(arrastre.movido) guardarEstado(true); arrastre = null; };
@@ -1081,6 +1083,7 @@ $('#s-casa').addEventListener('pointerup', soltar); $('#s-casa').addEventListene
 function hablarObj(id){ if(id === 'chewie') return decirUI('house'); const c = objDe(id); if(c) hablar('casa/' + c.id, c.en, 'nativa'); }
 $('#s-casa').addEventListener('click', e => {
   const E_ = E();
+  const tc = e.target.closest('[data-cat]'); if(tc){ state.tabTienda = tc.dataset.cat; const y = scrollY; renderCasa(); scrollTo(0, y); return; }
   const bb = e.target.closest('[data-b]');
   if(bb){
     const id = state.selObj, p = posDe(id), zs = Object.values(E_.jaula).map(q => q.z || 0);

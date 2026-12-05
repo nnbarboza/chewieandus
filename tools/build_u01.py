@@ -200,6 +200,16 @@ PIMG = {'🌧️':'img/u01/w_rainy.webp','🎨':'img/u01/a_draw.webp','🐹🛞'
 for l in L:
     for p in l['pasos']:
         if p.get('img') in PIMG: p['img'] = PIMG[p['img']]
+# Palabra clave para los juegos de deletrear (sopa de letras, crucigrama): dibujo + audio → palabra
+W = {'hello':'hello','w_sunny':'sunny','w_rainy':'rainy','w_windy':'windy','w_snowy':'snowy','w_cloudy':'cloudy','w_hot':'hot','w_cold':'cold',
+     'c_scarf':'scarf','c_umbrella':'umbrella','c_jacket':'jacket','c_boots':'boots','c_sunglasses':'sunglasses',
+     'ch_feed':'feed','ch_water':'water','ch_clean':'clean','ch_play':'play','ch_sand':'sand','mn_wash':'wash',
+     'b_hungry':'hungry','b_thirsty':'thirsty','b_tired':'tired','h_sleep':'sleep','h_eat':'eat','h_wheel':'wheel',
+     'a_read':'read','a_draw':'draw','a_music':'music','a_phone':'phone','x_bed':'bed','seeds':'seeds','book':'book','weekend':'weekend'}
+W.update({'n%d' % i: n for i, n in enumerate(NUM, 1)})
+W.update({'d_' + k: en.lower() for k, en, es in DAYS})
+for k, w in W.items():
+    if k in D: D[k]['w'] = w
 for l in L:
     f = 'img/u01/lec_%s.webp' % l['id']
     if os.path.exists(f): l['icono'] = f

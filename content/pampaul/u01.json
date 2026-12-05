@@ -8,7 +8,8 @@
   "hello": {
    "en": "Hello!",
    "es": "¡Hola!",
-   "img": "img/u01/hello.webp"
+   "img": "img/u01/hello.webp",
+   "w": "hello"
   },
   "name_q": {
    "en": "What's your name?",
@@ -46,115 +47,134 @@
    "en": "one",
    "es": "uno",
    "img": "1",
-   "txt": true
+   "txt": true,
+   "w": "one"
   },
   "n2": {
    "en": "two",
    "es": "dos",
    "img": "2",
-   "txt": true
+   "txt": true,
+   "w": "two"
   },
   "n3": {
    "en": "three",
    "es": "tres",
    "img": "3",
-   "txt": true
+   "txt": true,
+   "w": "three"
   },
   "n4": {
    "en": "four",
    "es": "cuatro",
    "img": "4",
-   "txt": true
+   "txt": true,
+   "w": "four"
   },
   "n5": {
    "en": "five",
    "es": "cinco",
    "img": "5",
-   "txt": true
+   "txt": true,
+   "w": "five"
   },
   "n6": {
    "en": "six",
    "es": "seis",
    "img": "6",
-   "txt": true
+   "txt": true,
+   "w": "six"
   },
   "n7": {
    "en": "seven",
    "es": "siete",
    "img": "7",
-   "txt": true
+   "txt": true,
+   "w": "seven"
   },
   "n8": {
    "en": "eight",
    "es": "ocho",
    "img": "8",
-   "txt": true
+   "txt": true,
+   "w": "eight"
   },
   "n9": {
    "en": "nine",
    "es": "nueve",
    "img": "9",
-   "txt": true
+   "txt": true,
+   "w": "nine"
   },
   "n10": {
    "en": "ten",
    "es": "diez",
    "img": "10",
-   "txt": true
+   "txt": true,
+   "w": "ten"
   },
   "n11": {
    "en": "eleven",
    "es": "once",
    "img": "11",
-   "txt": true
+   "txt": true,
+   "w": "eleven"
   },
   "n12": {
    "en": "twelve",
    "es": "doce",
    "img": "12",
-   "txt": true
+   "txt": true,
+   "w": "twelve"
   },
   "d_mon": {
    "en": "Monday",
    "es": "lunes",
    "img": "Mon",
-   "txt": true
+   "txt": true,
+   "w": "monday"
   },
   "d_tue": {
    "en": "Tuesday",
    "es": "martes",
    "img": "Tue",
-   "txt": true
+   "txt": true,
+   "w": "tuesday"
   },
   "d_wed": {
    "en": "Wednesday",
    "es": "miércoles",
    "img": "Wed",
-   "txt": true
+   "txt": true,
+   "w": "wednesday"
   },
   "d_thu": {
    "en": "Thursday",
    "es": "jueves",
    "img": "Thu",
-   "txt": true
+   "txt": true,
+   "w": "thursday"
   },
   "d_fri": {
    "en": "Friday",
    "es": "viernes",
    "img": "Fri",
-   "txt": true
+   "txt": true,
+   "w": "friday"
   },
   "d_sat": {
    "en": "Saturday",
    "es": "sábado",
    "img": "Sat",
-   "txt": true
+   "txt": true,
+   "w": "saturday"
   },
   "d_sun": {
    "en": "Sunday",
    "es": "domingo",
    "img": "Sun",
-   "txt": true
+   "txt": true,
+   "w": "sunday"
   },
   "today_q": {
    "en": "What day is it today?",
@@ -186,42 +206,50 @@
   "weekend": {
    "en": "Saturday and Sunday are the weekend!",
    "es": "¡El sábado y el domingo son el fin de semana!",
-   "img": "img/u01/weekend.webp"
+   "img": "img/u01/weekend.webp",
+   "w": "weekend"
   },
   "w_sunny": {
    "en": "It's sunny.",
    "es": "Hace sol.",
-   "img": "img/u01/w_sunny.webp"
+   "img": "img/u01/w_sunny.webp",
+   "w": "sunny"
   },
   "w_rainy": {
    "en": "It's rainy.",
    "es": "Está lloviendo.",
-   "img": "img/u01/w_rainy.webp"
+   "img": "img/u01/w_rainy.webp",
+   "w": "rainy"
   },
   "w_windy": {
    "en": "It's windy.",
    "es": "Hace viento.",
-   "img": "img/u01/w_windy.webp"
+   "img": "img/u01/w_windy.webp",
+   "w": "windy"
   },
   "w_snowy": {
    "en": "It's snowy.",
    "es": "Está nevando.",
-   "img": "img/u01/w_snowy.webp"
+   "img": "img/u01/w_snowy.webp",
+   "w": "snowy"
   },
   "w_cloudy": {
    "en": "It's cloudy.",
    "es": "Está nublado.",
-   "img": "img/u01/w_cloudy.webp"
+   "img": "img/u01/w_cloudy.webp",
+   "w": "cloudy"
   },
   "w_hot": {
    "en": "It's hot.",
    "es": "Hace calor.",
-   "img": "img/u01/w_hot.webp"
+   "img": "img/u01/w_hot.webp",
+   "w": "hot"
   },
   "w_cold": {
    "en": "It's cold.",
    "es": "Hace frío.",
-   "img": "img/u01/w_cold.webp"
+   "img": "img/u01/w_cold.webp",
+   "w": "cold"
   },
   "weather_q": {
    "en": "What's the weather like today?",
@@ -231,27 +259,32 @@
   "c_sunglasses": {
    "en": "sunglasses",
    "es": "gafas de sol",
-   "img": "img/u01/c_sunglasses.webp"
+   "img": "img/u01/c_sunglasses.webp",
+   "w": "sunglasses"
   },
   "c_scarf": {
    "en": "a scarf",
    "es": "una bufanda",
-   "img": "img/u01/c_scarf.webp"
+   "img": "img/u01/c_scarf.webp",
+   "w": "scarf"
   },
   "c_umbrella": {
    "en": "an umbrella",
    "es": "un paraguas",
-   "img": "img/u01/c_umbrella.webp"
+   "img": "img/u01/c_umbrella.webp",
+   "w": "umbrella"
   },
   "c_jacket": {
    "en": "a jacket",
    "es": "una chaqueta",
-   "img": "img/u01/c_jacket.webp"
+   "img": "img/u01/c_jacket.webp",
+   "w": "jacket"
   },
   "c_boots": {
    "en": "boots",
    "es": "botas",
-   "img": "img/u01/c_boots.webp"
+   "img": "img/u01/c_boots.webp",
+   "w": "boots"
   },
   "need_rain": {
    "en": "It's rainy. What do you need?",
@@ -279,27 +312,32 @@
   "ch_feed": {
    "en": "feed Chewie",
    "es": "dar de comer a Chewie",
-   "img": "img/u01/ch_feed.webp"
+   "img": "img/u01/ch_feed.webp",
+   "w": "feed"
   },
   "ch_water": {
    "en": "give him water",
    "es": "darle agua",
-   "img": "img/u01/ch_water.webp"
+   "img": "img/u01/ch_water.webp",
+   "w": "water"
   },
   "ch_clean": {
    "en": "clean his cage",
    "es": "limpiar su jaula",
-   "img": "img/u01/ch_clean.webp"
+   "img": "img/u01/ch_clean.webp",
+   "w": "clean"
   },
   "ch_play": {
    "en": "play with him",
    "es": "jugar con él",
-   "img": "img/u01/ch_play.webp"
+   "img": "img/u01/ch_play.webp",
+   "w": "play"
   },
   "ch_sand": {
    "en": "give him a sand bath",
    "es": "darle un baño de arena",
-   "img": "img/u01/ch_sand.webp"
+   "img": "img/u01/ch_sand.webp",
+   "w": "sand"
   },
   "ch_gentle": {
    "en": "be gentle",
@@ -324,7 +362,8 @@
   "mn_wash": {
    "en": "You mustn't wash a hamster with water!",
    "es": "¡No puedes lavar a un hámster con agua!",
-   "img": "img/u01/mn_wash.webp"
+   "img": "img/u01/mn_wash.webp",
+   "w": "wash"
   },
   "mn_wake": {
    "en": "You mustn't wake him up in the day. Hamsters sleep in the day!",
@@ -351,17 +390,20 @@
   "b_hungry": {
    "en": "Because he's hungry.",
    "es": "Porque tiene hambre.",
-   "img": "img/chewie/hambre.webp"
+   "img": "img/chewie/hambre.webp",
+   "w": "hungry"
   },
   "b_thirsty": {
    "en": "Because he's thirsty.",
    "es": "Porque tiene sed.",
-   "img": "img/chewie/sed.webp"
+   "img": "img/chewie/sed.webp",
+   "w": "thirsty"
   },
   "b_tired": {
    "en": "Because he's tired.",
    "es": "Porque está cansado.",
-   "img": "img/chewie/cansado.webp"
+   "img": "img/chewie/cansado.webp",
+   "w": "tired"
   },
   "we_feed": {
    "en": "We must feed Chewie.",
@@ -371,12 +413,14 @@
   "a_read": {
    "en": "I'm reading.",
    "es": "Estoy leyendo.",
-   "img": "img/u01/a_read.webp"
+   "img": "img/u01/a_read.webp",
+   "w": "read"
   },
   "a_draw": {
    "en": "I'm drawing.",
    "es": "Estoy dibujando.",
-   "img": "img/u01/a_draw.webp"
+   "img": "img/u01/a_draw.webp",
+   "w": "draw"
   },
   "a_game": {
    "en": "I'm playing a video game.",
@@ -386,7 +430,8 @@
   "a_music": {
    "en": "I'm listening to music.",
    "es": "Estoy escuchando música.",
-   "img": "img/u01/a_music.webp"
+   "img": "img/u01/a_music.webp",
+   "w": "music"
   },
   "a_tv": {
    "en": "I'm watching TV.",
@@ -396,7 +441,8 @@
   "a_phone": {
    "en": "I'm talking on the phone.",
    "es": "Estoy hablando por teléfono.",
-   "img": "img/u01/a_phone.webp"
+   "img": "img/u01/a_phone.webp",
+   "w": "phone"
   },
   "doing_q": {
    "en": "What are you doing?",
@@ -411,17 +457,20 @@
   "h_wheel": {
    "en": "He's running on his wheel.",
    "es": "Está corriendo en su rueda.",
-   "img": "img/chewie/rueda.webp"
+   "img": "img/chewie/rueda.webp",
+   "w": "wheel"
   },
   "h_sleep": {
    "en": "He's sleeping.",
    "es": "Está durmiendo.",
-   "img": "img/chewie/casita.webp"
+   "img": "img/chewie/casita.webp",
+   "w": "sleep"
   },
   "h_eat": {
    "en": "He's eating seeds.",
    "es": "Está comiendo pipas.",
-   "img": "img/chewie/pipas.webp"
+   "img": "img/chewie/pipas.webp",
+   "w": "eat"
   },
   "chore": {
    "en": "Chore",
@@ -436,7 +485,8 @@
   "x_bed": {
    "en": "make your bed",
    "es": "hacer la cama",
-   "img": "img/u01/x_bed.webp"
+   "img": "img/u01/x_bed.webp",
+   "w": "bed"
   },
   "x_rubbish": {
    "en": "take out the rubbish",
@@ -518,12 +568,14 @@
   "seeds": {
    "en": "Sunflower seeds",
    "es": "Pipas de girasol",
-   "img": "img/u01/seeds.webp"
+   "img": "img/u01/seeds.webp",
+   "w": "seeds"
   },
   "book": {
    "en": "A book",
    "es": "Un libro",
-   "img": "img/u01/book.webp"
+   "img": "img/u01/book.webp",
+   "w": "book"
   },
   "s_reading": {
    "en": "He's reading.",

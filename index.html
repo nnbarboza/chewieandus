@@ -95,6 +95,7 @@ body.cargando::before{content:'';position:fixed;top:0;left:0;height:3px;width:40
 .nodo.toca .bola{background:var(--pri);box-shadow:0 5px 0 var(--pri-d),0 8px 14px rgba(62,51,80,.12);animation:late 1.6s ease-in-out infinite}
 @keyframes late{50%{transform:scale(1.06)}}
 .nodo.cerrado{opacity:.5}
+.nodo.manana .bola{background:#3E3350;box-shadow:0 5px 0 #2A2236,0 8px 14px rgba(62,51,80,.12)}
 .nodo.cerrado .bola{background:#E6E0EA;box-shadow:0 5px 0 #CFC6D6}
 .nodo .info b{font-family:var(--tit);font-size:19px;display:block;line-height:1.1}
 .nodo .est{font-size:15px;letter-spacing:1px}
@@ -103,7 +104,7 @@ body.cargando::before{content:'';position:fixed;top:0;left:0;height:3px;width:40
 /* nav */
 #nav{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:center;gap:8px;padding:8px 16px calc(8px + env(safe-area-inset-bottom));background:rgba(251,246,238,.94);backdrop-filter:blur(8px);border-top:2px solid var(--linea);z-index:20}
 #nav.oculta{display:none}
-#nav button{flex:1;max-width:120px;display:flex;flex-direction:column;align-items:center;font-family:var(--tit);font-weight:700;font-size:14px;color:var(--muted);padding:4px}
+#nav button{flex:1;max-width:96px;display:flex;flex-direction:column;align-items:center;font-family:var(--tit);font-weight:700;font-size:14px;color:var(--muted);padding:4px}
 #nav button span{font-size:26px;line-height:1.1}
 #nav button.on{color:var(--pri)}
 
@@ -132,10 +133,21 @@ body.cargando::before{content:'';position:fixed;top:0;left:0;height:3px;width:40
 .bocadillo .alt img{width:22px;opacity:.9}
 .nodo .bola img{width:58px;height:58px;object-fit:contain}
 /* jaula */
-.jaula{position:relative;aspect-ratio:3/2;border-radius:var(--r);overflow:hidden;border:2px solid var(--linea);box-shadow:var(--sombra);background:#EDE0F2 url(img/casa/jaula.webp) center/cover;touch-action:pan-y}
+.jaula{position:relative;aspect-ratio:3/2;border-radius:var(--r);overflow:hidden;border:2px solid var(--linea);box-shadow:var(--sombra);background:#EDE0F2 center/cover no-repeat;touch-action:pan-y}
 .jaula .obj{position:absolute;transform:translate(-50%,-100%);touch-action:none;-webkit-user-drag:none;cursor:grab;filter:drop-shadow(0 3px 2px rgba(62,51,80,.2));transition:filter .15s}
 .jaula .obj.sel{filter:drop-shadow(0 0 0 #fff) drop-shadow(0 0 3px var(--pri)) drop-shadow(0 3px 2px rgba(62,51,80,.2))}
 .jaula .obj.arrastrando{cursor:grabbing;filter:drop-shadow(0 10px 8px rgba(62,51,80,.3))}
+.jaula .btn-full{position:absolute;right:8px;top:8px;z-index:1001;width:36px;height:36px;border-radius:12px;background:rgba(255,253,248,.88);font-size:20px;font-weight:800;color:var(--pri);display:grid;place-items:center}
+#jwrap.full{position:fixed;inset:0;z-index:70;background:rgba(40,32,52,.94);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:calc(10px + env(safe-area-inset-top)) 10px calc(10px + env(safe-area-inset-bottom))}
+#jwrap.full .jaula{width:min(100%, calc((100vh - 120px) * 1.5));border-color:transparent}
+#jwrap.full .barra-obj{width:min(100%, 640px)}
+#jwrap.full::after{content:'↻ Gira el móvil para verla más grande';color:rgba(255,255,255,.6);font-size:13px;margin-top:12px}
+@media (orientation:landscape){
+  #jwrap.full{flex-direction:row;gap:10px}
+  #jwrap.full::after{display:none}
+  #jwrap.full .jaula{width:min(calc(100vw - 200px), calc((100vh - 24px) * 1.5))}
+  #jwrap.full .barra-obj{width:180px;flex-direction:column;align-items:stretch;margin:0}
+}
 .jaula-pista{position:absolute;left:8px;top:8px;background:rgba(255,253,248,.85);border-radius:10px;padding:3px 9px;font-size:12px;color:var(--muted);pointer-events:none}
 .barra-obj{display:flex;align-items:center;gap:8px;margin:10px 0 0;padding:8px 10px;min-height:64px}
 .barra-obj .nombre{flex:1;font-family:var(--tit);font-weight:700;font-size:18px;line-height:1.1;text-align:left}
@@ -160,6 +172,30 @@ body.cargando::before{content:'';position:fixed;top:0;left:0;height:3px;width:40
 .tabs::-webkit-scrollbar{display:none}
 .tab{flex:none;font-family:var(--tit);font-weight:700;font-size:15px;padding:6px 12px;border-radius:99px;background:var(--card);border:2px solid var(--linea)}
 .tab.on{background:var(--pri);color:#fff;border-color:var(--pri-d)}
+.juego-card{display:flex;align-items:center;gap:14px;width:100%;text-align:left;padding:14px;margin-bottom:12px}
+.juego-card .jg-ico{font-size:40px;width:56px;height:56px;border-radius:16px;background:#F4EDF8;display:grid;place-items:center;flex:none}
+.juego-card b{font-family:var(--tit);font-size:21px;display:block}
+.juego-card .muted{font-size:13px}
+.juego-card.pronto{opacity:.55;box-shadow:none}
+.sopa{display:grid;gap:4px;margin:8px auto 14px;max-width:360px}
+.celda{aspect-ratio:1;border-radius:9px;background:var(--card);border:2px solid var(--linea);font-family:var(--tit);font-weight:700;font-size:20px;display:grid;place-items:center;padding:0}
+.celda.sel{background:var(--pri);color:#fff;border-color:var(--pri-d)}
+.celda.h0{background:#F7D487}.celda.h1{background:#94CABB}.celda.h2{background:#B7D5E6}.celda.h3{background:#F4C1A0}
+.pistas{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.pista{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 4px;position:relative}
+.pista img.pic{height:54px;width:auto;max-width:100%;object-fit:contain}
+.pista .tx{font-family:var(--tit);font-weight:800;font-size:24px;line-height:54px}
+.pista .pw{font-family:var(--tit);font-weight:700;font-size:13px;letter-spacing:1px;color:var(--muted)}
+.pista.ok{border-color:var(--verde-d);background:#E4F4EF}
+.pista.ok .pw{color:var(--verde-d)}
+.pista.act{border-color:var(--pri);box-shadow:0 3px 0 var(--pri)}
+.pista .num{position:absolute;left:6px;top:4px;font-style:normal;font-family:var(--tit);font-weight:800;font-size:13px;color:var(--pri)}
+.cruci{display:grid;gap:3px;margin:8px auto 14px}
+.cruci > *{aspect-ratio:1}
+.cc{position:relative;border-radius:7px;background:#fff;border:2px solid var(--linea);font-family:var(--tit);font-weight:800;font-size:19px;padding:0;display:grid;place-items:center}
+.cc i{position:absolute;left:3px;top:0;font-style:normal;font-size:10px;color:var(--muted)}
+.cc.act{border-color:var(--pri);background:#F4EDF8}
+.cc.ok{background:#E4F4EF;border-color:var(--verde)}
 .fila{display:block;width:100%;text-align:left;padding:8px 12px;margin-bottom:8px}
 .fila.yo{border-color:var(--pri);background:#F4EDF8}
 .fila .cab{display:flex;align-items:center;gap:10px}
@@ -299,11 +335,13 @@ body.cargando::before{content:'';position:fixed;top:0;left:0;height:3px;width:40
   <section class="screen" id="s-les"></section>
   <section class="screen" id="s-fin"></section>
   <section class="screen" id="s-medallas"></section>
+  <section class="screen" id="s-juegos"></section>
   <section class="screen" id="s-compis"></section>
 </div>
 <nav id="nav" class="oculta">
   <button data-s="mapa"><span><i class="ic" style="--m:url(img/ui/mapa.png)"></i></span>Map</button>
   <button data-s="casa"><span><i class="ic" style="--m:url(img/ui/casa.png)"></i></span>Cage</button>
+  <button data-s="juegos"><span><i class="ic" style="--m:url(img/ui/estrella.png)"></i></span>Games</button>
   <button data-s="medallas"><span><i class="ic" style="--m:url(img/ui/medalla.png)"></i></span>Medals</button>
   <button data-s="compis"><span><i class="ic" style="--m:url(img/ui/compis.png)"></i></span>Compis</button>
 </nav>
@@ -315,7 +353,7 @@ body.cargando::before{content:'';position:fixed;top:0;left:0;height:3px;width:40
    Chewie&Us — app de inglés para Gina y sus compis
    Al subir versión: APP_VERSION aquí y CACHE en sw.js a la vez.
    ============================================================ */
-const APP_VERSION = '0.2.1';
+const APP_VERSION = '0.3.0';
 /* URL /exec del Apps Script (Implementar › Aplicación web). Vacía = solo funciona en el móvil. */
 const BACKEND_URL = 'https://script.google.com/macros/s/AKfycbxEFRbAeptFOth3ENSU6jZAkj0JgFLdZqyvgflRMfXxIwet06aYr7TB_eAm4kT1riYf/exec';
 
@@ -463,9 +501,11 @@ function goScreen(s){
   callar(); state.screen = s;
   $$('.screen').forEach(el => el.classList.toggle('active', el.id === 's-' + s));
   $$('#nav button').forEach(b => b.classList.toggle('on', b.dataset.s === s));
-  $('#nav').classList.toggle('oculta', ['mapa', 'casa', 'medallas', 'compis'].indexOf(s) < 0);
+  $('#nav').classList.toggle('oculta', ['mapa', 'casa', 'juegos', 'medallas', 'compis'].indexOf(s) < 0);
+  if(s === 'juegos'){ state.juego = null; renderJuegos(); }
   if(s === 'quien') renderQuien();
   if(s === 'mapa') renderMapa();
+  if(s !== 'casa' && state.jaulaFull){ state.jaulaFull = false; document.body.style.overflow = ''; }
   if(s === 'casa'){ state.selObj = null; renderCasa(); }
   if(s === 'medallas') renderMedallas();
   if(s === 'compis') renderCompis();
@@ -622,6 +662,8 @@ const META_SEMANA = 3;
 const leccionesSemana = () => E().hist.filter(t => semanaClave(t) === semanaClave()).length;
 function pendientesRepaso(){ const now = Date.now(); return Object.keys(E().rep).filter(k => (E().rep[k].prox || 0) <= now); }
 const claveLec = (u, l) => u + '.' + l;
+const hoyLocal = () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
+const nuevaHecha = () => E().st.nuevaDia === hoyLocal();   // 1 lección nueva al día
 function renderMapa(){
   if(!state.idx) return;
   const e = E(), n = leccionesSemana(), cofreListo = n >= META_SEMANA && !e.cofres[semanaClave()];
@@ -639,10 +681,10 @@ function renderMapa(){
     if(!U){ h += `<p class="muted">Cargando…</p></div></div>`; unidad(u.id).then(() => state.screen === 'mapa' && renderMapa()).catch(() => {}); return; }
     let abierta = true;
     U.lecciones.forEach((l, i) => {
-      const r = e.lec[claveLec(U.id, l.id)], hecho = !!r, toca = !hecho && abierta;
-      h += `<button class="nodo ${hecho ? 'hecho' : toca ? 'toca' : 'cerrado'}" ${hecho || toca ? `data-les="${U.id}|${l.id}"` : ''}>
-        <div class="bola">${hecho || toca ? (l.icono ? `<img src="${esc(l.icono)}" alt="">` : esc(l.emoji)) : `<span style="color:#A99BB5;font-size:28px">${ic('candado')}</span>`}</div><div class="info"><b>${esc(l.titulo)}</b>
-        <span class="est">${hecho ? estrellas(r.est) : toca ? '<span class="muted" style="font-size:14px">¡Te toca!</span>' : ''}</span></div></button>`;
+      const r = e.lec[claveLec(U.id, l.id)], hecho = !!r, siguiente = !hecho && abierta, manana = siguiente && nuevaHecha(), toca = siguiente && !manana;
+      h += `<button class="nodo ${hecho ? 'hecho' : toca ? 'toca' : manana ? 'manana' : 'cerrado'}" ${hecho || toca ? `data-les="${U.id}|${l.id}"` : manana ? 'data-acc="manana"' : ''}>
+        <div class="bola">${hecho || toca ? (l.icono ? `<img src="${esc(l.icono)}" alt="">` : esc(l.emoji)) : manana ? `<img src="img/chewie/durmiendo.webp" alt="">` : `<span style="color:#A99BB5;font-size:28px">${ic('candado')}</span>`}</div><div class="info"><b>${esc(l.titulo)}</b>
+        <span class="est">${hecho ? estrellas(r.est) : toca ? '<span class="muted" style="font-size:14px">¡Te toca!</span>' : manana ? '<span class="muted" style="font-size:14px">Come back tomorrow! · Mañana se abre 🌙</span>' : ''}</span></div></button>`;
       if(!hecho) abierta = false;
     });
     h += `</div></div>`;
@@ -654,6 +696,7 @@ $('#s-mapa').addEventListener('click', e => {
   const l = e.target.closest('[data-les]'); if(l){ const [u, id] = l.dataset.les.split('|'); return empezarLeccion(u, id); }
   const a = e.target.closest('[data-acc]'); if(!a) return;
   if(a.dataset.acc === 'repaso') return empezarRepaso();
+  if(a.dataset.acc === 'manana'){ decirUI('tomorrow'); return toast('🌙 Una lección nueva al día. Mientras, ¡juega en Games o repite lecciones!'); }
   if(a.dataset.acc === 'cofre') return abrirCofre();
 });
 function abrirCofre(){
@@ -983,7 +1026,7 @@ function terminar(){
     pipas += 3;
   } else {
     const k = claveLec(S.uId, S.lId), prev = e.lec[k];
-    primera = !prev; if(primera) pipas += 5;
+    primera = !prev; if(primera){ pipas += 5; st.nuevaDia = hoyLocal(); } else pipas = Math.min(pipas, 4);  // repetir: pocas pipas
     e.lec[k] = { est:Math.max(est, prev ? prev.est : 0), veces:(prev ? prev.veces : 0) + 1, ts:new Date().toISOString() };
     S.fallos.forEach(k => { e.rep[k] = { caja:0, prox:now + DIA }; });
     st.lecciones = (st.lecciones || 0) + 1;
@@ -1007,7 +1050,7 @@ function terminar(){
   $('#s-fin').innerHTML = `<div class="fin"><img src="${chewSrc(est === 3 ? 'animando' : 'riendo')}" alt="">
     <h1>${est === 3 ? 'Amazing!' : est === 2 ? 'Great job!' : 'Well done!'}</h1>
     <div class="estrellas">${estrellas(est)}</div>
-    <div class="muted">${S.aciertos} / ${S.total} a la primera${primera ? ' · +5 por lección nueva' : ''}</div>
+    <div class="muted">${S.aciertos} / ${S.total} a la primera${primera ? ' · +5 por lección nueva' : S.repaso ? '' : ' · repetir da como mucho 4'}</div>
     <div class="premio">+${pipas} ${PIPA}</div>
     ${S.fallos.size && !S.repaso ? `<p class="muted" style="font-size:14px">🎒 ${S.fallos.size} palabra(s) a la mochila de Chewie para repasar</p>` : ''}
     <button class="btn prim full" data-acc="mapa">Continue</button>
@@ -1021,7 +1064,7 @@ $('#s-fin').addEventListener('click', e => { const a = e.target.closest('[data-a
    LA CASA DE CHEWIE — crece con el uso
    ============================================================ */
 const CHEWIE_ANCHO = 14;
-const CATS = [['home', 'Home'], ['food', 'Food'], ['toys', 'Toys'], ['deco', 'Deco'], ['clothes', 'Clothes'], ['treasures', 'Treasures']];
+const CATS = [['cages', 'Cages'], ['home', 'Home'], ['food', 'Food'], ['toys', 'Toys'], ['deco', 'Deco'], ['clothes', 'Clothes'], ['treasures', 'Treasures']];
 const objDe = id => state.comun.casa.find(c => c.id === id);
 function posDe(id){
   const e = E(), c = objDe(id);
@@ -1037,10 +1080,11 @@ function renderCasa(){
   const yoImg = puesto ? `img/casa/chewie_${puesto}.webp` : chewSrc(e.casa.length ? 'alegre' : 'oops');
   const enJaula = C.filter(c => c.tipo === 'obj' && mio(c.id) && e.guardado.indexOf(c.id) < 0);
   const objs = enJaula.map(c => ({ id:c.id, img:c.img, ancho:c.ancho })).concat([{ id:'chewie', img:yoImg, ancho:CHEWIE_ANCHO }]);
-  let h = cabecera() + `<div class="jaula" id="jaula">${!e.casa.length ? '<div class="jaula-pista">¡Cómprame cosas con tus pipas!</div>' : '<div class="jaula-pista">Arrastra las cosas · Drag them!</div>'}` +
+  const fondo = (objDe(e.fondo || 'cage_basic') || objDe('cage_basic')).fondo;
+  let h = cabecera() + `<div id="jwrap" class="${state.jaulaFull ? 'full' : ''}"><div class="jaula" id="jaula" style="background-image:url(${esc(fondo)})"><button class="btn-full" data-b="full" aria-label="Pantalla completa">${state.jaulaFull ? ic('cerrar') : '⤢'}</button>${!e.casa.length ? '<div class="jaula-pista">¡Cómprame cosas con tus pipas!</div>' : '<div class="jaula-pista">Arrastra las cosas · Drag them!</div>'}` +
     objs.map(o => { const p = posDe(o.id);
       return `<img class="obj ${state.selObj === o.id ? 'sel' : ''}" data-o="${o.id}" src="${esc(o.img)}" alt="" draggable="false" style="left:${p.x}%;top:${p.y}%;width:${o.ancho}%;z-index:${p.z || 1}">`; }).join('') + `</div>`;
-  h += barraObjeto();
+  h += barraObjeto() + `</div>`;
   const cat = state.tabTienda || 'home', lista = C.filter(c => (c.cat || 'home') === cat);
   h += `<div class="seccion"><h2>Shop</h2><span class="muted" style="font-size:13px">${cat === 'treasures' ? 'Solo en el cofre semanal' : 'Toca para oír el nombre'}</span></div>
     <div class="tabs" style="margin-top:8px">${CATS.map(k => `<button class="tab ${k[0] === cat ? 'on' : ''}" data-cat="${k[0]}">${k[1]}</button>`).join('')}</div>
@@ -1048,8 +1092,9 @@ function renderCasa(){
   $('#s-casa').innerHTML = h;
 }
 function prodHTML(c, mio, puesto){
-  const e = E(), tengo = mio(c.id), lleva = puesto === c.id, fuera = e.guardado.indexOf(c.id) >= 0;
-  const accion = !tengo ? (c.tesoro ? 'Chest' : PIPA + ' ' + c.precio) : c.tipo === 'ropa' ? (lleva ? 'Take off' : 'Put on') : fuera ? 'Put back' : 'In my cage';
+  const e = E(), tengo = mio(c.id) || c.id === 'cage_basic', lleva = puesto === c.id, fuera = e.guardado.indexOf(c.id) >= 0;
+  const usando = (e.fondo || 'cage_basic') === c.id;
+  const accion = !tengo ? (c.tesoro ? 'Chest' : PIPA + ' ' + c.precio) : c.tipo === 'jaula' ? (usando ? 'Using it' : 'Use it') : c.tipo === 'ropa' ? (lleva ? 'Take off' : 'Put on') : fuera ? 'Put back' : 'In my cage';
   return `<button class="card prod ${tengo ? 'mio' : c.tesoro ? 'bloq' : e.pipas < c.precio ? 'caro' : ''}" data-prod="${c.id}">${tengo ? `<span class="tick">${ic('check')}</span>` : ''}
     ${ico(c.img, 'im')}<div class="en">${esc(c.en)}</div><div class="pr">${accion}</div></button>`;
 }
@@ -1060,7 +1105,7 @@ function barraObjeto(){
     <button class="btn" data-b="front">Front<small>delante</small></button><button class="btn" data-b="back">Back<small>atrás</small></button>
     ${id !== 'chewie' ? `<button class="btn" data-b="away">Put away<small>guardar</small></button>` : ''}</div>`;
 }
-function pintarBarra(){ const b = $('#s-casa .barra-obj'); if(b) b.outerHTML = barraObjeto(); $$('#jaula .obj').forEach(o => o.classList.toggle('sel', o.dataset.o === state.selObj)); }
+function pintarBarra(){ const b = $('#jwrap .barra-obj'); if(b) b.outerHTML = barraObjeto(); $$('#jaula .obj').forEach(o => o.classList.toggle('sel', o.dataset.o === state.selObj)); }
 /* Arrastrar con el dedo (pointer events) */
 let arrastre = null;
 $('#s-casa').addEventListener('pointerdown', e => {
@@ -1086,7 +1131,9 @@ $('#s-casa').addEventListener('click', e => {
   const tc = e.target.closest('[data-cat]'); if(tc){ state.tabTienda = tc.dataset.cat; const y = scrollY; renderCasa(); scrollTo(0, y); return; }
   const bb = e.target.closest('[data-b]');
   if(bb){
-    const id = state.selObj, p = posDe(id), zs = Object.values(E_.jaula).map(q => q.z || 0);
+    if(bb.dataset.b === 'full'){ state.jaulaFull = !state.jaulaFull; document.body.style.overflow = state.jaulaFull ? 'hidden' : ''; return renderCasa(); }
+    const id = state.selObj; if(!id) return;
+    const p = posDe(id), zs = Object.values(E_.jaula).map(q => q.z || 0);
     if(bb.dataset.b === 'oir') return hablarObj(id);
     if(bb.dataset.b === 'front'){ p.z = Math.max(...zs) + 1; decirUI('front'); }
     if(bb.dataset.b === 'back'){ p.z = Math.min(...zs) - 1; decirUI('back'); }
@@ -1094,9 +1141,10 @@ $('#s-casa').addEventListener('click', e => {
     guardarEstado(true); renderCasa(); return;
   }
   const b = e.target.closest('[data-prod]'); if(!b) return;
-  const c = objDe(b.dataset.prod), tengo = E_.casa.indexOf(c.id) >= 0;
+  const c = objDe(b.dataset.prod), tengo = E_.casa.indexOf(c.id) >= 0 || c.id === 'cage_basic';
   hablar('casa/' + c.id, c.en, 'nativa');
   if(tengo){
+    if(c.tipo === 'jaula'){ E_.fondo = c.id; guardarEstado(true); renderCasa(); window.scrollTo({ top:0, behavior:'smooth' }); return; }
     if(c.tipo === 'ropa'){
       const poner = E_.puesto[0] !== c.id; E_.puesto = poner ? [c.id] : [];
       if(poner){ E_.st.probadas = Array.from(new Set((E_.st.probadas || []).concat(c.id))); }
@@ -1111,11 +1159,201 @@ $('#s-casa').addEventListener('click', e => {
   if(E_.pipas < c.precio) return toast(`Te faltan ${c.precio - E_.pipas} pipas 🌻`);
   if(b.dataset.seguro !== '1'){ b.dataset.seguro = '1'; $('.pr', b).textContent = '¿Comprar?'; return; }
   E_.pipas -= c.precio; E_.casa.push(c.id); E_.st.compras = (E_.st.compras || 0) + 1;
-  if(c.tipo === 'ropa'){ E_.puesto = [c.id]; E_.st.probadas = Array.from(new Set((E_.st.probadas || []).concat(c.id))); state.selObj = 'chewie'; }
+  if(c.tipo === 'jaula') E_.fondo = c.id;
+  else if(c.tipo === 'ropa'){ E_.puesto = [c.id]; E_.st.probadas = Array.from(new Set((E_.st.probadas || []).concat(c.id))); state.selObj = 'chewie'; }
   else { posDe(c.id).z = 998; state.selObj = c.id; }
   guardarEstado(true); renderCasa(); setTimeout(() => decirUI('thanks'), 900); revisarMedallas();
   window.scrollTo({ top:0, behavior:'smooth' });
 });
+
+/* ============================================================
+   GAMES — practicar con las palabras de las lecciones hechas
+   (sopa de letras y crucigrama; sin teclado; tope de pipas al día)
+   ============================================================ */
+const TOPE_JUEGOS = 20;
+function palabrasHechas(){
+  const e = E(), vistos = {};
+  Object.values(state.unidades).forEach(U => U.lecciones.forEach(l => {
+    if(!e.lec[claveLec(U.id, l.id)]) return;
+    l.pasos.forEach(p => [].concat(p.ids || [], p.id || [], p.op || [], p.ok || []).forEach(id => {
+      const d = U.dic[id]; if(d && d.w && !vistos[d.w]) vistos[d.w] = { U, id, w:d.w.toUpperCase(), img:d.img, txt:d.txt };
+    }));
+  }));
+  return Object.values(vistos);
+}
+function pipasJuegoHoy(){ const st = E().st; if(st.jd !== hoyLocal()){ st.jd = hoyLocal(); st.jp = 0; } return st.jp; }
+function premioJuego(n){
+  const e = E(), st = e.st, dar = Math.max(0, Math.min(n, TOPE_JUEGOS - pipasJuegoHoy()));
+  if(!dar){ if(!state.avisoTope){ state.avisoTope = true; toast('Ya ganaste las ' + TOPE_JUEGOS + ' pipas de juegos de hoy. ¡Puedes seguir jugando por diversión!'); } return 0; }
+  st.jp += dar; e.pipas += dar; st.ganadas = (st.ganadas || 0) + dar; guardarEstado(true);
+  const n_ = $('#nPipas'); if(n_) n_.textContent = e.pipas;
+  return dar;
+}
+function pistaHTML(p, extra){
+  const fig = p.txt ? `<span class="tx">${esc(p.U.dic[p.id].img)}</span>` : ico(p.img, 'im');
+  return `<button class="card pista ${extra || ''}" data-pista="${p.id}" data-u="${p.U.id}">${fig}</button>`;
+}
+function renderJuegos(){
+  const pal = palabrasHechas(), hoy = pipasJuegoHoy();
+  let h = cabecera() + chewie('games', 'animando', true);
+  h += `<div class="card semana" style="margin-top:0"><div class="t"><b>Seeds from games today</b>Las palabras salen de tus lecciones hechas</div><div class="pipas">${PIPA} ${hoy}/${TOPE_JUEGOS}</div></div>`;
+  if(pal.length < 6){ $('#s-juegos').innerHTML = h + `<p class="muted" style="text-align:center">Haz alguna lección más para desbloquear los juegos 🐹</p>`; return; }
+  h += `<button class="card juego-card" data-juego="sopa"><span class="jg-ico">🔍</span><div><b>Word search</b><span class="muted">Sopa de letras · encuentra las palabras</span></div></button>
+    <button class="card juego-card" data-juego="cruci"><span class="jg-ico">✏️</span><div><b>Crossword</b><span class="muted">Crucigrama · deletrea con fichas</span></div></button>
+    <div class="card juego-card pronto"><span class="jg-ico">🕵️</span><div><b>Guess who?</b><span class="muted">¿Quién es quién? · llega con la historia 3</span></div></div>`;
+  $('#s-juegos').innerHTML = h;
+}
+$('#s-juegos').addEventListener('click', e => {
+  const j = e.target.closest('[data-juego]'); if(j) return j.dataset.juego === 'sopa' ? nuevaSopa() : nuevoCruci();
+  const pi = e.target.closest('[data-pista]'); if(pi){ const U = state.unidades[pi.dataset.u]; decirItem(U, pi.dataset.pista); if(state.juego && state.juego.tipo === 'cruci') elegirPalabraCruci(pi.dataset.pista); return; }
+  const a = e.target.closest('[data-jg]'); if(!a) return;
+  if(a.dataset.jg === 'volver'){ state.juego = null; return renderJuegos(); }
+  if(a.dataset.jg === 'otra') return state.juego.tipo === 'sopa' ? nuevaSopa() : nuevoCruci();
+  if(state.juego && state.juego.tipo === 'sopa') return clicSopa(a);
+  if(state.juego && state.juego.tipo === 'cruci') return clicCruci(a);
+});
+const cabJuego = (t, sub) => `<div class="les-top"><button class="x" data-jg="volver">${ic('cerrar')}</button><div style="flex:1"><b style="font-family:var(--tit);font-size:20px">${t}</b><div class="muted" style="font-size:13px">${sub}</div></div><div class="pp">${PIPA} <span id="nPipas">${E().pipas}</span></div></div>`;
+const LETRAS = 'ABCDEFGHIJKLMNOPRSTUWY';
+
+/* ---- Sopa de letras: 8×8, palabras en horizontal y vertical; tocar primera y última letra ---- */
+function nuevaSopa(){
+  const N = 8, g = Array.from({ length:N }, () => Array(N).fill('')), puestas = [];
+  for(const p of barajar(palabrasHechas().filter(p => p.w.length >= 3 && p.w.length <= N))){
+    if(puestas.length >= 6) break;
+    for(let t = 0; t < 60; t++){
+      const [dr, dc] = Math.random() < .5 ? [0, 1] : [1, 0];
+      const r0 = Math.floor(Math.random() * (N - dr * (p.w.length - 1))), c0 = Math.floor(Math.random() * (N - dc * (p.w.length - 1)));
+      if([...p.w].every((ch, i) => !g[r0 + dr * i][c0 + dc * i] || g[r0 + dr * i][c0 + dc * i] === ch)){
+        [...p.w].forEach((ch, i) => g[r0 + dr * i][c0 + dc * i] = ch);
+        puestas.push(Object.assign({}, p, { r0, c0, dr, dc })); break;
+      }
+    }
+  }
+  g.forEach(f => f.forEach((x, i) => { if(!x) f[i] = LETRAS[Math.floor(Math.random() * LETRAS.length)]; }));
+  state.juego = { tipo:'sopa', g, N, pal:puestas, hechas:new Set(), sel:null };
+  pintarSopa(); decirUI('listen');
+}
+function pintarSopa(){
+  const J = state.juego, celdaHecha = {};
+  J.pal.forEach((p, k) => { if(J.hechas.has(p.w)) [...p.w].forEach((_, i) => celdaHecha[(p.r0 + p.dr * i) + ',' + (p.c0 + p.dc * i)] = k % 4); });
+  let h = cabJuego('Word search', 'Toca la primera y la última letra de cada palabra');
+  h += `<div class="sopa" style="grid-template-columns:repeat(${J.N},1fr)">` + J.g.map((f, r) => f.map((ch, c) => {
+    const k = r + ',' + c, hecha = celdaHecha[k];
+    return `<button class="celda ${hecha !== undefined ? 'h' + hecha : ''} ${J.sel === k ? 'sel' : ''}" data-jg="c" data-k="${k}">${ch}</button>`; }).join('')).join('') + `</div>`;
+  h += `<div class="pistas">` + J.pal.map(p => pistaHTML(p, J.hechas.has(p.w) ? 'ok' : '').replace('</button>', `<span class="pw">${J.hechas.has(p.w) ? p.w : '?'.repeat(p.w.length)}</span></button>`)).join('') + `</div>`;
+  if(J.hechas.size === J.pal.length) h += `<button class="btn prim full" data-jg="otra" style="margin-top:14px">Play again ▶</button>`;
+  $('#s-juegos').innerHTML = h;
+}
+function clicSopa(a){
+  const J = state.juego; if(a.dataset.jg !== 'c') return;
+  const k = a.dataset.k;
+  if(!J.sel){ J.sel = k; return pintarSopa(); }
+  const [r1, c1] = J.sel.split(',').map(Number), [r2, c2] = k.split(',').map(Number); J.sel = null;
+  let letras = '';
+  if(r1 === r2 || c1 === c2){
+    const dr = Math.sign(r2 - r1), dc = Math.sign(c2 - c1), n = Math.max(Math.abs(r2 - r1), Math.abs(c2 - c1));
+    for(let i = 0; i <= n; i++) letras += J.g[r1 + dr * i][c1 + dc * i];
+  }
+  const p = J.pal.find(p => !J.hechas.has(p.w) && (p.w === letras || p.w === [...letras].reverse().join('')));
+  if(p){
+    J.hechas.add(p.w); decirItem(p.U, p.id); premioJuego(1);
+    if(J.hechas.size === J.pal.length){ setTimeout(() => decirUI('allfound'), 1200); premioJuego(2); }
+  } else if(letras.length > 1) toast('Esa no es… ¡prueba otra vez!');
+  pintarSopa();
+}
+
+/* ---- Crucigrama: se genera solo con 4–6 palabras que se cruzan; se rellena con fichas ---- */
+function generarCruci(lista){
+  let mejor = null;
+  for(let intento = 0; intento < 40; intento++){
+    const ws = barajar(lista).slice(0, 10).sort((a, b) => b.w.length - a.w.length), celdas = {}, puestas = [];
+    const libre = (r, c) => !celdas[r + ',' + c];
+    const cabe = (w, r0, c0, h) => {
+      let cruces = 0;
+      for(let i = -1; i <= w.length; i++){
+        const r = r0 + (h ? 0 : i), c = c0 + (h ? i : 0), x = celdas[r + ',' + c];
+        if(i === -1 || i === w.length){ if(x) return -1; continue; }
+        if(x){ if(x.ch !== w[i] || x[h ? 'h' : 'v']) return -1; cruces++; }
+        else if(!libre(r + (h ? -1 : 0), c + (h ? 0 : -1)) || !libre(r + (h ? 1 : 0), c + (h ? 0 : 1))) return -1;
+      }
+      return cruces;
+    };
+    const poner = (p, r0, c0, h) => { [...p.w].forEach((ch, i) => { const k = (r0 + (h ? 0 : i)) + ',' + (c0 + (h ? i : 0)); celdas[k] = celdas[k] || { ch }; celdas[k][h ? 'h' : 'v'] = true; }); puestas.push(Object.assign({}, p, { r0, c0, h })); };
+    poner(ws[0], 0, 0, true);
+    for(const p of ws.slice(1)){
+      if(puestas.length >= 6) break;
+      const ops = [];
+      Object.entries(celdas).forEach(([k, x]) => [...p.w].forEach((ch, i) => {
+        if(ch !== x.ch) return;
+        const [r, c] = k.split(',').map(Number), h = !x.h;
+        const r0 = h ? r : r - i, c0 = h ? c - i : c;
+        if(cabe(p.w, r0, c0, h) > 0) ops.push([r0, c0, h]);
+      }));
+      if(ops.length){ const o = barajar(ops)[0]; poner(p, o[0], o[1], o[2]); }
+    }
+    if(!mejor || puestas.length > mejor.length) mejor = puestas;
+    if(mejor.length >= 6) break;
+  }
+  const rs = mejor.flatMap(p => [p.r0, p.r0 + (p.h ? 0 : p.w.length - 1)]), cs = mejor.flatMap(p => [p.c0, p.c0 + (p.h ? p.w.length - 1 : 0)]);
+  const r0 = Math.min(...rs), c0 = Math.min(...cs);
+  mejor.forEach(p => { p.r0 -= r0; p.c0 -= c0; });
+  mejor.sort((a, b) => a.r0 - b.r0 || a.c0 - b.c0).forEach((p, i) => p.n = i + 1);
+  return { pal:mejor, filas:Math.max(...rs) - r0 + 1, cols:Math.max(...cs) - c0 + 1 };
+}
+function nuevoCruci(){
+  const lista = palabrasHechas().filter(p => p.w.length >= 3 && p.w.length <= 8);
+  const C = generarCruci(lista);
+  state.juego = Object.assign({ tipo:'cruci', letras:{}, bien:new Set(), actual:null, banco:[] }, C);
+  elegirPalabraCruci(C.pal[0].id, true); decirUI('build');
+}
+const celdasDe = p => [...p.w].map((_, i) => (p.r0 + (p.h ? 0 : i)) + ',' + (p.c0 + (p.h ? i : 0)));
+function elegirPalabraCruci(id, callado){
+  const J = state.juego, p = J.pal.find(x => x.id === id) || J.pal.find(x => !J.bien.has(x.id)); if(!p) return;
+  J.actual = p.id;
+  J.banco = barajar([...p.w].concat([0, 1].map(() => LETRAS[Math.floor(Math.random() * LETRAS.length)]))).map(ch => ({ ch, usada:false }));
+  celdasDe(p).forEach(k => { if(!J.fijas || !J.fijas.has(k)) delete J.letras[k]; });
+  if(!callado) decirItem(p.U, p.id);
+  pintarCruci();
+}
+function pintarCruci(){
+  const J = state.juego, p = J.pal.find(x => x.id === J.actual), mias = new Set(p ? celdasDe(p) : []), num = {}, celdas = {};
+  J.fijas = new Set(); J.pal.filter(x => J.bien.has(x.id)).forEach(x => celdasDe(x).forEach((k, i) => { J.fijas.add(k); J.letras[k] = x.w[i]; }));
+  J.pal.forEach(x => { num[celdasDe(x)[0]] = x.n; celdasDe(x).forEach(k => celdas[k] = true); });
+  let h = cabJuego('Crossword', 'Toca un dibujo y rellena la palabra con las fichas');
+  h += `<div class="cruci" style="grid-template-columns:repeat(${J.cols},1fr);max-width:${Math.min(360, J.cols * 40)}px">`;
+  for(let r = 0; r < J.filas; r++) for(let c = 0; c < J.cols; c++){
+    const k = r + ',' + c;
+    h += celdas[k] ? `<button class="cc ${mias.has(k) ? 'act' : ''} ${J.fijas.has(k) ? 'ok' : ''}" data-jg="cc" data-k="${k}">${num[k] ? `<i>${num[k]}</i>` : ''}${J.letras[k] || ''}</button>` : '<span></span>';
+  }
+  h += `</div><div class="pistas">` + J.pal.map(x => pistaHTML(x, (J.bien.has(x.id) ? 'ok ' : '') + (x.id === J.actual ? 'act' : '')).replace('">', `"><i class="num">${x.n}${x.h ? '→' : '↓'}</i>`)).join('') + `</div>`;
+  if(p && !J.bien.has(p.id)) h += `<div class="banco" style="margin-top:12px">` + J.banco.map((b, i) => `<button class="ficha ${b.usada ? 'usada' : ''}" data-jg="f" data-i="${i}">${b.ch}</button>`).join('') + `<button class="ficha" data-jg="borrar">⌫</button></div>`;
+  if(J.bien.size === J.pal.length) h += `<button class="btn prim full" data-jg="otra" style="margin-top:14px">Play again ▶</button>`;
+  $('#s-juegos').innerHTML = h;
+}
+function clicCruci(a){
+  const J = state.juego, p = J.pal.find(x => x.id === J.actual);
+  if(a.dataset.jg === 'cc'){ const x = J.pal.find(x => !J.bien.has(x.id) && celdasDe(x).indexOf(a.dataset.k) >= 0 && x.id !== J.actual) || J.pal.find(x => !J.bien.has(x.id) && celdasDe(x).indexOf(a.dataset.k) >= 0); if(x) elegirPalabraCruci(x.id); return; }
+  if(!p || J.bien.has(p.id)) return;
+  const ks = celdasDe(p);
+  if(a.dataset.jg === 'borrar'){
+    const k = ks.slice().reverse().find(k => J.letras[k] && !J.fijas.has(k)); if(!k) return;
+    const b = J.banco.find(b => b.usada && b.ch === J.letras[k]); if(b) b.usada = false; delete J.letras[k]; return pintarCruci();
+  }
+  if(a.dataset.jg === 'f'){
+    const b = J.banco[Number(a.dataset.i)], k = ks.find(k => !J.letras[k]); if(!k || b.usada) return;
+    J.letras[k] = b.ch; b.usada = true;
+    if(ks.every(k => J.letras[k])){
+      if(ks.map(k => J.letras[k]).join('') === p.w){
+        J.bien.add(p.id); decirItem(p.U, p.id); premioJuego(1);
+        if(J.bien.size === J.pal.length){ premioJuego(2); setTimeout(() => decirUI('allfound'), 1200); return pintarCruci(); }
+        const sig = J.pal.find(x => !J.bien.has(x.id)); return elegirPalabraCruci(sig.id, true);
+      }
+      toast('Casi… ¡revisa las letras!'); decirUI('oops');
+      ks.forEach(k => { if(!J.fijas.has(k)) delete J.letras[k]; }); J.banco.forEach(b => b.usada = false);
+    }
+    pintarCruci();
+  }
+}
 
 /* ============================================================
    MEDALLAS (transversales, con progreso visible)
@@ -1258,7 +1496,7 @@ function forzarActualizacion(){
     .then(() => window.caches ? caches.keys().then(ks => Promise.all(ks.map(k => caches.delete(k)))) : null)
     .catch(() => {}).then(fin);
 }
-function repintar(){ ({ mapa:renderMapa, casa:renderCasa, quien:renderQuien, medallas:renderMedallas, compis:renderCompis }[state.screen] || (() => {}))(); }
+function repintar(){ ({ mapa:renderMapa, casa:renderCasa, quien:renderQuien, medallas:renderMedallas, compis:renderCompis, juegos:() => !state.juego && renderJuegos() }[state.screen] || (() => {}))(); }
 function arrancarPantalla(){
   if(!state.user || !todosUsuarios().some(u => u.username === state.user)) goScreen('quien'); else goScreen('mapa');
 }

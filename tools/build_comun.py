@@ -28,6 +28,10 @@ UI = {
  'medal':  ("Wow! You got a new medal!", '¡Hala! ¡Una medalla nueva!'),
  'treasure': ("A treasure for my cage!", '¡Un tesoro para mi jaula!'),
  'friends': ("Look at my friends!", '¡Mira a mis amigos!'),
+ 'games':  ("Let's play with words!", '¡Juguemos con las palabras!'),
+ 'tomorrow': ("I'm sleepy! Come back tomorrow for a new lesson.", '¡Tengo sueño! Vuelve mañana para una lección nueva.'),
+ 'found':  ("You found it!", '¡La encontraste!'),
+ 'allfound': ("Wow! You found them all!", '¡Hala! ¡Las encontraste todas!'),
 }
 # id, en, es, emoji, precio (0 = tesoro), tipo (obj|ropa), ancho (% jaula), x, y (pie, %), categoría, cuelga (de los barrotes)
 CASA = [
@@ -99,7 +103,18 @@ CASA = [
  ('pirate_hat','a pirate hat','un sombrero pirata','🏴‍☠️',0,'ropa',0,0,0,'treasures',0),
  ('wizard_hat','a wizard hat','un sombrero de mago','🧙',0,'ropa',0,0,0,'treasures',0),
  ('cape','a superhero cape','una capa de superhéroe','🦸',0,'ropa',0,0,0,'treasures',0),
+ # Cages: jaulas enteras (fondo). La básica es gratis; el precio NO se multiplica.
+ ('cage_basic','a lovely cage','una jaula bonita','🏠',-1,'jaula',0,0,0,'cages',0),
+ ('cage_castle','a castle cage','una jaula castillo','🏰',300,'jaula',0,0,0,'cages',0),
+ ('cage_garden','a garden cage','una jaula jardín','🌷',450,'jaula',0,0,0,'cages',0),
+ ('cage_space','a space cage','una jaula espacial','🚀',600,'jaula',0,0,0,'cages',0),
+ ('cage_pirate','a pirate ship cage','una jaula barco pirata','🏴‍☠️',800,'jaula',0,0,0,'cages',0),
 ]
+# Economía: las cosas se ganan con esfuerzo (≈ 13 pipas por lección nueva, 1 lección nueva al día)
+PRECIO_X = 4
+def precio(p, t):
+    if t == 'jaula': return max(p, 0)
+    return 0 if p == 0 else int(round(p * PRECIO_X / 5.0)) * 5
 G = '''a=un/una;an=un/una;the=el/la;i=yo;i'm=yo soy/estoy;you=tú;he=él;he's=él es/está;she=ella;she's=ella es/está;we=nosotros;my=mi;your=tu;his=su (de él);her=su (de ella);him=él/lo;me=me/mí;
 is=es/está;are=son/están;it's=es/está/hace;what's=¿qué es?;what=qué;who=quién;where=dónde;why=por qué;how=cómo;because=porque;and=y;or=o;in=en;on=en/sobre;to=a/para;with=con;from=de/desde;after=después de;every=cada;
 hello=hola;hi=hola;name=nombre;name's=nombre es;nice=encantado;meet=conocer;old=de edad/viejo;months=meses;years=años;come=venir;comes=viene;family=familia;syrian=sirio;syria=Siria;hamster=hámster;hamsters=hámsters;
@@ -115,7 +130,9 @@ glos = {}
 for par in G.replace('\n', '').split(';'):
     if '=' in par: k, v = par.split('=', 1); glos[k.strip()] = v.strip()
 json.dump(dict(ui={k: dict(en=a, es=b) for k, (a, b) in UI.items()},
-               casa=[dict(id=i, en=a, es=b, img=('img/casa/%s.webp' % i if os.path.exists('img/casa/%s.webp' % i) else c), precio=p, tipo=t,
-            ancho=w, x=x, y=y, cat=cat, cuelga=bool(cu) or None, tesoro=(p == 0) or None) for i, a, b, c, p, t, w, x, y, cat, cu in CASA],
+               casa=[dict(id=i, en=a, es=b, img=('img/casa/%s.webp' % i if os.path.exists('img/casa/%s.webp' % i) else c), precio=precio(p, t), tipo=t,
+            ancho=w, x=x, y=y, cat=cat, cuelga=bool(cu) or None, tesoro=(p == 0) or None,
+            fondo=('img/casa/%s_fondo.webp' % i if t == 'jaula' else None)) for i, a, b, c, p, t, w, x, y, cat, cu in CASA
+      if t != 'jaula' or i == 'cage_basic' or os.path.exists('img/casa/%s_fondo.webp' % i)],
                glos=glos), open('content/comun.json', 'w'), ensure_ascii=False, indent=1)
 print('ok', len(glos), 'palabras')

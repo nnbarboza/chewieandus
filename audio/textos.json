@@ -135,6 +135,26 @@
 "voz": "chewie"
 },
 {
+"file": "ui/games.mp3",
+"text": "Let's play with words!",
+"voz": "chewie"
+},
+{
+"file": "ui/tomorrow.mp3",
+"text": "I'm sleepy! Come back tomorrow for a new lesson.",
+"voz": "chewie"
+},
+{
+"file": "ui/found.mp3",
+"text": "You found it!",
+"voz": "chewie"
+},
+{
+"file": "ui/allfound.mp3",
+"text": "Wow! You found them all!",
+"voz": "chewie"
+},
+{
 "file": "casa/house.mp3",
 "text": "a little house",
 "voz": "nativa"
@@ -442,6 +462,11 @@
 {
 "file": "casa/cape.mp3",
 "text": "a superhero cape",
+"voz": "nativa"
+},
+{
+"file": "casa/cage_basic.mp3",
+"text": "a lovely cage",
 "voz": "nativa"
 },
 {

@@ -480,19 +480,19 @@
   "s5": {
    "en": "On Friday it's snowy! Gina is putting on her scarf.",
    "es": "¡El viernes nieva! Gina se está poniendo la bufanda.",
-   "img": "❄️👧🧣",
+   "img": "img/u01/s5.webp",
    "voz": "chewie"
   },
   "s6": {
    "en": "On Saturday it's hot. I'm drinking water. I'm thirsty!",
    "es": "El sábado hace calor. Estoy bebiendo agua. ¡Tengo sed!",
-   "img": "🥵🐹💧",
+   "img": "img/u01/s6.webp",
    "voz": "chewie"
   },
   "s7": {
    "en": "On Sunday… surprise! Gina gives me sunflower seeds. Yummy!",
    "es": "El domingo… ¡sorpresa! Gina me da pipas. ¡Qué ricas!",
-   "img": "🎁🌻😋",
+   "img": "img/u01/s7.webp",
    "voz": "chewie"
   },
   "sq_wed": {

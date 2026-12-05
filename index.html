@@ -63,9 +63,12 @@ body.cargando::before{content:'';position:fixed;top:0;left:0;height:3px;width:40
 @keyframes salta{50%{transform:translateY(-5px)}}
 
 /* palabras que se tocan */
-.w.g{border-bottom:2px dotted rgba(143,107,168,.55);cursor:pointer}
-#glosa{position:fixed;z-index:80;background:var(--ink);color:#fff;font-weight:700;font-size:15px;padding:6px 11px;border-radius:10px;pointer-events:none;opacity:0;transition:opacity .15s;max-width:220px;text-align:center}
-#glosa.on{opacity:1}
+.w.g{text-decoration:underline dotted rgba(143,107,168,.5);text-decoration-thickness:2px;text-underline-offset:5px;cursor:pointer;border-radius:6px;transition:background .15s}
+.w.g.activa{background:#EFE4F6;text-decoration-color:var(--pri)}
+#glosa{position:fixed;z-index:80;background:var(--ink);color:#fff;font-family:var(--txt);font-weight:800;font-size:16px;padding:7px 12px;border-radius:12px;pointer-events:none;opacity:0;transform:translateY(4px);transition:opacity .15s,transform .15s;max-width:240px;text-align:center;box-shadow:0 6px 16px rgba(62,51,80,.25)}
+#glosa.on{opacity:1;transform:none}
+#glosa::after{content:'';position:absolute;left:var(--fx,50%);width:12px;height:12px;background:var(--ink);transform:translateX(-50%) rotate(45deg);bottom:-5px}
+#glosa.abajo::after{bottom:auto;top:-5px}
 .es-btn{font-size:13px;color:var(--muted);text-decoration:underline;margin-top:6px;display:inline-block}
 
 /* mapa */
@@ -259,7 +262,7 @@ body.cargando::before{content:'';position:fixed;top:0;left:0;height:3px;width:40
    Chewie&Us — app de inglés para Gina y sus compis
    Al subir versión: APP_VERSION aquí y CACHE en sw.js a la vez.
    ============================================================ */
-const APP_VERSION = '0.1.6';
+const APP_VERSION = '0.1.7';
 /* URL /exec del Apps Script (Implementar › Aplicación web). Vacía = solo funciona en el móvil. */
 const BACKEND_URL = 'https://script.google.com/macros/s/AKfycbxEFRbAeptFOth3ENSU6jZAkj0JgFLdZqyvgflRMfXxIwet06aYr7TB_eAm4kT1riYf/exec';
 
@@ -319,8 +322,20 @@ const UI = k => (state.comun.ui[k] || { en:k, es:'' });
    VOZ: MP3 de Google TTS (audio/…). Si aún no existe, voz del sistema como apaño.
    ============================================================ */
 let sonando = null; const SIN_MP3 = new Set();
-function callar(){ try{ if(sonando){ sonando.pause(); sonando = null; } }catch(_){} try{ speechSynthesis.cancel(); }catch(_){} }
-/* clave: 'u01/hello', 'ui/great', 'casa/wheel'. texto/voz para el apaño. */
+/* Un solo reproductor: en iPhone se desbloquea con el primer toque y después puede sonar solo (autoplay fiable). */
+const VELOCIDAD = 0.9;  // los MP3 suenan algo rápidos: se reproducen al 90 % sin regenerarlos
+const repro = new Audio(); repro.preload = 'auto';
+try { repro.preservesPitch = true; repro.webkitPreservesPitch = true; } catch(_){}
+let desbloqueado = false;
+function desbloquear(){
+  if(desbloqueado) return; desbloqueado = true;
+  repro.muted = true; repro.src = 'audio/ui/great.mp3';
+  repro.play().then(() => { repro.pause(); repro.muted = false; }).catch(() => { repro.muted = false; });
+}
+document.addEventListener('touchstart', desbloquear, { passive:true, once:true });
+document.addEventListener('click', desbloquear, { once:true });
+function callar(){ try{ repro.pause(); if(sonando && sonando !== repro){ sonando.pause(); } sonando = null; }catch(_){} try{ speechSynthesis.cancel(); }catch(_){} }
+/* clave: 'u01/hello', 'ui/great', 'casa/wheel'. texto/voz para el apaño si aún no existe el MP3. */
 function hablar(clave, texto, voz){
   callar();
   const apano = () => {
@@ -328,14 +343,20 @@ function hablar(clave, texto, voz){
     const u = new SpeechSynthesisUtterance(texto); u.lang = 'en-GB';
     const v = speechSynthesis.getVoices().filter(x => /^en[-_]GB/i.test(x.lang));
     if(v.length) u.voice = v.find(x => /Daniel|Kate|Serena|Google UK/i.test(x.name)) || v[0];
-    u.rate = voz === 'chewie' ? 1 : .88; u.pitch = voz === 'chewie' ? 1.45 : 1;
+    u.rate = voz === 'chewie' ? .95 : .82; u.pitch = voz === 'chewie' ? 1.45 : 1;
     speechSynthesis.speak(u);
   };
   if(SIN_MP3.has(clave)) return apano();
-  const a = new Audio('audio/' + clave + '.mp3'); sonando = a; let hecho = false;
-  const falla = () => { if(hecho) return; hecho = true; SIN_MP3.add(clave); if(sonando === a) apano(); };
-  a.onerror = falla;
-  a.play().catch(err => { if(err && err.name === 'NotAllowedError') return; falla(); });
+  const url = 'audio/' + clave + '.mp3', yo = {};
+  hablar.turno = yo;
+  repro.onerror = () => { if(hablar.turno !== yo) return; SIN_MP3.add(clave); apano(); };
+  repro.muted = false; repro.src = url; repro.playbackRate = VELOCIDAD; repro.defaultPlaybackRate = VELOCIDAD;
+  sonando = repro;
+  repro.play().catch(err => {
+    if(hablar.turno !== yo) return;
+    if(err && err.name === 'NotAllowedError') return;   // sin toque previo: se oye al tocar 🔊
+    if(err && err.name === 'AbortError') return;         // lo cortó otro audio
+  });
 }
 function decirUI(k){ hablar('ui/' + k, UI(k).en, 'chewie'); const c = $('.chew img'); if(c){ c.classList.remove('hablando'); void c.offsetWidth; c.classList.add('hablando'); } }
 function decirItem(u, id){ const d = u.dic[id]; if(d) hablar(u.id + '/' + id, d.en, d.voz || 'nativa'); }
@@ -354,14 +375,22 @@ function conGlosa(texto){
 }
 document.addEventListener('click', e => {
   const w = e.target.closest('.w.g'); if(!w) return;
-  e.stopPropagation();
-  const g = $('#glosa'), r = w.getBoundingClientRect();
-  g.textContent = w.dataset.es; g.classList.add('on');
-  const gw = g.offsetWidth;
-  g.style.left = Math.max(8, Math.min(innerWidth - gw - 8, r.left + r.width / 2 - gw / 2)) + 'px';
-  g.style.top = Math.max(8, r.top - g.offsetHeight - 8) + 'px';
-  clearTimeout(g._t); g._t = setTimeout(() => g.classList.remove('on'), 2200);
+  e.stopPropagation(); e.preventDefault();
+  const g = $('#glosa');
+  $$('.w.g.activa').forEach(x => x.classList.remove('activa')); w.classList.add('activa');
+  g.textContent = w.dataset.es; g.classList.remove('abajo'); g.style.left = '0px'; g.style.top = '-200px'; g.classList.add('on');
+  requestAnimationFrame(() => {
+    const r = w.getBoundingClientRect(), gw = g.offsetWidth, gh = g.offsetHeight;
+    const left = Math.max(8, Math.min(innerWidth - gw - 8, r.left + r.width / 2 - gw / 2));
+    const abajo = r.top - gh - 12 < 8;                 // sin sitio arriba → debajo de la palabra
+    g.classList.toggle('abajo', abajo);
+    g.style.left = left + 'px';
+    g.style.top = (abajo ? r.bottom + 10 : r.top - gh - 10) + 'px';
+    g.style.setProperty('--fx', (r.left + r.width / 2 - left) + 'px');
+  });
+  clearTimeout(g._t); g._t = setTimeout(() => { g.classList.remove('on'); w.classList.remove('activa'); }, 2400);
 }, true);
+addEventListener('scroll', () => { const g = $('#glosa'); g.classList.remove('on'); $$('.w.g.activa').forEach(x => x.classList.remove('activa')); }, { passive:true });
 
 /* ============================================================
    CHEWIE

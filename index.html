@@ -115,6 +115,14 @@ body.cargando::before{content:'';position:fixed;top:0;left:0;height:3px;width:40
 .grid.g3{grid-template-columns:repeat(3,1fr)}
 .op{padding:14px 8px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:118px;text-align:center;transition:transform .1s}
 .op .im{font-size:48px;line-height:1}
+.op img.pic{height:84px;width:auto;max-width:100%;object-fit:contain}
+.grid.g3 .op img.pic{height:70px}
+.grid.impar > .op:last-child:nth-child(odd){grid-column:1 / -1}
+.grid.impar .op img.pic{height:104px}
+.lista .op img.pic{height:56px;width:64px;flex:none}
+.pareja .op img.pic{height:62px}
+.img-grande img.pic{height:170px;max-width:100%;object-fit:contain}
+.escena img.pic{width:100%;height:auto;border-radius:14px}
 .op .tx{font-family:var(--tit);font-weight:700;font-size:28px;line-height:1}
 .op .en{font-family:var(--tit);font-weight:600;font-size:17px;line-height:1.15}
 .op .es{font-size:13px;color:var(--muted)}
@@ -243,7 +251,7 @@ body.cargando::before{content:'';position:fixed;top:0;left:0;height:3px;width:40
    Chewie&Us — app de inglés para Gina y sus compis
    Al subir versión: APP_VERSION aquí y CACHE en sw.js a la vez.
    ============================================================ */
-const APP_VERSION = '0.1.2';
+const APP_VERSION = '0.1.3';
 /* URL /exec del Apps Script (Implementar › Aplicación web). Vacía = solo funciona en el móvil. */
 const BACKEND_URL = 'https://script.google.com/macros/s/AKfycbxEFRbAeptFOth3ENSU6jZAkj0JgFLdZqyvgflRMfXxIwet06aYr7TB_eAm4kT1riYf/exec';
 
@@ -565,6 +573,7 @@ function abrirCofre(){
 const EVALUA = { escucha:1, parejas:1, frase:1, orden:1, pregunta:1, dos:1 };
 async function empezarLeccion(uId, lId){
   const U = await unidad(uId), L = U.lecciones.find(l => l.id === lId);
+  Object.values(U.dic).forEach(d => { if(esImg(d.img)){ const i = new Image(); i.src = d.img; } });  // precarga
   state.les = { U, L, uId, lId, pasos:L.pasos, i:0, aciertos:0, total:L.pasos.filter(p => EVALUA[p.t]).length, fallos:new Set(), extra:0 };
   goScreen('les'); pintarPaso();
 }
@@ -584,11 +593,13 @@ async function empezarRepaso(){
 /* Cada paso puede venir de otra unidad (repaso): */
 const Udel = p => p.u ? state.unidades[p.u] : state.les.U;
 const item = (p, id) => Udel(p).dic[id] || { en:id, es:'' };
+const esImg = s => /\.(webp|png|jpe?g)$/i.test(String(s || ''));
+function ico(img, cls){ return esImg(img) ? `<img class="pic ${cls || ''}" src="${esc(img)}" alt="">` : `<span class="${cls || ''}">${esc(img)}</span>`; }
 function opHTML(p, id, attrs, conTexto){
   const d = item(p, id);
   if(d.txt) return `<button class="card op" ${attrs}><span class="tx">${esc(d.img)}</span>${conTexto ? `<span class="en">${esc(d.en)}</span>` : ''}</button>`;
   if(!d.img) return `<button class="card op" ${attrs}><span class="en">${esc(d.en)}</span></button>`;
-  return `<button class="card op" ${attrs}><span class="im">${esc(d.img)}</span>${conTexto ? `<span class="en">${esc(d.en)}</span>` : ''}</button>`;
+  return `<button class="card op" ${attrs}>${ico(d.img, 'im')}${conTexto ? `<span class="en">${esc(d.en)}</span>` : ''}</button>`;
 }
 const INSTR = { aprende:'learn', escucha:'listen', parejas:'match', frase:'build', orden:'order', pregunta:'answer', repite:'repeat', historia:'story' };
 const CAL = ['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun'];
@@ -606,18 +617,18 @@ function pintarPaso(){
     const largas = p.ids.some(id => D(id).en.split(' ').length > 2 && !D(id).txt);
     z = `<div class="${largas ? 'lista' : 'grid ' + (p.ids.length > 6 ? 'g3' : '')}">` + p.ids.map(id => {
       const d = D(id);
-      return `<button class="card op" data-oir="${id}" style="position:relative">${d.img ? `<span class="${d.txt ? 'tx' : 'im'}">${esc(d.img)}</span>` : ''}
+      return `<button class="card op" data-oir="${id}" style="position:relative">${d.img ? (d.txt ? `<span class="tx">${esc(d.img)}</span>` : ico(d.img, 'im')) : ''}
         <span><span class="en">${esc(d.en)}</span><br><span class="es" style="visibility:hidden">${esc(d.es)}</span></span></button>`;
     }).join('') + `</div>`;
     S.tmp.oidos = new Set();
   }
   if(p.t === 'escucha'){
-    z = `<button class="altavoz" data-l="repetir">🔊</button><div class="grid ${p.op.length > 2 ? 'g3' : ''}">` + p.op.map(id => opHTML(p, id, `data-op="${id}"`, !D(id).img)).join('') + `</div>`;
+    z = `<button class="altavoz" data-l="repetir">🔊</button><div class="grid ${p.op.length > 2 && !esImg(D(p.id).img) ? 'g3' : 'impar'}">` + p.op.map(id => opHTML(p, id, `data-op="${id}"`, !D(id).img)).join('') + `</div>`;
   }
   if(p.t === 'parejas'){
     S.tmp.hechos = 0;
     z = `<div class="pareja"><div class="col">` + barajar(p.ids).map(id => `<button class="card op" data-pw="${id}"><span class="en">${esc(D(id).en)}</span></button>`).join('') +
-      `</div><div class="col">` + barajar(p.ids).map(id => `<button class="card op" data-pi="${id}"><span class="${D(id).txt ? 'tx' : 'im'}">${esc(D(id).img)}</span></button>`).join('') + `</div></div>`;
+      `</div><div class="col">` + barajar(p.ids).map(id => `<button class="card op" data-pi="${id}">${D(id).txt ? `<span class="tx">${esc(D(id).img)}</span>` : ico(D(id).img, 'im')}</button>`).join('') + `</div></div>`;
   }
   if(p.t === 'frase' || p.t === 'orden'){
     const fichas = p.t === 'orden' ? p.ids.map(id => D(id).en) : D(p.id).en.replace(/[.!?,…]/g, '').split(/\s+/).filter(Boolean);
@@ -631,9 +642,9 @@ function pintarPaso(){
     const q = D(p.q);
     h += `<div class="chew peq"><img src="${chewSrc('pensativo')}" alt=""><button class="bocadillo" data-l="repetir"><span class="alt">🔊</span><b>${conGlosa(q.en)}</b><small>${esc(q.es)}</small></button></div>`;
     if(p.cal) z += `<div class="cal">${CAL.map(c => `<span class="${c === p.cal ? 'hoy' : ''}">${c.slice(0, 1).toUpperCase() + c.slice(1)}</span>`).join('')}</div>`;
-    else if(p.img || q.img) z += `<div class="img-grande">${esc(p.img || q.img)}</div>`;
+    else if(p.img || q.img) z += `<div class="img-grande">${ico(p.img || q.img)}</div>`;
     z += `<div class="lista">` + p.op.map(id => { const d = D(id);
-      return `<button class="card op" data-op="${id}">${d.img ? `<span class="${d.txt ? 'tx' : 'im'}" style="font-size:${d.txt ? 22 : 30}px">${esc(d.img)}</span>` : ''}<span class="en">${esc(d.en)}</span></button>`; }).join('') + `</div>`;
+      return `<button class="card op" data-op="${id}">${d.img ? (d.txt ? `<span class="tx" style="font-size:22px">${esc(d.img)}</span>` : esImg(d.img) ? ico(d.img, 'im') : `<span class="im" style="font-size:30px">${esc(d.img)}</span>`) : ''}<span class="en">${esc(d.en)}</span></button>`; }).join('') + `</div>`;
   }
   if(p.t === 'dos'){
     const d = D(p.id);
@@ -643,13 +654,13 @@ function pintarPaso(){
       const m = d.en.match(re);
       frase = m ? esc(d.en.slice(0, m.index)) + '<span class="hueco">&nbsp;?&nbsp;</span>' + esc(d.en.slice(m.index + m[0].length)) : esc(d.en);
     }
-    z = `${d.img ? `<div class="img-grande">${esc(d.img)}</div>` : ''}<div class="frase-grande">${frase}</div>` +
+    z = `${d.img ? `<div class="img-grande">${ico(d.img)}</div>` : ''}<div class="frase-grande">${frase}</div>` +
       `<div class="grid" style="margin-top:20px">` + p.bot.map(b => { const bi = Udel(p).dic[b];
-        return `<button class="card op" data-dos="${esc(b)}">${bi && bi.img ? `<span class="im">${esc(bi.img)}</span>` : ''}<span class="en" style="font-size:22px">${esc(bi ? bi.en : b)}</span></button>`; }).join('') + `</div>`;
+        return `<button class="card op" data-dos="${esc(b)}">${bi && bi.img ? ico(bi.img, 'im') : ''}<span class="en" style="font-size:22px">${esc(bi ? bi.en : b)}</span></button>`; }).join('') + `</div>`;
   }
   if(p.t === 'repite'){
     const d = D(p.id);
-    z = `${d.img ? `<div class="img-grande">${esc(d.img)}</div>` : ''}<div class="frase-grande">${conGlosa(d.en)}</div><div style="text-align:center"><button class="es-btn" data-l="es">Ver en español</button></div>
+    z = `${d.img ? `<div class="img-grande">${ico(d.img)}</div>` : ''}<div class="frase-grande">${conGlosa(d.en)}</div><div style="text-align:center"><button class="es-btn" data-l="es">Ver en español</button></div>
       <div class="rep-btns"><button class="btn prim" data-l="repetir">🔊 Chewie</button><button class="btn rec" data-l="grabar">🎤 Me</button></div>
       <div style="text-align:center" id="miVoz"></div>`;
   }
@@ -788,7 +799,7 @@ function comprobar(){
 }
 function pintarPagina(){
   const S = state.les, p = S.pasos[S.i], U = Udel(p), id = p.ids[S.tmp.pag], d = U.dic[id];
-  $('#hist').innerHTML = `<div class="escena">${esc(d.img)}</div><div class="frase-grande">${conGlosa(d.en)}</div>
+  $('#hist').innerHTML = `<div class="escena">${ico(d.img)}</div><div class="frase-grande">${conGlosa(d.en)}</div>
     <div style="text-align:center"><button class="btn chico" data-l="oirpag" style="margin-right:6px">🔊</button><button class="es-btn" data-l="espag">Ver en español</button></div>
     <div class="dots">${p.ids.map((_, i) => `<i class="${i === S.tmp.pag ? 'on' : ''}"></i>`).join('')}</div>`;
   setTimeout(() => decirItem(U, id), 200);

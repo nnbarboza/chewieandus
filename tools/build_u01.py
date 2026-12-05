@@ -183,6 +183,23 @@ L = [
    dict(t='repite', id='s7'),
  ]),
 ]
+# Ilustraciones: img/u01/<id>.webp si existe; si no, las equivalencias de abajo; si no, el emoji provisional.
+IMG = {'h_wheel':'img/chewie/rueda.webp','h_sleep':'img/chewie/casita.webp','h_eat':'img/chewie/pipas.webp',
+       'b_hungry':'img/chewie/hambre.webp','b_thirsty':'img/chewie/sed.webp','b_tired':'img/chewie/cansado.webp',
+       's_reading':'img/chewie/leyendo.webp','x_game':'img/u01/a_game.webp','x_draw':'img/u01/a_draw.webp',
+       'need_rain':'img/u01/w_rainy.webp','need_cold':'img/u01/w_snowy.webp','need_sun':'img/u01/w_sunny.webp',
+       'put_scarf':'img/u01/c_scarf.webp','m_feed':'img/u01/ch_feed.webp','m_water':'img/u01/ch_water.webp',
+       'm_clean':'img/u01/ch_clean.webp','we_feed':'img/u01/ch_feed.webp',
+       'why_feed':'img/u01/ch_feed.webp','why_water':'img/chewie/sed.webp'}
+for k, d in D.items():
+    if d.get('txt'): continue
+    f = 'img/u01/%s.webp' % k
+    if os.path.exists(f): d['img'] = f
+    elif k in IMG and os.path.exists(IMG[k]): d['img'] = IMG[k]
+PIMG = {'🌧️':'img/u01/w_rainy.webp','🎨':'img/u01/a_draw.webp','🐹🛞':'img/chewie/rueda.webp','🐹😴':'img/chewie/casita.webp'}
+for l in L:
+    for p in l['pasos']:
+        if p.get('img') in PIMG: p['img'] = PIMG[p['img']]
 U = dict(id='u01', curso='pampaul', titulo="Chewie's Week", sub='Me · Days · Weather · Chores · Free time',
          emoji='🐹', dic=D, lecciones=L)
 # comprobación: todo id usado existe

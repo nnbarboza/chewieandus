@@ -8,7 +8,7 @@
   "hello": {
    "en": "Hello!",
    "es": "¡Hola!",
-   "img": "👋"
+   "img": "img/u01/hello.webp"
   },
   "name_q": {
    "en": "What's your name?",
@@ -22,7 +22,7 @@
   "meet": {
    "en": "Nice to meet you!",
    "es": "¡Encantado de conocerte!",
-   "img": "🤝"
+   "img": "img/u01/meet.webp"
   },
   "age_q": {
    "en": "How old are you?",
@@ -186,42 +186,42 @@
   "weekend": {
    "en": "Saturday and Sunday are the weekend!",
    "es": "¡El sábado y el domingo son el fin de semana!",
-   "img": "🎉"
+   "img": "img/u01/weekend.webp"
   },
   "w_sunny": {
    "en": "It's sunny.",
    "es": "Hace sol.",
-   "img": "☀️"
+   "img": "img/u01/w_sunny.webp"
   },
   "w_rainy": {
    "en": "It's rainy.",
    "es": "Está lloviendo.",
-   "img": "🌧️"
+   "img": "img/u01/w_rainy.webp"
   },
   "w_windy": {
    "en": "It's windy.",
    "es": "Hace viento.",
-   "img": "🌬️"
+   "img": "img/u01/w_windy.webp"
   },
   "w_snowy": {
    "en": "It's snowy.",
    "es": "Está nevando.",
-   "img": "❄️"
+   "img": "img/u01/w_snowy.webp"
   },
   "w_cloudy": {
    "en": "It's cloudy.",
    "es": "Está nublado.",
-   "img": "☁️"
+   "img": "img/u01/w_cloudy.webp"
   },
   "w_hot": {
    "en": "It's hot.",
    "es": "Hace calor.",
-   "img": "🥵"
+   "img": "img/u01/w_hot.webp"
   },
   "w_cold": {
    "en": "It's cold.",
    "es": "Hace frío.",
-   "img": "🥶"
+   "img": "img/u01/w_cold.webp"
   },
   "weather_q": {
    "en": "What's the weather like today?",
@@ -231,171 +231,172 @@
   "c_sunglasses": {
    "en": "sunglasses",
    "es": "gafas de sol",
-   "img": "🕶️"
+   "img": "img/u01/c_sunglasses.webp"
   },
   "c_scarf": {
    "en": "a scarf",
    "es": "una bufanda",
-   "img": "🧣"
+   "img": "img/u01/c_scarf.webp"
   },
   "c_umbrella": {
    "en": "an umbrella",
    "es": "un paraguas",
-   "img": "☂️"
+   "img": "img/u01/c_umbrella.webp"
   },
   "c_jacket": {
    "en": "a jacket",
    "es": "una chaqueta",
-   "img": "🧥"
+   "img": "img/u01/c_jacket.webp"
   },
   "c_boots": {
    "en": "boots",
    "es": "botas",
-   "img": "👢"
+   "img": "img/u01/c_boots.webp"
   },
   "need_rain": {
    "en": "It's rainy. What do you need?",
    "es": "Está lloviendo. ¿Qué necesitas?",
-   "img": "🌧️",
+   "img": "img/u01/w_rainy.webp",
    "voz": "chewie"
   },
   "need_cold": {
    "en": "It's cold and snowy. What do you need?",
    "es": "Hace frío y nieva. ¿Qué necesitas?",
-   "img": "❄️",
+   "img": "img/u01/w_snowy.webp",
    "voz": "chewie"
   },
   "need_sun": {
    "en": "It's sunny and hot. What do you need?",
    "es": "Hace sol y calor. ¿Qué necesitas?",
-   "img": "☀️",
+   "img": "img/u01/w_sunny.webp",
    "voz": "chewie"
   },
   "put_scarf": {
    "en": "It's cold. I'm putting on my scarf.",
    "es": "Hace frío. Me pongo la bufanda.",
-   "img": "🧣"
+   "img": "img/u01/c_scarf.webp"
   },
   "ch_feed": {
    "en": "feed Chewie",
    "es": "dar de comer a Chewie",
-   "img": "🌻"
+   "img": "img/u01/ch_feed.webp"
   },
   "ch_water": {
    "en": "give him water",
    "es": "darle agua",
-   "img": "💧"
+   "img": "img/u01/ch_water.webp"
   },
   "ch_clean": {
    "en": "clean his cage",
    "es": "limpiar su jaula",
-   "img": "🧹"
+   "img": "img/u01/ch_clean.webp"
   },
   "ch_play": {
    "en": "play with him",
    "es": "jugar con él",
-   "img": "🎾"
+   "img": "img/u01/ch_play.webp"
   },
   "ch_sand": {
    "en": "give him a sand bath",
    "es": "darle un baño de arena",
-   "img": "🏖️"
+   "img": "img/u01/ch_sand.webp"
   },
   "ch_gentle": {
    "en": "be gentle",
    "es": "tener cuidado",
-   "img": "🤲"
+   "img": "img/u01/ch_gentle.webp"
   },
   "m_feed": {
    "en": "You must feed Chewie every day.",
    "es": "Tienes que darle de comer a Chewie cada día.",
-   "img": "🌻"
+   "img": "img/u01/ch_feed.webp"
   },
   "m_water": {
    "en": "You must give him fresh water.",
    "es": "Tienes que darle agua fresca.",
-   "img": "💧"
+   "img": "img/u01/ch_water.webp"
   },
   "m_clean": {
    "en": "You must clean his cage every week.",
    "es": "Tienes que limpiar su jaula cada semana.",
-   "img": "🧹"
+   "img": "img/u01/ch_clean.webp"
   },
   "mn_wash": {
    "en": "You mustn't wash a hamster with water!",
    "es": "¡No puedes lavar a un hámster con agua!",
-   "img": "🚿"
+   "img": "img/u01/mn_wash.webp"
   },
   "mn_wake": {
    "en": "You mustn't wake him up in the day. Hamsters sleep in the day!",
    "es": "No debes despertarlo de día. ¡Los hámsters duermen de día!",
-   "img": "😴"
+   "img": "img/u01/mn_wake.webp"
   },
   "mn_squeeze": {
    "en": "You mustn't squeeze him.",
    "es": "No debes apretarlo.",
-   "img": "✊"
+   "img": "img/u01/mn_squeeze.webp"
   },
   "why_feed": {
    "en": "Why do you have to feed Chewie?",
    "es": "¿Por qué tienes que darle de comer a Chewie?",
-   "img": "🌻",
+   "img": "img/u01/ch_feed.webp",
    "voz": "chewie"
   },
   "why_water": {
    "en": "Why do you have to give him water?",
    "es": "¿Por qué tienes que darle agua?",
-   "img": "💧",
+   "img": "img/chewie/sed.webp",
    "voz": "chewie"
   },
   "b_hungry": {
    "en": "Because he's hungry.",
    "es": "Porque tiene hambre.",
-   "img": "😋"
+   "img": "img/chewie/hambre.webp"
   },
   "b_thirsty": {
    "en": "Because he's thirsty.",
    "es": "Porque tiene sed.",
-   "img": "🥤"
+   "img": "img/chewie/sed.webp"
   },
   "b_tired": {
    "en": "Because he's tired.",
    "es": "Porque está cansado.",
-   "img": "🥱"
+   "img": "img/chewie/cansado.webp"
   },
   "we_feed": {
    "en": "We must feed Chewie.",
-   "es": "Tenemos que dar de comer a Chewie."
+   "es": "Tenemos que dar de comer a Chewie.",
+   "img": "img/u01/ch_feed.webp"
   },
   "a_read": {
    "en": "I'm reading.",
    "es": "Estoy leyendo.",
-   "img": "📖"
+   "img": "img/u01/a_read.webp"
   },
   "a_draw": {
    "en": "I'm drawing.",
    "es": "Estoy dibujando.",
-   "img": "🎨"
+   "img": "img/u01/a_draw.webp"
   },
   "a_game": {
    "en": "I'm playing a video game.",
    "es": "Estoy jugando a un videojuego.",
-   "img": "🎮"
+   "img": "img/u01/a_game.webp"
   },
   "a_music": {
    "en": "I'm listening to music.",
    "es": "Estoy escuchando música.",
-   "img": "🎧"
+   "img": "img/u01/a_music.webp"
   },
   "a_tv": {
    "en": "I'm watching TV.",
    "es": "Estoy viendo la tele.",
-   "img": "📺"
+   "img": "img/u01/a_tv.webp"
   },
   "a_phone": {
    "en": "I'm talking on the phone.",
    "es": "Estoy hablando por teléfono.",
-   "img": "📞"
+   "img": "img/u01/a_phone.webp"
   },
   "doing_q": {
    "en": "What are you doing?",
@@ -410,47 +411,47 @@
   "h_wheel": {
    "en": "He's running on his wheel.",
    "es": "Está corriendo en su rueda.",
-   "img": "🛞"
+   "img": "img/chewie/rueda.webp"
   },
   "h_sleep": {
    "en": "He's sleeping.",
    "es": "Está durmiendo.",
-   "img": "😴"
+   "img": "img/chewie/casita.webp"
   },
   "h_eat": {
    "en": "He's eating seeds.",
    "es": "Está comiendo pipas.",
-   "img": "🌻"
+   "img": "img/chewie/pipas.webp"
   },
   "chore": {
    "en": "Chore",
    "es": "Tarea de casa",
-   "img": "🧹"
+   "img": "img/u01/chore.webp"
   },
   "fun": {
    "en": "Fun",
    "es": "Diversión",
-   "img": "🎉"
+   "img": "img/u01/fun.webp"
   },
   "x_bed": {
    "en": "make your bed",
    "es": "hacer la cama",
-   "img": "🛏️"
+   "img": "img/u01/x_bed.webp"
   },
   "x_rubbish": {
    "en": "take out the rubbish",
    "es": "sacar la basura",
-   "img": "🗑️"
+   "img": "img/u01/x_rubbish.webp"
   },
   "x_game": {
    "en": "play a video game",
    "es": "jugar a un videojuego",
-   "img": "🎮"
+   "img": "img/u01/a_game.webp"
   },
   "x_draw": {
    "en": "draw a picture",
    "es": "hacer un dibujo",
-   "img": "🎨"
+   "img": "img/u01/a_draw.webp"
   },
   "s1": {
    "en": "On Monday it's sunny. I'm running on my wheel!",
@@ -517,17 +518,17 @@
   "seeds": {
    "en": "Sunflower seeds",
    "es": "Pipas de girasol",
-   "img": "🌻"
+   "img": "img/u01/seeds.webp"
   },
   "book": {
    "en": "A book",
    "es": "Un libro",
-   "img": "📖"
+   "img": "img/u01/book.webp"
   },
   "s_reading": {
    "en": "He's reading.",
    "es": "Está leyendo.",
-   "img": "📖"
+   "img": "img/chewie/leyendo.webp"
   }
  },
  "lecciones": [
@@ -808,7 +809,7 @@
     {
      "t": "pregunta",
      "q": "weather_q",
-     "img": "🌧️",
+     "img": "img/u01/w_rainy.webp",
      "op": [
       "w_rainy",
       "w_sunny",
@@ -1027,7 +1028,7 @@
     {
      "t": "pregunta",
      "q": "doing_q",
-     "img": "🎨",
+     "img": "img/u01/a_draw.webp",
      "op": [
       "a_read",
       "a_draw",
@@ -1046,7 +1047,7 @@
     {
      "t": "pregunta",
      "q": "chewie_q",
-     "img": "🐹🛞",
+     "img": "img/chewie/rueda.webp",
      "op": [
       "h_wheel",
       "h_sleep",
@@ -1057,7 +1058,7 @@
     {
      "t": "pregunta",
      "q": "chewie_q",
-     "img": "🐹😴",
+     "img": "img/chewie/casita.webp",
      "op": [
       "h_eat",
       "h_wheel",

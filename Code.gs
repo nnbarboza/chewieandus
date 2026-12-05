@@ -160,10 +160,10 @@ function handleSaveEstado(p) {
    VOCES (Google Cloud Text-to-Speech) — se generan una vez y van al repo como MP3.
    Script Properties: TTS_KEY (la misma clave de AventurApp). Sin permisos extra: solo voces clásicas.
    ============================================================ */
-/* Chewie: voz Chirp3-HD expresiva. Nativa: voz británica clara para palabras y respuestas. Se eligen con probarVoces(). */
+/* Voz elegida: Autonoe. Chewie a ritmo normal; palabras y respuestas algo más lentas para que se entiendan. */
 const VOZ = {
-  chewie: { name: 'en-GB-Chirp3-HD-Puck', speakingRate: 0.95 },
-  nativa: { name: 'en-GB-Chirp3-HD-Aoede', speakingRate: 0.9 }
+  chewie: { name: 'en-GB-Chirp3-HD-Autonoe', speakingRate: 1 },
+  nativa: { name: 'en-GB-Chirp3-HD-Autonoe', speakingRate: 0.88 }
 };
 
 function _tts(texto, voz) {

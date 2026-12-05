@@ -243,7 +243,7 @@ body.cargando::before{content:'';position:fixed;top:0;left:0;height:3px;width:40
    Chewie&Us — app de inglés para Gina y sus compis
    Al subir versión: APP_VERSION aquí y CACHE en sw.js a la vez.
    ============================================================ */
-const APP_VERSION = '0.1.1';
+const APP_VERSION = '0.1.2';
 /* URL /exec del Apps Script (Implementar › Aplicación web). Vacía = solo funciona en el móvil. */
 const BACKEND_URL = 'https://script.google.com/macros/s/AKfycbxEFRbAeptFOth3ENSU6jZAkj0JgFLdZqyvgflRMfXxIwet06aYr7TB_eAm4kT1riYf/exec';
 
@@ -387,7 +387,7 @@ const avatarHTML = u => u.invitado ? `<span class="emo" style="font-size:30px;li
 function renderQuien(){
   let h = `${state.user ? `<div><button class="btn chico" data-acc="volver">← Back</button></div>` : ''}
     <div class="logo">Chewie<span>&amp;</span>Us</div><div class="lema">English adventures with Chewie</div>
-    ${chewie('hi', 'alegre')}<h2 style="text-align:center;font-size:24px">¿Quién eres?</h2><div class="quien">`;
+    ${chewie('hi', 'saludando')}<h2 style="text-align:center;font-size:24px">¿Quién eres?</h2><div class="quien">`;
   state.usuarios.filter(u => String(u.activo).toUpperCase() !== 'FALSE')
     .slice().sort((x, y) => String(x.nombre || x.username).localeCompare(String(y.nombre || y.username), 'es')).forEach(u => {
     h += `<button class="card u" data-user="${esc(u.username)}" style="background:${esc(u.color || '#FFFDF8')}"><img src="${esc(avatarSrc(u))}" alt="">${esc(u.nombre || u.username)}</button>`;
@@ -662,6 +662,8 @@ function pintarPaso(){
   else if(p.t === 'pregunta') setTimeout(() => decirItem(U, p.q), 250);
   else if(p.t === 'repite') setTimeout(() => decirItem(U, p.id), 250);
   else if(p.t !== 'historia') decirUI(instr);
+  /* precarga de las poses para que el cambio sea instantáneo */
+  ['riendo', 'oops'].forEach(x => { const i = new Image(); i.src = chewSrc(x); });
 }
 function pie(modo, msg, sol){
   const S = state.les, p = S.pasos[S.i], el = $('#pieLes'); if(!el) return;
@@ -681,16 +683,17 @@ function acierto(msg, sol){
   const S = state.les; S.resuelto = true;
   if(!S.err){ S.aciertos++; }
   const k = ['great', 'super', 'yes'][Math.floor(Math.random() * 3)];
-  pie('bien', msg || UI(k).en, sol);
+  pie('bien', msg || UI(k).en, sol); poseChewie('riendo');
   if(!sol) decirUI(k);
   const pp = $('.les-top .pp'); if(pp) pp.textContent = '🌻 ' + S.aciertos;
 }
+function poseChewie(p){ const c = $('#s-les .chew img'); if(c) c.src = chewSrc(p); }
 function fallo(idFallo, sol, definitivo){
   const S = state.les, p = S.pasos[S.i];
   S.err = true;
   if(idFallo) S.fallos.add((p.u || (S.U && S.U.id)) + ':' + idFallo);
   if(definitivo) S.resuelto = true;
-  pie('mal', definitivo ? 'Not quite!' : UI('oops').en, sol);
+  pie('mal', definitivo ? 'Not quite!' : UI('oops').en, sol); poseChewie('oops');
   if(!definitivo) decirUI('oops');
 }
 $('#s-les').addEventListener('click', e => {
@@ -736,7 +739,7 @@ $('#s-les').addEventListener('click', e => {
       if(S.tmp.hechos >= p.ids.length) acierto();
     } else {
       [el, otro.el].forEach(x => { x.classList.remove('sel'); x.classList.add('mal'); setTimeout(() => x.classList.remove('mal'), 400); });
-      S.err = true; S.fallos.add(U.id + ':' + (lado === 'w' ? id : otro.id)); S.tmp.par = null; decirUI('oops');
+      S.err = true; S.fallos.add(U.id + ':' + (lado === 'w' ? id : otro.id)); S.tmp.par = null; decirUI('oops'); poseChewie('oops');
     }
     return;
   }
@@ -860,7 +863,7 @@ function renderCasa(){
   const de = sitio => C.filter(c => c.sitio === sitio && mio(c.id));
   const puesto = C.filter(c => c.sitio === 'chewie' && e.puesto.indexOf(c.id) >= 0);
   let h = cabecera() + `<div class="casa" data-ui="house"><div class="pared">${de('pared').map(c => `<span>${c.img}</span>`).join('')}</div>
-    <div class="yo"><div class="ropa">${puesto.map(c => c.img).join(' ')}</div><img src="${chewSrc(e.casa.length ? 'riendo' : 'pensativo')}" alt="Chewie"></div>
+    <div class="yo"><div class="ropa">${puesto.map(c => c.img).join(' ')}</div><img src="${chewSrc(e.casa.length ? 'riendo' : 'oops')}" alt="Chewie"></div>
     <div class="suelo">${de('suelo').map(c => `<span>${c.img}</span>`).join('')}</div>
     ${e.casa.length ? '' : `<div class="vacia">Mi casa está vacía… ¡cómprame cosas con tus pipas! 🌻</div>`}</div>
     <h2 style="margin:18px 0 0">Shop</h2><p class="muted" style="margin:2px 0 0;font-size:14px">Toca para oír el nombre. Gana pipas 🌻 en las lecciones.</p><div class="tienda">`;

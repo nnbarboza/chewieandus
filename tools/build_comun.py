@@ -1,5 +1,5 @@
 # Genera content/comun.json: frases de Chewie para la interfaz, tienda de la casa y glosario (palabra → traducción).
-import json
+import json, os
 UI = {
  'learn':  ("Listen and learn!", 'Escucha y aprende'),
  'listen': ("Listen and find!", 'Escucha y encuentra'),
@@ -51,6 +51,6 @@ glos = {}
 for par in G.replace('\n', '').split(';'):
     if '=' in par: k, v = par.split('=', 1); glos[k.strip()] = v.strip()
 json.dump(dict(ui={k: dict(en=a, es=b) for k, (a, b) in UI.items()},
-               casa=[dict(id=i, en=a, es=b, img=c, precio=p, sitio=s) for i, a, b, c, p, s in CASA],
+               casa=[dict(id=i, en=a, es=b, img=('img/casa/%s.webp' % i if os.path.exists('img/casa/%s.webp' % i) else c), precio=p, sitio=s) for i, a, b, c, p, s in CASA],
                glos=glos), open('content/comun.json', 'w'), ensure_ascii=False, indent=1)
 print('ok', len(glos), 'palabras')

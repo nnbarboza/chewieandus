@@ -123,6 +123,13 @@ body.cargando::before{content:'';position:fixed;top:0;left:0;height:3px;width:40
 .pareja .op img.pic{height:62px}
 .img-grande img.pic{height:170px;max-width:100%;object-fit:contain}
 .escena img.pic{width:100%;height:auto;border-radius:14px}
+.ic{display:inline-block;width:1em;height:1em;background:currentColor;-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat;vertical-align:-.14em}
+.escena:has(img){padding:0;background:none;overflow:hidden}
+.u-ico{width:54px;height:54px;vertical-align:middle;margin-right:6px}
+.unidad h2{display:flex;align-items:center}
+.logo-img{display:block;width:78%;max-width:340px;margin:14px auto 4px}
+.cofre img{width:54px;display:block}
+.prod img.pic{height:56px;width:auto;max-width:100%;object-fit:contain;display:block;margin:0 auto 2px}
 .op .tx{font-family:var(--tit);font-weight:700;font-size:28px;line-height:1}
 .op .en{font-family:var(--tit);font-weight:600;font-size:17px;line-height:1.15}
 .op .es{font-size:13px;color:var(--muted)}
@@ -179,12 +186,13 @@ body.cargando::before{content:'';position:fixed;top:0;left:0;height:3px;width:40
 .premio{display:inline-flex;align-items:center;gap:8px;font-family:var(--tit);font-weight:800;font-size:30px;background:var(--card);border:2px solid var(--linea);border-radius:99px;padding:6px 22px;margin:12px 0 24px;box-shadow:var(--sombra)}
 
 /* casa */
-.casa{position:relative;height:310px;border-radius:var(--r);overflow:hidden;border:2px solid var(--linea);box-shadow:var(--sombra);background:linear-gradient(#F3E6D3 0 62%,#E5C9A1 62% 100%)}
-.casa::before{content:'';position:absolute;left:0;right:0;top:62%;height:8px;background:#D6B286}
-.casa .pared{position:absolute;top:14px;left:12px;right:12px;display:flex;gap:14px;font-size:42px}
-.casa .suelo{position:absolute;bottom:14px;left:10px;right:10px;display:flex;flex-wrap:wrap;gap:4px 10px;justify-content:center;font-size:44px;align-items:flex-end}
-.casa .yo{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);text-align:center}
-.casa .yo img{width:130px}
+.casa{position:relative;aspect-ratio:3/2;border-radius:var(--r);overflow:hidden;border:2px solid var(--linea);box-shadow:var(--sombra);background:#F3E6D3 url(img/casa/fondo.webp) center/cover}
+.casa .pared{position:absolute;top:30%;left:4%;right:4%;display:flex;justify-content:space-between;pointer-events:none}
+.casa .pared img{height:62px}
+.casa .suelo{position:absolute;bottom:4%;left:3%;right:3%;display:flex;flex-wrap:wrap;gap:0 4px;justify-content:space-between;align-items:flex-end;pointer-events:none}
+.casa .suelo img{height:50px}
+.casa .yo{position:absolute;left:50%;bottom:9%;transform:translateX(-50%);text-align:center;z-index:2}
+.casa .yo img{width:120px;filter:drop-shadow(0 4px 3px rgba(62,51,80,.18))}
 .casa .ropa{position:absolute;top:-6px;left:50%;transform:translateX(-50%);font-size:34px;white-space:nowrap}
 .casa .vacia{position:absolute;bottom:18px;left:0;right:0;text-align:center;color:var(--muted);font-size:14px}
 .tienda{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
@@ -240,8 +248,8 @@ body.cargando::before{content:'';position:fixed;top:0;left:0;height:3px;width:40
   <section class="screen" id="s-fin"></section>
 </div>
 <nav id="nav" class="oculta">
-  <button data-s="mapa"><span>🗺️</span>Map</button>
-  <button data-s="casa"><span>🏠</span>Chewie's house</button>
+  <button data-s="mapa"><span><i class="ic" style="--m:url(img/ui/mapa.png)"></i></span>Map</button>
+  <button data-s="casa"><span><i class="ic" style="--m:url(img/ui/casa.png)"></i></span>Chewie's house</button>
 </nav>
 <div id="glosa"></div>
 <div id="toast"></div>
@@ -251,7 +259,7 @@ body.cargando::before{content:'';position:fixed;top:0;left:0;height:3px;width:40
    Chewie&Us — app de inglés para Gina y sus compis
    Al subir versión: APP_VERSION aquí y CACHE en sw.js a la vez.
    ============================================================ */
-const APP_VERSION = '0.1.3';
+const APP_VERSION = '0.1.4';
 /* URL /exec del Apps Script (Implementar › Aplicación web). Vacía = solo funciona en el móvil. */
 const BACKEND_URL = 'https://script.google.com/macros/s/AKfycbxEFRbAeptFOth3ENSU6jZAkj0JgFLdZqyvgflRMfXxIwet06aYr7TB_eAm4kT1riYf/exec';
 
@@ -394,7 +402,7 @@ const avatarSrc = u => u.avatar ? 'img/' + String(u.avatar).trim().replace(/^img
 const avatarHTML = u => u.invitado ? `<span class="emo" style="font-size:30px;line-height:46px">${esc(u.cara || '🐰')}</span>` : `<img src="${esc(avatarSrc(u))}" alt="">`;
 function renderQuien(){
   let h = `${state.user ? `<div><button class="btn chico" data-acc="volver">← Back</button></div>` : ''}
-    <div class="logo">Chewie<span>&amp;</span>Us</div><div class="lema">English adventures with Chewie</div>
+    <img class="logo-img" src="img/logo.webp" alt="Chewie&amp;Us"><div class="lema">English adventures with Chewie</div>
     ${chewie('hi', 'saludando')}<h2 style="text-align:center;font-size:24px">¿Quién eres?</h2><div class="quien">`;
   state.usuarios.filter(u => String(u.activo).toUpperCase() !== 'FALSE')
     .slice().sort((x, y) => String(x.nombre || x.username).localeCompare(String(y.nombre || y.username), 'es')).forEach(u => {
@@ -533,18 +541,19 @@ function renderMapa(){
   let h = cabecera() + chewie('hi', 'alegre');
   h += `<button class="card semana" data-acc="cofre" style="width:100%;text-align:left"><div class="pts">${Array.from({ length:META_SEMANA }, (_, i) => `<i class="${i < n ? 'on' : ''}"></i>`).join('')}</div>
     <div class="t"><b>${e.cofres[semanaClave()] ? 'Chest opened! 🎉' : cofreListo ? 'Open your chest!' : 'Weekly chest'}</b>${e.cofres[semanaClave()] ? 'Vuelve la semana que viene' : `${Math.min(n, META_SEMANA)}/${META_SEMANA} lecciones esta semana`}</div>
-    <div class="cofre ${cofreListo ? 'listo' : ''}">${e.cofres[semanaClave()] ? '🎁' : '🧰'}</div></button>`;
-  if(rep.length >= 3) h += `<button class="card mochila" data-acc="repaso"><div class="e">🎒</div><div><b>Chewie's backpack</b><span class="muted" style="font-size:14px">${rep.length} palabras para repasar · +🌻</span></div></button>`;
+    <div class="cofre ${cofreListo ? 'listo' : ''}"><img src="img/ui/${e.cofres[semanaClave()] ? 'cofre_abierto' : 'cofre'}.webp" alt=""></div></button>`;
+  if(rep.length >= 3) h += `<button class="card mochila" data-acc="repaso"><div class="e" style="color:var(--pri)">${ic('mochila')}</div><div><b>Chewie's backpack</b><span class="muted" style="font-size:14px">${rep.length} palabras para repasar · +🌻</span></div></button>`;
   unidadesCurso().forEach(u => {
-    if(u.pronto){ h += `<div class="card unidad pronto"><h2>${esc(u.emoji)} ${esc(u.titulo)}</h2><div class="sub">${esc(u.sub)} · Coming soon</div></div>`; return; }
+    const tit = `<h2>${u.icono ? `<img class="u-ico" src="${esc(u.icono)}" alt="">` : esc(u.emoji) + ' '}${esc(u.titulo)}</h2>`;
+    if(u.pronto){ h += `<div class="card unidad pronto">${tit}<div class="sub">${esc(u.sub)} · Coming soon</div></div>`; return; }
     const U = state.unidades[u.id];
-    h += `<div class="card unidad"><h2>${esc(u.emoji)} ${esc(u.titulo)}</h2><div class="sub">${esc(u.sub)}</div><div class="camino">`;
+    h += `<div class="card unidad">${tit}<div class="sub">${esc(u.sub)}</div><div class="camino">`;
     if(!U){ h += `<p class="muted">Cargando…</p></div></div>`; unidad(u.id).then(() => state.screen === 'mapa' && renderMapa()).catch(() => {}); return; }
     let abierta = true;
     U.lecciones.forEach((l, i) => {
       const r = e.lec[claveLec(U.id, l.id)], hecho = !!r, toca = !hecho && abierta;
       h += `<button class="nodo ${hecho ? 'hecho' : toca ? 'toca' : 'cerrado'}" ${hecho || toca ? `data-les="${U.id}|${l.id}"` : ''}>
-        <div class="bola">${hecho || toca ? esc(l.emoji) : '🔒'}</div><div class="info"><b>${esc(l.titulo)}</b>
+        <div class="bola">${hecho || toca ? esc(l.emoji) : `<span style="color:#A99BB5;font-size:28px">${ic('candado')}</span>`}</div><div class="info"><b>${esc(l.titulo)}</b>
         <span class="est">${hecho ? '⭐'.repeat(r.est) + '☆'.repeat(3 - r.est) : toca ? '<span class="muted" style="font-size:14px">¡Te toca!</span>' : ''}</span></div></button>`;
       if(!hecho) abierta = false;
     });
@@ -593,6 +602,7 @@ async function empezarRepaso(){
 /* Cada paso puede venir de otra unidad (repaso): */
 const Udel = p => p.u ? state.unidades[p.u] : state.les.U;
 const item = (p, id) => Udel(p).dic[id] || { en:id, es:'' };
+const ic = n => `<i class="ic" style="--m:url(img/ui/${n}.png)"></i>`;
 const esImg = s => /\.(webp|png|jpe?g)$/i.test(String(s || ''));
 function ico(img, cls){ return esImg(img) ? `<img class="pic ${cls || ''}" src="${esc(img)}" alt="">` : `<span class="${cls || ''}">${esc(img)}</span>`; }
 function opHTML(p, id, attrs, conTexto){
@@ -623,7 +633,7 @@ function pintarPaso(){
     S.tmp.oidos = new Set();
   }
   if(p.t === 'escucha'){
-    z = `<button class="altavoz" data-l="repetir">🔊</button><div class="grid ${p.op.length > 2 && !esImg(D(p.id).img) ? 'g3' : 'impar'}">` + p.op.map(id => opHTML(p, id, `data-op="${id}"`, !D(id).img)).join('') + `</div>`;
+    z = `<button class="altavoz" data-l="repetir">${ic('altavoz')}</button><div class="grid ${p.op.length > 2 && !esImg(D(p.id).img) ? 'g3' : 'impar'}">` + p.op.map(id => opHTML(p, id, `data-op="${id}"`, !D(id).img)).join('') + `</div>`;
   }
   if(p.t === 'parejas'){
     S.tmp.hechos = 0;
@@ -635,7 +645,7 @@ function pintarPaso(){
     S.tmp.obj = fichas.slice(); S.tmp.resp = [];
     const banco = barajar(fichas.concat(p.extra || []));
     S.tmp.banco = banco;
-    z = (p.t === 'frase' ? `<button class="altavoz" data-l="repetir" style="width:84px;height:84px;font-size:38px">🔊</button>` : '') +
+    z = (p.t === 'frase' ? `<button class="altavoz" data-l="repetir" style="width:84px;height:84px;font-size:38px">${ic('altavoz')}</button>` : '') +
       `<div class="respuesta" id="resp"></div><div class="banco">` + banco.map((w, i) => `<button class="ficha" data-f="${i}">${esc(w)}</button>`).join('') + `</div>`;
   }
   if(p.t === 'pregunta'){
@@ -661,7 +671,7 @@ function pintarPaso(){
   if(p.t === 'repite'){
     const d = D(p.id);
     z = `${d.img ? `<div class="img-grande">${ico(d.img)}</div>` : ''}<div class="frase-grande">${conGlosa(d.en)}</div><div style="text-align:center"><button class="es-btn" data-l="es">Ver en español</button></div>
-      <div class="rep-btns"><button class="btn prim" data-l="repetir">🔊 Chewie</button><button class="btn rec" data-l="grabar">🎤 Me</button></div>
+      <div class="rep-btns"><button class="btn prim" data-l="repetir">${ic('altavoz')} Chewie</button><button class="btn rec" data-l="grabar">${ic('micro')} Me</button></div>
       <div style="text-align:center" id="miVoz"></div>`;
   }
   if(p.t === 'historia'){ S.tmp.pag = 0; z = `<div id="hist"></div>`; }
@@ -820,10 +830,10 @@ async function grabar(btn){
     grabador = new MediaRecorder(st);
     grabador.ondataavailable = ev => trozos.push(ev.data);
     grabador.onstop = () => {
-      st.getTracks().forEach(t => t.stop()); btn.classList.remove('grabando'); btn.textContent = '🎤 Again';
+      st.getTracks().forEach(t => t.stop()); btn.classList.remove('grabando'); btn.innerHTML = ic('micro') + ' Again';
       S.tmp.miAudio = URL.createObjectURL(new Blob(trozos, { type:grabador.mimeType }));
       if(!S.tmp.grabado){ S.tmp.grabado = true; S.extra++; }
-      $('#miVoz').innerHTML = `<button class="btn amar" data-l="escuchame">▶️ Listen to me</button><p class="muted" style="font-size:14px">¿Suena como Chewie? 🐹</p>`;
+      $('#miVoz').innerHTML = `<button class="btn amar" data-l="escuchame">${ic('play')} Listen to me</button><p class="muted" style="font-size:14px">¿Suena como Chewie? 🐹</p>`;
       callar(); sonando = new Audio(S.tmp.miAudio); sonando.play().catch(() => {});
     };
     grabador.start(); btn.classList.add('grabando'); btn.textContent = '⏹ Stop';
@@ -872,16 +882,17 @@ $('#s-fin').addEventListener('click', e => { const a = e.target.closest('[data-a
 function renderCasa(){
   const e = E(), C = state.comun.casa, mio = id => e.casa.indexOf(id) >= 0;
   const de = sitio => C.filter(c => c.sitio === sitio && mio(c.id));
-  const puesto = C.filter(c => c.sitio === 'chewie' && e.puesto.indexOf(c.id) >= 0);
-  let h = cabecera() + `<div class="casa" data-ui="house"><div class="pared">${de('pared').map(c => `<span>${c.img}</span>`).join('')}</div>
-    <div class="yo"><div class="ropa">${puesto.map(c => c.img).join(' ')}</div><img src="${chewSrc(e.casa.length ? 'riendo' : 'oops')}" alt="Chewie"></div>
-    <div class="suelo">${de('suelo').map(c => `<span>${c.img}</span>`).join('')}</div>
-    ${e.casa.length ? '' : `<div class="vacia">Mi casa está vacía… ¡cómprame cosas con tus pipas! 🌻</div>`}</div>
+  const puesto = e.puesto.filter(id => mio(id))[0];
+  const yoImg = puesto ? `img/casa/chewie_${puesto}.webp` : chewSrc(e.casa.length ? 'riendo' : 'oops');
+  let h = cabecera() + `<div class="casa" data-ui="house"><div class="pared">${de('pared').map(c => ico(c.img)).join('')}</div>
+    <div class="suelo">${de('suelo').map(c => ico(c.img)).join('')}</div>
+    <div class="yo"><img src="${yoImg}" alt="Chewie"></div></div>
+    ${e.casa.length ? '' : `<p class="muted" style="text-align:center;font-size:14px;margin:8px 0 0">Mi casa está vacía… ¡cómprame cosas con tus pipas! 🌻</p>`}
     <h2 style="margin:18px 0 0">Shop</h2><p class="muted" style="margin:2px 0 0;font-size:14px">Toca para oír el nombre. Gana pipas 🌻 en las lecciones.</p><div class="tienda">`;
   C.forEach(c => {
-    const tengo = mio(c.id), lleva = e.puesto.indexOf(c.id) >= 0;
+    const tengo = mio(c.id), lleva = puesto === c.id;
     h += `<button class="card prod ${tengo ? 'mio' : e.pipas < c.precio ? 'caro' : ''}" data-prod="${c.id}">${tengo ? '<span class="tick">✓</span>' : ''}
-      <div class="im">${c.img}</div><div class="en">${esc(c.en)}</div>
+      ${ico(c.img, 'im')}<div class="en">${esc(c.en)}</div>
       <div class="pr">${tengo ? (c.sitio === 'chewie' ? (lleva ? 'Take off' : 'Put on') : 'Mine!') : '🌻 ' + c.precio}</div></button>`;
   });
   $('#s-casa').innerHTML = h + `</div>`;
@@ -891,12 +902,12 @@ $('#s-casa').addEventListener('click', e => {
   const E_ = E(), c = state.comun.casa.find(x => x.id === b.dataset.prod);
   hablar('casa/' + c.id, c.en, 'nativa');
   if(E_.casa.indexOf(c.id) >= 0){
-    if(c.sitio === 'chewie'){ const i = E_.puesto.indexOf(c.id); if(i >= 0) E_.puesto.splice(i, 1); else E_.puesto.push(c.id); guardarEstado(true); renderCasa(); }
+    if(c.sitio === 'chewie'){ E_.puesto = E_.puesto[0] === c.id ? [] : [c.id]; guardarEstado(true); renderCasa(); }  // una prenda a la vez
     return;
   }
   if(E_.pipas < c.precio) return toast(`Te faltan ${c.precio - E_.pipas} 🌻`);
   if(b.dataset.seguro !== '1'){ b.dataset.seguro = '1'; $('.pr', b).textContent = '¿Comprar?'; return; }
-  E_.pipas -= c.precio; E_.casa.push(c.id); if(c.sitio === 'chewie') E_.puesto.push(c.id);
+  E_.pipas -= c.precio; E_.casa.push(c.id); if(c.sitio === 'chewie') E_.puesto = [c.id];
   guardarEstado(true); renderCasa(); setTimeout(() => decirUI('thanks'), 900);
 });
 

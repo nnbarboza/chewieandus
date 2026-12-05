@@ -1,10 +1,40 @@
 {
  "cursos": {
-  "pampaul": { "nombre": "Pam&Paul", "unidades": [
-   { "id": "u01", "titulo": "Chewie's Week", "sub": "Me · Days · Weather · Chores · Free time", "emoji": "🐹" },
-   { "id": "u02", "titulo": "Around Town", "sub": "Shops · Directions · Food", "emoji": "🏪", "pronto": true },
-   { "id": "u03", "titulo": "Who took the seeds?", "sub": "Describing people · Clothes · Where is it?", "emoji": "🔍", "pronto": true },
-   { "id": "u04", "titulo": "Around the World", "sub": "Countries · Travel · Feelings", "emoji": "🌍", "pronto": true }
-  ]}
+  "pampaul": {
+   "nombre": "Pam&Paul",
+   "unidades": [
+    {
+     "id": "u01",
+     "titulo": "Chewie's Week",
+     "sub": "Me · Days · Weather · Chores · Free time",
+     "emoji": "🐹",
+     "icono": "img/unidades/u01.webp"
+    },
+    {
+     "id": "u02",
+     "titulo": "Around Town",
+     "sub": "Shops · Directions · Food",
+     "emoji": "🏪",
+     "pronto": true,
+     "icono": "img/unidades/u02.webp"
+    },
+    {
+     "id": "u03",
+     "titulo": "Who took the seeds?",
+     "sub": "Describing people · Clothes · Where is it?",
+     "emoji": "🔍",
+     "pronto": true,
+     "icono": "img/unidades/u03.webp"
+    },
+    {
+     "id": "u04",
+     "titulo": "Around the World",
+     "sub": "Countries · Travel · Feelings",
+     "emoji": "🌍",
+     "pronto": true,
+     "icono": "img/unidades/u04.webp"
+    }
+   ]
+  }
  }
 }

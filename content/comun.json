@@ -86,7 +86,7 @@
    "id": "bowl",
    "en": "a bowl of seeds",
    "es": "un cuenco de pipas",
-   "img": "🥣",
+   "img": "img/casa/bowl.webp",
    "precio": 8,
    "sitio": "suelo"
   },
@@ -94,7 +94,7 @@
    "id": "bottle",
    "en": "a water bottle",
    "es": "un bebedero",
-   "img": "🍼",
+   "img": "img/casa/bottle.webp",
    "precio": 8,
    "sitio": "pared"
   },
@@ -102,7 +102,7 @@
    "id": "flower",
    "en": "a sunflower",
    "es": "un girasol",
-   "img": "🌻",
+   "img": "img/casa/flower.webp",
    "precio": 6,
    "sitio": "suelo"
   },
@@ -110,7 +110,7 @@
    "id": "wheel",
    "en": "a wheel",
    "es": "una rueda",
-   "img": "🛞",
+   "img": "img/casa/wheel.webp",
    "precio": 12,
    "sitio": "suelo"
   },
@@ -118,7 +118,7 @@
    "id": "ladder",
    "en": "a ladder",
    "es": "una escalera",
-   "img": "🪜",
+   "img": "img/casa/ladder.webp",
    "precio": 12,
    "sitio": "pared"
   },
@@ -126,7 +126,7 @@
    "id": "house",
    "en": "a little house",
    "es": "una casita",
-   "img": "🏠",
+   "img": "img/casa/house.webp",
    "precio": 15,
    "sitio": "suelo"
   },
@@ -134,7 +134,7 @@
    "id": "book",
    "en": "a book",
    "es": "un libro",
-   "img": "📖",
+   "img": "img/casa/book.webp",
    "precio": 12,
    "sitio": "suelo"
   },
@@ -142,7 +142,7 @@
    "id": "ball",
    "en": "a ball",
    "es": "una pelota",
-   "img": "⚽",
+   "img": "img/casa/ball.webp",
    "precio": 10,
    "sitio": "suelo"
   },
@@ -150,7 +150,7 @@
    "id": "scarf",
    "en": "a scarf",
    "es": "una bufanda",
-   "img": "🧣",
+   "img": "img/casa/scarf.webp",
    "precio": 20,
    "sitio": "chewie"
   },
@@ -158,7 +158,7 @@
    "id": "sunglasses",
    "en": "sunglasses",
    "es": "gafas de sol",
-   "img": "🕶️",
+   "img": "img/casa/sunglasses.webp",
    "precio": 25,
    "sitio": "chewie"
   },
@@ -166,7 +166,7 @@
    "id": "hat",
    "en": "a hat",
    "es": "un sombrero",
-   "img": "🎩",
+   "img": "img/casa/hat.webp",
    "precio": 25,
    "sitio": "chewie"
   },
@@ -174,7 +174,7 @@
    "id": "crown",
    "en": "a crown",
    "es": "una corona",
-   "img": "👑",
+   "img": "img/casa/crown.webp",
    "precio": 40,
    "sitio": "chewie"
   }

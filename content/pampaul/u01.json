@@ -456,25 +456,25 @@
   "s1": {
    "en": "On Monday it's sunny. I'm running on my wheel!",
    "es": "El lunes hace sol. ¡Estoy corriendo en mi rueda!",
-   "img": "☀️🐹🛞",
+   "img": "img/u01/s1.webp",
    "voz": "chewie"
   },
   "s2": {
    "en": "On Tuesday it's rainy. Gina is reading a book.",
    "es": "El martes llueve. Gina está leyendo un libro.",
-   "img": "🌧️👧📖",
+   "img": "img/u01/s2.webp",
    "voz": "chewie"
   },
   "s3": {
    "en": "On Wednesday it's windy. Gina must clean my cage.",
    "es": "El miércoles hace viento. Gina tiene que limpiar mi jaula.",
-   "img": "🌬️🧹🏠",
+   "img": "img/u01/s3.webp",
    "voz": "chewie"
   },
   "s4": {
    "en": "On Thursday it's cold. I'm sleeping in my little house.",
    "es": "El jueves hace frío. Estoy durmiendo en mi casita.",
-   "img": "🥶😴🏠",
+   "img": "img/u01/s4.webp",
    "voz": "chewie"
   },
   "s5": {

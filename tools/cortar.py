@@ -21,8 +21,10 @@ def cortar(src, n, nombres, lado=420, transparente=True):
             alpha = np.where(fill == 128, 0, 255).astype(np.uint8)
             # quitar motas sueltas
             nl, lab, st, _ = cv2.connectedComponentsWithStats((alpha > 0).astype(np.uint8))
+            mayor = 1 + int(st[1:, cv2.CC_STAT_AREA].argmax()) if nl > 1 else 0
             for i in range(1, nl):
                 x0, y0, ww, hh, area = st[i]
+                if i != mayor and (x0 == 0 or y0 == 0 or x0 + ww >= w or y0 + hh >= h): alpha[lab == i] = 0; continue  # trozo de la viñeta vecina
                 borde = x0 == 0 or y0 == 0 or x0 + ww >= w or y0 + hh >= h
                 if area < 120 or (borde and (ww < w * .08 or hh < h * .08)): alpha[lab == i] = 0  # motas y trozos de la viñeta vecina
             alpha = cv2.GaussianBlur(alpha, (3, 3), 0)

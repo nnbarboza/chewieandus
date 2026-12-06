@@ -178,7 +178,8 @@ body.cargando::before{content:'';position:fixed;top:0;left:0;height:3px;width:40
 .tab{flex:none;font-family:var(--tit);font-weight:700;font-size:15px;padding:6px 12px;border-radius:99px;background:var(--card);border:2px solid var(--linea)}
 .tab.on{background:var(--pri);color:#fff;border-color:var(--pri-d)}
 .juego-card{display:flex;align-items:center;gap:14px;width:100%;text-align:left;padding:14px;margin-bottom:12px}
-.juego-card .jg-ico{font-size:40px;width:56px;height:56px;border-radius:16px;background:#F4EDF8;display:grid;place-items:center;flex:none}
+.juego-card .jg-ico{font-size:40px;width:64px;height:64px;border-radius:16px;background:#F4EDF8;display:grid;place-items:center;flex:none}
+.juego-card .jg-ico img{width:64px;height:64px;object-fit:contain}
 .juego-card b{font-family:var(--tit);font-size:21px;display:block}
 .juego-card .muted{font-size:13px}
 .juego-card.pronto{opacity:.55;box-shadow:none}
@@ -382,7 +383,7 @@ body.cargando::before{content:'';position:fixed;top:0;left:0;height:3px;width:40
    Chewie&Us — app de inglés para Gina y sus compis
    Al subir versión: APP_VERSION aquí y CACHE en sw.js a la vez.
    ============================================================ */
-const APP_VERSION = '0.4.0';
+const APP_VERSION = '0.4.1';
 /* URL /exec del Apps Script (Implementar › Aplicación web). Vacía = solo funciona en el móvil. */
 const BACKEND_URL = 'https://script.google.com/macros/s/AKfycbxEFRbAeptFOth3ENSU6jZAkj0JgFLdZqyvgflRMfXxIwet06aYr7TB_eAm4kT1riYf/exec';
 
@@ -1249,11 +1250,11 @@ function renderJuegos(){
   let h = cabecera() + chewie('games', 'animando', true);
   h += `<div class="card semana" style="margin-top:0"><div class="t"><b>Seeds from games today</b>Las palabras salen de tus lecciones hechas</div><div class="pipas">${PIPA} ${hoy}/${TOPE_JUEGOS}</div></div>`;
   if(pal.length < 6){ $('#s-juegos').innerHTML = h + `<p class="muted" style="text-align:center">Haz alguna lección más para desbloquear los juegos 🐹</p>`; return; }
-  h += `<button class="card juego-card" data-juego="sopa"><span class="jg-ico">🔍</span><div><b>Word search</b><span class="muted">Sopa de letras · encuentra las palabras</span></div></button>
-    <button class="card juego-card" data-juego="cruci"><span class="jg-ico">✏️</span><div><b>Crossword</b><span class="muted">Crucigrama · deletrea con fichas</span></div></button>
+  h += `<button class="card juego-card" data-juego="sopa"><span class="jg-ico"><img src="img/ui/juego_sopa.webp" alt=""></span><div><b>Word search</b><span class="muted">Sopa de letras · encuentra las palabras</span></div></button>
+    <button class="card juego-card" data-juego="cruci"><span class="jg-ico"><img src="img/ui/juego_cruci.webp" alt=""></span><div><b>Crossword</b><span class="muted">Crucigrama · deletrea con fichas</span></div></button>
     <button class="card juego-card" data-juego="manda"><span class="jg-ico">🗣️</span><div><b>Chewie says</b><span class="muted">Escucha a Chewie y toca lo que pide</span></div></button>
     <button class="card juego-card" data-juego="gusano"><span class="jg-ico">🐛</span><div><b>Save the gusanito</b><span class="muted">Adivina la palabra antes de que Chewie se coma el gusanito</span></div></button>
-    <div class="card juego-card pronto"><span class="jg-ico">🕵️</span><div><b>Guess who?</b><span class="muted">¿Quién es quién? · llega con la historia 3</span></div></div>`;
+    <div class="card juego-card pronto"><span class="jg-ico"><img src="img/ui/juego_quien.webp" alt=""></span><div><b>Guess who?</b><span class="muted">¿Quién es quién? · llega con la historia 3</span></div></div>`;
   $('#s-juegos').innerHTML = h;
 }
 $('#s-juegos').addEventListener('click', e => {

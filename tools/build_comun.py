@@ -109,6 +109,8 @@ CASA = [
  ('cage_garden','a garden cage','una jaula jardín','🌷',450,'jaula',0,0,0,'cages',0),
  ('cage_space','a space cage','una jaula espacial','🚀',600,'jaula',0,0,0,'cages',0),
  ('cage_pirate','a pirate ship cage','una jaula barco pirata','🏴‍☠️',800,'jaula',0,0,0,'cages',0),
+ ('cage_magic','a magic school cage','una jaula colegio de magia','🪄',600,'jaula',0,0,0,'cages',0),
+ ('cage_candy','a candy cage','una jaula de chuches','🍭',800,'jaula',0,0,0,'cages',0),
 ]
 # Economía: las cosas se ganan con esfuerzo (≈ 13 pipas por lección nueva, 1 lección nueva al día)
 PRECIO_X = 4

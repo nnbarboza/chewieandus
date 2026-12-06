@@ -470,6 +470,26 @@
 "voz": "nativa"
 },
 {
+"file": "casa/cage_castle.mp3",
+"text": "a castle cage",
+"voz": "nativa"
+},
+{
+"file": "casa/cage_garden.mp3",
+"text": "a garden cage",
+"voz": "nativa"
+},
+{
+"file": "casa/cage_space.mp3",
+"text": "a space cage",
+"voz": "nativa"
+},
+{
+"file": "casa/cage_pirate.mp3",
+"text": "a pirate ship cage",
+"voz": "nativa"
+},
+{
 "file": "u01/hello.mp3",
 "text": "Hello!",
 "voz": "nativa"

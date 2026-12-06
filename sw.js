@@ -4,7 +4,7 @@
  * Nunca toca el backend de Apps Script.
  * Al subir versión: CACHE aquí y APP_VERSION en index.html a la vez.
  */
-const CACHE = 'chewieandus-v0.5.3';
+const CACHE = 'chewieandus-v0.5.4';
 self.addEventListener('install', () => self.skipWaiting());
 self.addEventListener('activate', e => {
   e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim()));

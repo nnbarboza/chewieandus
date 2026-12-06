@@ -227,7 +227,7 @@ body.cargando::before{content:'';position:fixed;top:0;left:0;height:3px;width:40
 .gbotones .btn{font-size:15px;padding:12px 6px}
 @media (orientation:landscape){ .guia{max-width:900px;display:grid;grid-template-columns:1fr 1fr;gap:0 16px;align-items:start} .guia .les-top,.guia .meta-guia{grid-column:1/-1} .gbotones{grid-template-columns:1fr;align-self:center} }
 .gus-zona{display:flex;align-items:center;justify-content:center;gap:6px;margin:6px 0 10px;min-height:96px}
-.gus-chewie{width:110px}
+.gus-chewie{height:100px;width:auto;max-width:130px;object-fit:contain}
 .gusano{display:flex;align-items:center}
 .seg{height:36px;width:auto;margin-left:-12px;transition:transform .35s,opacity .35s}
 .seg.gus_cabeza{height:48px}
@@ -368,8 +368,8 @@ body.cargando::before{content:'';position:fixed;top:0;left:0;height:3px;width:40
 .caras button.on{border-color:var(--pri);background:#F4EDF8}
 .pie{text-align:center;font-size:12px;color:var(--muted);margin-top:28px;line-height:1.6}
 .pie i{font-family:var(--tit)}
-#toast{position:fixed;left:50%;top:18px;transform:translate(-50%,-80px);background:var(--ink);color:#fff;padding:10px 18px;border-radius:14px;font-weight:700;z-index:90;transition:transform .25s;max-width:90%;text-align:center}
-#toast.on{transform:translate(-50%,0)}
+#toast{position:fixed;left:50%;top:18px;transform:translate(-50%,calc(-100% - 40px));visibility:hidden;background:var(--ink);color:#fff;padding:10px 18px;border-radius:14px;font-weight:700;z-index:90;transition:transform .25s,visibility 0s .25s;max-width:90%;text-align:center}
+#toast.on{transform:translate(-50%,0);visibility:visible;transition:transform .25s}
 </style>
 </head>
 <body>
@@ -398,7 +398,7 @@ body.cargando::before{content:'';position:fixed;top:0;left:0;height:3px;width:40
    Chewie&Us — app de inglés para Gina y sus compis
    Al subir versión: APP_VERSION aquí y CACHE en sw.js a la vez.
    ============================================================ */
-const APP_VERSION = '0.5.3';
+const APP_VERSION = '0.5.4';
 /* URL /exec del Apps Script (Implementar › Aplicación web). Vacía = solo funciona en el móvil. */
 const BACKEND_URL = 'https://script.google.com/macros/s/AKfycbxEFRbAeptFOth3ENSU6jZAkj0JgFLdZqyvgflRMfXxIwet06aYr7TB_eAm4kT1riYf/exec';
 

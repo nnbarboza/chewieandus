@@ -355,9 +355,9 @@
    "img": "img/u01/ch_water.webp"
   },
   "m_clean": {
-   "en": "You must clean his cage every week.",
-   "es": "Tienes que limpiar su jaula cada semana.",
-   "img": "img/u01/ch_clean.webp"
+   "en": "Who is cleaning the cage?",
+   "es": "¿Quién está limpiando la jaula?",
+   "voz": "chewie"
   },
   "mn_wash": {
    "en": "You mustn't wash a hamster with water!",
@@ -581,6 +581,136 @@
    "en": "He's reading.",
    "es": "Está leyendo.",
    "img": "img/chewie/leyendo.webp"
+  },
+  "m_umbrella": {
+   "en": "Touch the umbrella!",
+   "es": "Toca el paraguas",
+   "voz": "chewie"
+  },
+  "m_scarf": {
+   "en": "Touch the scarf!",
+   "es": "Toca la bufanda",
+   "voz": "chewie"
+  },
+  "m_boots": {
+   "en": "Find the boots!",
+   "es": "Encuentra las botas",
+   "voz": "chewie"
+  },
+  "m_jacket": {
+   "en": "Where is the jacket?",
+   "es": "¿Dónde está la chaqueta?",
+   "voz": "chewie"
+  },
+  "m_sunglasses": {
+   "en": "Touch the sunglasses!",
+   "es": "Toca las gafas de sol",
+   "voz": "chewie"
+  },
+  "m_sun": {
+   "en": "Touch the sun!",
+   "es": "Toca el sol",
+   "voz": "chewie"
+  },
+  "m_snow": {
+   "en": "Find the snow!",
+   "es": "Encuentra la nieve",
+   "voz": "chewie"
+  },
+  "m_wind": {
+   "en": "Find the wind!",
+   "es": "Encuentra el viento",
+   "voz": "chewie"
+  },
+  "m_rain_need": {
+   "en": "It's raining! What do you need?",
+   "es": "¡Llueve! ¿Qué necesitas?",
+   "voz": "chewie"
+  },
+  "m_cold_need": {
+   "en": "It's cold and snowy! What do you need?",
+   "es": "¡Hace frío y nieva! ¿Qué necesitas?",
+   "voz": "chewie"
+  },
+  "m_hot_need": {
+   "en": "It's sunny and hot! What do you need?",
+   "es": "¡Hace sol y calor! ¿Qué necesitas?",
+   "voz": "chewie"
+  },
+  "m_hungry": {
+   "en": "Chewie is hungry! Give him something to eat.",
+   "es": "¡Chewie tiene hambre! Dale algo de comer.",
+   "voz": "chewie"
+  },
+  "m_thirsty": {
+   "en": "Chewie is thirsty! What does he need?",
+   "es": "¡Chewie tiene sed! ¿Qué necesita?",
+   "voz": "chewie"
+  },
+  "m_mustnt": {
+   "en": "Find something you mustn't do!",
+   "es": "¡Encuentra algo que no debes hacer!",
+   "voz": "chewie"
+  },
+  "m_reading": {
+   "en": "Find someone reading!",
+   "es": "¡Encuentra a alguien leyendo!",
+   "voz": "chewie"
+  },
+  "m_music": {
+   "en": "Find someone listening to music!",
+   "es": "¡Encuentra a alguien escuchando música!",
+   "voz": "chewie"
+  },
+  "m_drawing": {
+   "en": "Find someone drawing!",
+   "es": "¡Encuentra a alguien dibujando!",
+   "voz": "chewie"
+  },
+  "m_phone": {
+   "en": "Who is talking on the phone?",
+   "es": "¿Quién está hablando por teléfono?",
+   "voz": "chewie"
+  },
+  "m_chore": {
+   "en": "Find a chore!",
+   "es": "¡Encuentra una tarea de casa!",
+   "voz": "chewie"
+  },
+  "m_sleeping": {
+   "en": "Chewie is tired. Find him sleeping!",
+   "es": "Chewie está cansado. ¡Encuéntralo durmiendo!",
+   "voz": "chewie"
+  },
+  "m_seven": {
+   "en": "Find the number seven!",
+   "es": "¡Encuentra el número siete!",
+   "voz": "chewie"
+  },
+  "m_twelve": {
+   "en": "Find the number twelve!",
+   "es": "¡Encuentra el número doce!",
+   "voz": "chewie"
+  },
+  "m_nine": {
+   "en": "Touch number nine!",
+   "es": "¡Toca el número nueve!",
+   "voz": "chewie"
+  },
+  "m_friday": {
+   "en": "Find Friday!",
+   "es": "¡Encuentra el viernes!",
+   "voz": "chewie"
+  },
+  "m_weekend": {
+   "en": "Find a day of the weekend!",
+   "es": "¡Encuentra un día del fin de semana!",
+   "voz": "chewie"
+  },
+  "m_after_mon": {
+   "en": "What day comes after Monday?",
+   "es": "¿Qué día viene después del lunes?",
+   "voz": "chewie"
   }
  },
  "lecciones": [
@@ -1226,6 +1356,260 @@
     }
    ],
    "icono": "img/u01/lec_l6.webp"
+  }
+ ],
+ "manda": [
+  {
+   "id": "m_umbrella",
+   "ok": [
+    "c_umbrella"
+   ],
+   "l": "l3"
+  },
+  {
+   "id": "m_scarf",
+   "ok": [
+    "c_scarf"
+   ],
+   "l": "l3"
+  },
+  {
+   "id": "m_boots",
+   "ok": [
+    "c_boots"
+   ],
+   "l": "l3"
+  },
+  {
+   "id": "m_jacket",
+   "ok": [
+    "c_jacket"
+   ],
+   "l": "l3"
+  },
+  {
+   "id": "m_sunglasses",
+   "ok": [
+    "c_sunglasses"
+   ],
+   "l": "l3"
+  },
+  {
+   "id": "m_sun",
+   "ok": [
+    "w_sunny"
+   ],
+   "l": "l3",
+   "no": [
+    "w_hot",
+    "need_sun"
+   ]
+  },
+  {
+   "id": "m_snow",
+   "ok": [
+    "w_snowy"
+   ],
+   "l": "l3",
+   "no": [
+    "w_cold",
+    "need_cold"
+   ]
+  },
+  {
+   "id": "m_wind",
+   "ok": [
+    "w_windy"
+   ],
+   "l": "l3"
+  },
+  {
+   "id": "m_rain_need",
+   "ok": [
+    "c_umbrella"
+   ],
+   "l": "l3",
+   "no": [
+    "need_rain"
+   ]
+  },
+  {
+   "id": "m_cold_need",
+   "ok": [
+    "c_scarf",
+    "c_jacket",
+    "c_boots"
+   ],
+   "l": "l3",
+   "no": [
+    "need_cold",
+    "put_scarf"
+   ]
+  },
+  {
+   "id": "m_hot_need",
+   "ok": [
+    "c_sunglasses"
+   ],
+   "l": "l3",
+   "no": [
+    "need_sun"
+   ]
+  },
+  {
+   "id": "m_hungry",
+   "ok": [
+    "seeds",
+    "ch_feed"
+   ],
+   "l": "l4",
+   "no": [
+    "h_eat",
+    "m_feed",
+    "we_feed",
+    "b_hungry"
+   ]
+  },
+  {
+   "id": "m_thirsty",
+   "ok": [
+    "ch_water"
+   ],
+   "l": "l4",
+   "no": [
+    "m_water",
+    "b_thirsty",
+    "why_water"
+   ]
+  },
+  {
+   "id": "m_mustnt",
+   "ok": [
+    "mn_wash",
+    "mn_squeeze"
+   ],
+   "l": "l4",
+   "no": [
+    "mn_wake"
+   ]
+  },
+  {
+   "id": "m_clean",
+   "ok": [
+    "ch_clean"
+   ],
+   "l": "l4",
+   "no": [
+    "m_clean",
+    "chore"
+   ]
+  },
+  {
+   "id": "m_reading",
+   "ok": [
+    "a_read"
+   ],
+   "l": "l5",
+   "no": [
+    "s_reading",
+    "book"
+   ]
+  },
+  {
+   "id": "m_music",
+   "ok": [
+    "a_music"
+   ],
+   "l": "l5"
+  },
+  {
+   "id": "m_drawing",
+   "ok": [
+    "a_draw"
+   ],
+   "l": "l5"
+  },
+  {
+   "id": "m_phone",
+   "ok": [
+    "a_phone"
+   ],
+   "l": "l5"
+  },
+  {
+   "id": "m_chore",
+   "ok": [
+    "x_bed",
+    "x_rubbish"
+   ],
+   "l": "l5",
+   "no": [
+    "chore",
+    "ch_feed",
+    "ch_water",
+    "ch_clean",
+    "ch_play",
+    "ch_sand",
+    "ch_gentle",
+    "m_feed",
+    "m_water",
+    "m_clean",
+    "we_feed"
+   ]
+  },
+  {
+   "id": "m_sleeping",
+   "ok": [
+    "h_sleep"
+   ],
+   "l": "l5",
+   "no": [
+    "mn_wake",
+    "b_tired"
+   ]
+  },
+  {
+   "id": "m_seven",
+   "ok": [
+    "n7"
+   ],
+   "l": "l1"
+  },
+  {
+   "id": "m_twelve",
+   "ok": [
+    "n12"
+   ],
+   "l": "l1"
+  },
+  {
+   "id": "m_nine",
+   "ok": [
+    "n9"
+   ],
+   "l": "l1"
+  },
+  {
+   "id": "m_friday",
+   "ok": [
+    "d_fri"
+   ],
+   "l": "l2"
+  },
+  {
+   "id": "m_weekend",
+   "ok": [
+    "d_sat",
+    "d_sun"
+   ],
+   "l": "l2"
+  },
+  {
+   "id": "m_after_mon",
+   "ok": [
+    "d_tue"
+   ],
+   "l": "l2"
   }
  ]
 }

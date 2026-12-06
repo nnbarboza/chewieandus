@@ -786,8 +786,8 @@
 },
 {
 "file": "u01/m_clean.mp3",
-"text": "You must clean his cage every week.",
-"voz": "nativa"
+"text": "Who is cleaning the cage?",
+"voz": "chewie"
 },
 {
 "file": "u01/mn_wash.mp3",
@@ -988,5 +988,135 @@
 "file": "u01/s_reading.mp3",
 "text": "He's reading.",
 "voz": "nativa"
+},
+{
+"file": "u01/m_umbrella.mp3",
+"text": "Touch the umbrella!",
+"voz": "chewie"
+},
+{
+"file": "u01/m_scarf.mp3",
+"text": "Touch the scarf!",
+"voz": "chewie"
+},
+{
+"file": "u01/m_boots.mp3",
+"text": "Find the boots!",
+"voz": "chewie"
+},
+{
+"file": "u01/m_jacket.mp3",
+"text": "Where is the jacket?",
+"voz": "chewie"
+},
+{
+"file": "u01/m_sunglasses.mp3",
+"text": "Touch the sunglasses!",
+"voz": "chewie"
+},
+{
+"file": "u01/m_sun.mp3",
+"text": "Touch the sun!",
+"voz": "chewie"
+},
+{
+"file": "u01/m_snow.mp3",
+"text": "Find the snow!",
+"voz": "chewie"
+},
+{
+"file": "u01/m_wind.mp3",
+"text": "Find the wind!",
+"voz": "chewie"
+},
+{
+"file": "u01/m_rain_need.mp3",
+"text": "It's raining! What do you need?",
+"voz": "chewie"
+},
+{
+"file": "u01/m_cold_need.mp3",
+"text": "It's cold and snowy! What do you need?",
+"voz": "chewie"
+},
+{
+"file": "u01/m_hot_need.mp3",
+"text": "It's sunny and hot! What do you need?",
+"voz": "chewie"
+},
+{
+"file": "u01/m_hungry.mp3",
+"text": "Chewie is hungry! Give him something to eat.",
+"voz": "chewie"
+},
+{
+"file": "u01/m_thirsty.mp3",
+"text": "Chewie is thirsty! What does he need?",
+"voz": "chewie"
+},
+{
+"file": "u01/m_mustnt.mp3",
+"text": "Find something you mustn't do!",
+"voz": "chewie"
+},
+{
+"file": "u01/m_reading.mp3",
+"text": "Find someone reading!",
+"voz": "chewie"
+},
+{
+"file": "u01/m_music.mp3",
+"text": "Find someone listening to music!",
+"voz": "chewie"
+},
+{
+"file": "u01/m_drawing.mp3",
+"text": "Find someone drawing!",
+"voz": "chewie"
+},
+{
+"file": "u01/m_phone.mp3",
+"text": "Who is talking on the phone?",
+"voz": "chewie"
+},
+{
+"file": "u01/m_chore.mp3",
+"text": "Find a chore!",
+"voz": "chewie"
+},
+{
+"file": "u01/m_sleeping.mp3",
+"text": "Chewie is tired. Find him sleeping!",
+"voz": "chewie"
+},
+{
+"file": "u01/m_seven.mp3",
+"text": "Find the number seven!",
+"voz": "chewie"
+},
+{
+"file": "u01/m_twelve.mp3",
+"text": "Find the number twelve!",
+"voz": "chewie"
+},
+{
+"file": "u01/m_nine.mp3",
+"text": "Touch number nine!",
+"voz": "chewie"
+},
+{
+"file": "u01/m_friday.mp3",
+"text": "Find Friday!",
+"voz": "chewie"
+},
+{
+"file": "u01/m_weekend.mp3",
+"text": "Find a day of the weekend!",
+"voz": "chewie"
+},
+{
+"file": "u01/m_after_mon.mp3",
+"text": "What day comes after Monday?",
+"voz": "chewie"
 }
 ]

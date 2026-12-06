@@ -210,11 +210,60 @@ W.update({'n%d' % i: n for i, n in enumerate(NUM, 1)})
 W.update({'d_' + k: en.lower() for k, en, es in DAYS})
 for k, w in W.items():
     if k in D: D[k]['w'] = w
+# Chewie says: órdenes que se oyen y hay que tocar el dibujo correcto. 'l' = lección que enseña esas palabras.
+MANDA = [
+ ('m_umbrella', "Touch the umbrella!", 'Toca el paraguas', ['c_umbrella'], 'l3'),
+ ('m_scarf', "Touch the scarf!", 'Toca la bufanda', ['c_scarf'], 'l3'),
+ ('m_boots', "Find the boots!", 'Encuentra las botas', ['c_boots'], 'l3'),
+ ('m_jacket', "Where is the jacket?", '¿Dónde está la chaqueta?', ['c_jacket'], 'l3'),
+ ('m_sunglasses', "Touch the sunglasses!", 'Toca las gafas de sol', ['c_sunglasses'], 'l3'),
+ ('m_sun', "Touch the sun!", 'Toca el sol', ['w_sunny'], 'l3'),
+ ('m_snow', "Find the snow!", 'Encuentra la nieve', ['w_snowy'], 'l3'),
+ ('m_wind', "Find the wind!", 'Encuentra el viento', ['w_windy'], 'l3'),
+ ('m_rain_need', "It's raining! What do you need?", '¡Llueve! ¿Qué necesitas?', ['c_umbrella'], 'l3'),
+ ('m_cold_need', "It's cold and snowy! What do you need?", '¡Hace frío y nieva! ¿Qué necesitas?', ['c_scarf', 'c_jacket', 'c_boots'], 'l3'),
+ ('m_hot_need', "It's sunny and hot! What do you need?", '¡Hace sol y calor! ¿Qué necesitas?', ['c_sunglasses'], 'l3'),
+ ('m_hungry', "Chewie is hungry! Give him something to eat.", '¡Chewie tiene hambre! Dale algo de comer.', ['seeds', 'ch_feed'], 'l4'),
+ ('m_thirsty', "Chewie is thirsty! What does he need?", '¡Chewie tiene sed! ¿Qué necesita?', ['ch_water'], 'l4'),
+ ('m_mustnt', "Find something you mustn't do!", '¡Encuentra algo que no debes hacer!', ['mn_wash', 'mn_squeeze'], 'l4'),
+ ('m_clean', "Who is cleaning the cage?", '¿Quién está limpiando la jaula?', ['ch_clean'], 'l4'),
+ ('m_reading', "Find someone reading!", '¡Encuentra a alguien leyendo!', ['a_read'], 'l5'),
+ ('m_music', "Find someone listening to music!", '¡Encuentra a alguien escuchando música!', ['a_music'], 'l5'),
+ ('m_drawing', "Find someone drawing!", '¡Encuentra a alguien dibujando!', ['a_draw'], 'l5'),
+ ('m_phone', "Who is talking on the phone?", '¿Quién está hablando por teléfono?', ['a_phone'], 'l5'),
+ ('m_chore', "Find a chore!", '¡Encuentra una tarea de casa!', ['x_bed', 'x_rubbish'], 'l5'),
+ ('m_sleeping', "Chewie is tired. Find him sleeping!", 'Chewie está cansado. ¡Encuéntralo durmiendo!', ['h_sleep'], 'l5'),
+ ('m_seven', "Find the number seven!", '¡Encuentra el número siete!', ['n7'], 'l1'),
+ ('m_twelve', "Find the number twelve!", '¡Encuentra el número doce!', ['n12'], 'l1'),
+ ('m_nine', "Touch number nine!", '¡Toca el número nueve!', ['n9'], 'l1'),
+ ('m_friday', "Find Friday!", '¡Encuentra el viernes!', ['d_fri'], 'l2'),
+ ('m_weekend', "Find a day of the weekend!", '¡Encuentra un día del fin de semana!', ['d_sat', 'd_sun'], 'l2'),
+ ('m_after_mon', "What day comes after Monday?", '¿Qué día viene después del lunes?', ['d_tue'], 'l2'),
+]
+for k, en, es, ok, l in MANDA:
+    D[k] = dict(en=en, es=es, voz='chewie')
+# Dibujos que NO pueden salir como distractor en cada orden (porque también serían respuesta válida)
+NO = {
+ 'm_chore': ['chore','ch_feed','ch_water','ch_clean','ch_play','ch_sand','ch_gentle','m_feed','m_water','m_clean','we_feed'],
+ 'm_hungry': ['h_eat','m_feed','we_feed','b_hungry'],
+ 'm_thirsty': ['m_water','b_thirsty','why_water'],
+ 'm_mustnt': ['mn_wake'],
+ 'm_sleeping': ['mn_wake','b_tired'],
+ 'm_clean': ['m_clean','chore'],
+ 'm_sun': ['w_hot','need_sun'],
+ 'm_snow': ['w_cold','need_cold'],
+ 'm_reading': ['s_reading','book'],
+ 'm_rain_need': ['need_rain'],
+ 'm_cold_need': ['need_cold','put_scarf'],
+ 'm_hot_need': ['need_sun'],
+}
+MANDA_J = [dict(id=k, ok=ok, l=l, no=NO.get(k) or None) for k, en, es, ok, l in MANDA]
+MANDA_J = [{a: b for a, b in m.items() if b} for m in MANDA_J]
 for l in L:
     f = 'img/u01/lec_%s.webp' % l['id']
     if os.path.exists(f): l['icono'] = f
 U = dict(id='u01', curso='pampaul', titulo="Chewie's Week", sub='Me · Days · Weather · Chores · Free time',
-         emoji='🐹', dic=D, lecciones=L)
+         emoji='🐹', dic=D, lecciones=L, manda=MANDA_J)
 # comprobación: todo id usado existe
 for l in L:
     for p in l['pasos']:

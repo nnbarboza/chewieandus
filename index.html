@@ -201,6 +201,30 @@ body.cargando::before{content:'';position:fixed;top:0;left:0;height:3px;width:40
 .cc i{position:absolute;left:3px;top:0;font-style:normal;font-size:10px;color:var(--muted)}
 .cc.act{border-color:var(--pri);background:#F4EDF8}
 .cc.ok{background:#E4F4EF;border-color:var(--verde)}
+#jfull{position:fixed;inset:0;z-index:70;background:var(--bg);overflow:auto;padding:calc(10px + env(safe-area-inset-top)) 14px calc(14px + env(safe-area-inset-bottom))}
+.manda{max-width:900px;margin:0 auto}
+.manda.fin{text-align:center;padding-top:40px;max-width:420px}
+.manda-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:6px}
+.manda-grid .op{min-height:0;aspect-ratio:1;padding:6px}
+.manda-grid .op img.pic{height:auto;width:88%;max-height:88%}
+.manda-grid .op .tx{font-size:30px}
+@media (orientation:landscape){ .manda-grid{grid-template-columns:repeat(5,1fr)} .manda-grid .op{aspect-ratio:4/3} }
+.gus-zona{display:flex;align-items:center;justify-content:center;gap:6px;margin:6px 0 10px;min-height:96px}
+.gus-chewie{width:92px}
+.gusano{display:flex;align-items:center}
+.seg{width:34px;height:34px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#FCD98C,#E7A66B 70%,#C98447);margin-left:-9px;box-shadow:0 2px 0 rgba(62,51,80,.15);transition:transform .3s,opacity .3s}
+.seg.cabeza{width:44px;height:44px;position:relative}
+.seg.cabeza i::before,.seg.cabeza i::after{content:'';position:absolute;top:13px;width:6px;height:7px;border-radius:50%;background:var(--ink)}
+.seg.cabeza i::before{left:12px}.seg.cabeza i::after{left:24px}
+.seg.comido{transform:scale(0);opacity:0}
+.gus-pista{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.gus-pista .pista{width:96px;flex:none}
+.gus-palabra{display:flex;flex-wrap:wrap;gap:6px}
+.gus-palabra span{width:30px;height:40px;border-bottom:4px solid var(--pri);font-family:var(--tit);font-weight:800;font-size:26px;text-align:center}
+.teclas{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.tecla{aspect-ratio:1;border-radius:10px;background:var(--card);border:2px solid var(--linea);font-family:var(--tit);font-weight:800;font-size:19px;padding:0;box-shadow:0 2px 0 rgba(62,51,80,.1)}
+.tecla.si{background:#E4F4EF;border-color:var(--verde-d);color:var(--verde-d)}
+.tecla.no{background:#EEE8F1;color:#B9AEC2}
 .fila{display:block;width:100%;text-align:left;padding:8px 12px;margin-bottom:8px}
 .fila.yo{border-color:var(--pri);background:#F4EDF8}
 .fila .cab{display:flex;align-items:center;gap:10px}
@@ -358,7 +382,7 @@ body.cargando::before{content:'';position:fixed;top:0;left:0;height:3px;width:40
    Chewie&Us — app de inglés para Gina y sus compis
    Al subir versión: APP_VERSION aquí y CACHE en sw.js a la vez.
    ============================================================ */
-const APP_VERSION = '0.3.1';
+const APP_VERSION = '0.4.0';
 /* URL /exec del Apps Script (Implementar › Aplicación web). Vacía = solo funciona en el móvil. */
 const BACKEND_URL = 'https://script.google.com/macros/s/AKfycbxEFRbAeptFOth3ENSU6jZAkj0JgFLdZqyvgflRMfXxIwet06aYr7TB_eAm4kT1riYf/exec';
 
@@ -525,6 +549,7 @@ function goScreen(s){
   $$('.screen').forEach(el => el.classList.toggle('active', el.id === 's-' + s));
   $$('#nav button').forEach(b => b.classList.toggle('on', b.dataset.s === s));
   $('#nav').classList.toggle('oculta', ['mapa', 'casa', 'juegos', 'medallas', 'compis'].indexOf(s) < 0);
+  cerrarFull();
   if(s === 'juegos'){ state.juego = null; renderJuegos(); }
   if(s === 'quien') renderQuien();
   if(s === 'mapa') renderMapa();
@@ -1226,15 +1251,18 @@ function renderJuegos(){
   if(pal.length < 6){ $('#s-juegos').innerHTML = h + `<p class="muted" style="text-align:center">Haz alguna lección más para desbloquear los juegos 🐹</p>`; return; }
   h += `<button class="card juego-card" data-juego="sopa"><span class="jg-ico">🔍</span><div><b>Word search</b><span class="muted">Sopa de letras · encuentra las palabras</span></div></button>
     <button class="card juego-card" data-juego="cruci"><span class="jg-ico">✏️</span><div><b>Crossword</b><span class="muted">Crucigrama · deletrea con fichas</span></div></button>
+    <button class="card juego-card" data-juego="manda"><span class="jg-ico">🗣️</span><div><b>Chewie says</b><span class="muted">Escucha a Chewie y toca lo que pide</span></div></button>
+    <button class="card juego-card" data-juego="gusano"><span class="jg-ico">🐛</span><div><b>Save the gusanito</b><span class="muted">Adivina la palabra antes de que Chewie se coma el gusanito</span></div></button>
     <div class="card juego-card pronto"><span class="jg-ico">🕵️</span><div><b>Guess who?</b><span class="muted">¿Quién es quién? · llega con la historia 3</span></div></div>`;
   $('#s-juegos').innerHTML = h;
 }
 $('#s-juegos').addEventListener('click', e => {
-  const j = e.target.closest('[data-juego]'); if(j) return j.dataset.juego === 'sopa' ? nuevaSopa() : nuevoCruci();
+  const j = e.target.closest('[data-juego]'); if(j) return ({ sopa:nuevaSopa, cruci:nuevoCruci, manda:nuevoManda, gusano:nuevoGusano }[j.dataset.juego])();
   const pi = e.target.closest('[data-pista]'); if(pi){ const U = state.unidades[pi.dataset.u]; decirItem(U, pi.dataset.pista); if(state.juego && state.juego.tipo === 'cruci') elegirPalabraCruci(pi.dataset.pista); return; }
   const a = e.target.closest('[data-jg]'); if(!a) return;
-  if(a.dataset.jg === 'volver'){ state.juego = null; return renderJuegos(); }
-  if(a.dataset.jg === 'otra') return state.juego.tipo === 'sopa' ? nuevaSopa() : nuevoCruci();
+  if(a.dataset.jg === 'volver'){ cerrarFull(); state.juego = null; return renderJuegos(); }
+  if(a.dataset.jg === 'otra') return ({ sopa:nuevaSopa, cruci:nuevoCruci, manda:nuevoManda, gusano:nuevoGusano }[state.juego.tipo])();
+  if(state.juego && state.juego.tipo === 'gusano') return clicGusano(a);
   if(state.juego && state.juego.tipo === 'sopa') return clicSopa(a);
   if(state.juego && state.juego.tipo === 'cruci') return clicCruci(a);
 });
@@ -1380,6 +1408,119 @@ function clicCruci(a){
     }
     pintarCruci();
   }
+}
+
+/* ---- Utilidades comunes ---- */
+function itemsHechos(){
+  const e = E(), out = {};
+  Object.values(state.unidades).forEach(U => U.lecciones.forEach(l => {
+    if(!e.lec[claveLec(U.id, l.id)]) return;
+    l.pasos.forEach(p => [].concat(p.ids || [], p.id || [], p.op || [], p.ok || []).forEach(id => { const d = U.dic[id]; if(d && d.img) out[U.id + ':' + id] = { U, id, d }; }));
+  }));
+  return Object.values(out);
+}
+function abrirFull(html){ let f = $('#jfull'); if(!f){ f = document.createElement('div'); f.id = 'jfull'; document.body.appendChild(f); document.body.style.overflow = 'hidden'; } f.innerHTML = html; return f; }
+function cerrarFull(){ const f = $('#jfull'); if(f){ f.remove(); document.body.style.overflow = ''; } }
+document.addEventListener('click', e => {
+  if(!e.target.closest('#jfull') || e.target.closest('.w.g')) return;
+  const a = e.target.closest('[data-jg]'); if(!a) return;
+  if(a.dataset.jg === 'volver'){ cerrarFull(); state.juego = null; return renderJuegos(); }
+  if(a.dataset.jg === 'otra') return nuevoManda();
+  if(state.juego && state.juego.tipo === 'manda') clicManda(a);
+});
+
+/* ---- Chewie says: Chewie da una orden y hay que tocar el dibujo (pantalla completa) ---- */
+function nuevoManda(){
+  const e = E(), hechos = itemsHechos(), ids = new Set(hechos.map(h => h.U.id + ':' + h.id));
+  const ords = [];
+  Object.values(state.unidades).forEach(U => (U.manda || []).forEach(m => { if(e.lec[claveLec(U.id, m.l)] && m.ok.some(id => ids.has(U.id + ':' + id))) ords.push(Object.assign({ U }, m)); }));
+  if(ords.length < 3) return toast('Haz más lecciones para desbloquear Chewie says 🐹');
+  const ronda = []; while(ronda.length < 10) ronda.push(...barajar(ords)); ronda.length = 10;
+  state.juego = { tipo:'manda', ronda, i:0, bien:0, hechos, err:0 };
+  pintarManda(true);
+}
+function pintarManda(hablarYa){
+  const J = state.juego, m = J.ronda[J.i];
+  if(!m) return finManda();
+  const okId = barajar(m.ok.filter(id => m.U.dic[id]))[0], d = m.U.dic[okId];
+  const mismoTipo = h => d.txt ? (h.d.txt && h.id.slice(0, 2) === okId.slice(0, 2)) : !h.d.txt;
+  const evita = new Set(m.ok.concat(m.no || []).map(id => (m.U.dic[id] || {}).img).concat([d.img]));
+  const vistas = new Set(), distr = [];
+  for(const h of barajar(J.hechos)){
+    if(distr.length >= 8) break;
+    if(!mismoTipo(h) || evita.has(h.d.img) || vistas.has(h.d.img) || (h.U === m.U && (m.ok.concat(m.no || [])).indexOf(h.id) >= 0)) continue;
+    vistas.add(h.d.img); distr.push(h);
+  }
+  J.fichas = barajar([{ U:m.U, id:okId, d }].concat(distr)); J.err = 0; J.listo = false;
+  const t = m.U.dic[m.id];
+  abrirFull(`<div class="manda">
+    <div class="les-top"><button class="x" data-jg="volver">${ic('cerrar')}</button><div class="barra"><i style="width:${J.i * 10}%"></i></div><div class="pp">${PIPA} ${J.bien}</div></div>
+    <div class="chew peq"><img src="${chewSrc('animando')}" alt=""><button class="bocadillo" data-jg="oirorden"><span class="alt"><img src="img/ui/altavoz_color.webp" alt=""></span><b>${conGlosa(t.en)}</b><small>${esc(t.es)}</small></button></div>
+    <div class="manda-grid">${J.fichas.map((f, k) => `<button class="card op" data-jg="mf" data-k="${k}" style="transform:rotate(${(k * 37 % 7) - 3}deg)">${f.d.txt ? `<span class="tx">${esc(f.d.img)}</span>` : ico(f.d.img, 'im')}</button>`).join('')}</div></div>`);
+  if(hablarYa !== false) setTimeout(() => decirItem(m.U, m.id), 250);
+}
+function finManda(){
+  const J = state.juego; E().st.partidas = (E().st.partidas || 0) + 1; guardarEstado(true);
+  abrirFull(`<div class="manda fin"><img src="${chewSrc(J.bien >= 8 ? 'animando' : 'riendo')}" alt="" style="width:140px">
+    <h1>${J.bien >= 8 ? 'Amazing!' : 'Well done!'}</h1><p class="muted">${J.bien} / 10 a la primera</p>
+    <button class="btn prim full" data-jg="otra">Play again ▶</button><button class="btn full" data-jg="volver" style="margin-top:10px">Back to games</button></div>`);
+  decirUI('finish'); setTimeout(revisarMedallas, 1500);
+}
+function clicManda(a){
+  const J = state.juego, m = J.ronda[J.i];
+  if(a.dataset.jg === 'oirorden') return decirItem(m.U, m.id);
+  if(a.dataset.jg !== 'mf' || J.listo) return;
+  const f = J.fichas[Number(a.dataset.k)];
+  if(m.ok.indexOf(f.id) >= 0 && f.U === m.U){
+    J.listo = true; a.classList.add('bien'); decirItem(f.U, f.id);
+    if(!J.err){ J.bien++; premioJuego(1); }
+    setTimeout(() => { J.i++; pintarManda(); }, 1300);
+  } else {
+    J.err++; a.classList.add('mal'); setTimeout(() => a.classList.remove('mal'), 400); decirUI('oops');
+    if(J.err >= 2){ J.listo = true; const k = J.fichas.findIndex(x => m.ok.indexOf(x.id) >= 0 && x.U === m.U); $(`#jfull [data-k="${k}"]`).classList.add('bien'); setTimeout(() => { J.i++; pintarManda(); }, 1800); }
+  }
+}
+
+/* ---- Save the gusanito: ahorcado sin ahorcado; cada fallo, Chewie se come un trozo ---- */
+const VIDAS = 6;
+function nuevoGusano(){
+  const pal = barajar(palabrasHechas().filter(p => p.w.length >= 3 && p.w.length <= 9));
+  if(!pal.length) return toast('Haz más lecciones primero 🐹');
+  state.juego = { tipo:'gusano', p:pal[0], dichas:new Set(), vidas:VIDAS };
+  pintarGusano(); setTimeout(() => decirItem(pal[0].U, pal[0].id), 300);
+}
+function gusanitoHTML(v, comido){
+  /* cabeza + cuerpo; cada vida es un trozo. Provisional en CSS hasta tener los dibujos. */
+  let h = '<div class="gusano">';
+  for(let i = VIDAS - 1; i >= 1; i--) h += `<span class="seg ${i >= v ? 'comido' : ''}"></span>`;
+  return h + `<span class="seg cabeza ${v <= 0 ? 'comido' : ''}"><i></i></span></div>`;
+}
+function pintarGusano(){
+  const J = state.juego, p = J.p, gana = [...p.w].every(ch => J.dichas.has(ch)), pierde = J.vidas <= 0;
+  const fig = p.txt ? `<span class="tx">${esc(p.U.dic[p.id].img)}</span>` : ico(p.img, 'im');
+  let h = cabJuego('Save the gusanito', 'Mira el dibujo, escucha y adivina la palabra') + `<div class="gus-zona">
+    <img class="gus-chewie" src="${chewSrc(gana ? 'riendo' : pierde ? 'pipas' : J.mordisco ? 'pipas' : 'pensativo')}" alt="">
+    ${gusanitoHTML(J.vidas)}</div>
+    <div class="gus-pista"><button class="card pista" data-pista="${p.id}" data-u="${p.U.id}">${fig}</button>
+      <div class="gus-palabra">${[...p.w].map(ch => `<span>${J.dichas.has(ch) || pierde ? ch : ''}</span>`).join('')}</div></div>`;
+  if(gana || pierde){
+    h += `<p class="frase-grande" style="font-size:20px">${gana ? 'You saved it! 🎉' : 'Nom nom! Chewie ate the whole gusanito!'}</p>
+      <button class="btn prim full" data-jg="otra">Next word ▶</button>`;
+  } else {
+    h += `<div class="teclas">${'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').map(ch => `<button class="tecla ${J.dichas.has(ch) ? (p.w.indexOf(ch) >= 0 ? 'si' : 'no') : ''}" data-jg="t" data-ch="${ch}" ${J.dichas.has(ch) ? 'disabled' : ''}>${ch}</button>`).join('')}</div>`;
+  }
+  J.mordisco = false;
+  $('#s-juegos').innerHTML = h;
+}
+function clicGusano(a){
+  const J = state.juego; if(a.dataset.jg !== 't' || J.vidas <= 0) return;
+  const ch = a.dataset.ch; if(J.dichas.has(ch)) return;
+  J.dichas.add(ch);
+  if(J.p.w.indexOf(ch) < 0){ J.vidas--; J.mordisco = true; decirUI('oops'); }
+  const gana = [...J.p.w].every(c => J.dichas.has(c));
+  if(gana){ premioJuego(2); const st = E().st; st.deletreadas = (st.deletreadas || 0) + 1; st.partidas = (st.partidas || 0) + 1; decirItem(J.p.U, J.p.id); setTimeout(revisarMedallas, 1500); }
+  else if(J.vidas <= 0){ E().st.partidas = (E().st.partidas || 0) + 1; guardarEstado(true); setTimeout(() => decirItem(J.p.U, J.p.id), 400); }
+  pintarGusano();
 }
 
 /* ============================================================

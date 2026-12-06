@@ -1123,5 +1123,805 @@
 "file": "u01/m_after_mon.mp3",
 "text": "What day comes after Monday?",
 "voz": "chewie"
+},
+{
+"file": "u02/m_jan.mp3",
+"text": "January",
+"voz": "nativa"
+},
+{
+"file": "u02/m_feb.mp3",
+"text": "February",
+"voz": "nativa"
+},
+{
+"file": "u02/m_mar.mp3",
+"text": "March",
+"voz": "nativa"
+},
+{
+"file": "u02/m_apr.mp3",
+"text": "April",
+"voz": "nativa"
+},
+{
+"file": "u02/m_may.mp3",
+"text": "May",
+"voz": "nativa"
+},
+{
+"file": "u02/m_jun.mp3",
+"text": "June",
+"voz": "nativa"
+},
+{
+"file": "u02/m_jul.mp3",
+"text": "July",
+"voz": "nativa"
+},
+{
+"file": "u02/m_aug.mp3",
+"text": "August",
+"voz": "nativa"
+},
+{
+"file": "u02/m_sep.mp3",
+"text": "September",
+"voz": "nativa"
+},
+{
+"file": "u02/m_oct.mp3",
+"text": "October",
+"voz": "nativa"
+},
+{
+"file": "u02/m_nov.mp3",
+"text": "November",
+"voz": "nativa"
+},
+{
+"file": "u02/m_dec.mp3",
+"text": "December",
+"voz": "nativa"
+},
+{
+"file": "u02/bday_q.mp3",
+"text": "When is your birthday?",
+"voz": "chewie"
+},
+{
+"file": "u02/bday_may.mp3",
+"text": "My birthday is in May.",
+"voz": "nativa"
+},
+{
+"file": "u02/happy_bday.mp3",
+"text": "Happy birthday!",
+"voz": "nativa"
+},
+{
+"file": "u02/chewie_bday_q.mp3",
+"text": "Chewie was born in April. When is his birthday?",
+"voz": "chewie"
+},
+{
+"file": "u02/in_apr.mp3",
+"text": "It's in April.",
+"voz": "nativa"
+},
+{
+"file": "u02/in_aug.mp3",
+"text": "It's in August.",
+"voz": "nativa"
+},
+{
+"file": "u02/in_dec.mp3",
+"text": "It's in December.",
+"voz": "nativa"
+},
+{
+"file": "u02/after_mar.mp3",
+"text": "What month comes after March?",
+"voz": "chewie"
+},
+{
+"file": "u02/months_q.mp3",
+"text": "How many months are there in a year?",
+"voz": "chewie"
+},
+{
+"file": "u02/twelve_m.mp3",
+"text": "There are twelve months.",
+"voz": "nativa"
+},
+{
+"file": "u02/ten_m.mp3",
+"text": "There are ten months.",
+"voz": "nativa"
+},
+{
+"file": "u02/seven_m.mp3",
+"text": "There are seven months.",
+"voz": "nativa"
+},
+{
+"file": "u02/sh_baker.mp3",
+"text": "the baker's",
+"voz": "nativa"
+},
+{
+"file": "u02/sh_butcher.mp3",
+"text": "the butcher's",
+"voz": "nativa"
+},
+{
+"file": "u02/sh_green.mp3",
+"text": "the greengrocer's",
+"voz": "nativa"
+},
+{
+"file": "u02/sh_fish.mp3",
+"text": "the fishmonger's",
+"voz": "nativa"
+},
+{
+"file": "u02/sh_toy.mp3",
+"text": "the toy shop",
+"voz": "nativa"
+},
+{
+"file": "u02/sh_news.mp3",
+"text": "the newsagent's",
+"voz": "nativa"
+},
+{
+"file": "u02/sh_super.mp3",
+"text": "the supermarket",
+"voz": "nativa"
+},
+{
+"file": "u02/sh_hair.mp3",
+"text": "the hairdresser's",
+"voz": "nativa"
+},
+{
+"file": "u02/sh_gym.mp3",
+"text": "the gym",
+"voz": "nativa"
+},
+{
+"file": "u02/sh_petrol.mp3",
+"text": "the petrol station",
+"voz": "nativa"
+},
+{
+"file": "u02/where_chewie.mp3",
+"text": "Where is Chewie?",
+"voz": "chewie"
+},
+{
+"file": "u02/at_toy.mp3",
+"text": "He's at the toy shop.",
+"voz": "nativa"
+},
+{
+"file": "u02/at_gym.mp3",
+"text": "He's at the gym.",
+"voz": "nativa"
+},
+{
+"file": "u02/at_baker.mp3",
+"text": "He's at the baker's.",
+"voz": "nativa"
+},
+{
+"file": "u02/b_bread.mp3",
+"text": "Bread",
+"voz": "nativa"
+},
+{
+"file": "u02/b_sausages.mp3",
+"text": "Sausages",
+"voz": "nativa"
+},
+{
+"file": "u02/b_apples.mp3",
+"text": "Apples",
+"voz": "nativa"
+},
+{
+"file": "u02/b_fishes.mp3",
+"text": "Fish",
+"voz": "nativa"
+},
+{
+"file": "u02/b_teddy.mp3",
+"text": "A teddy bear",
+"voz": "nativa"
+},
+{
+"file": "u02/b_comic.mp3",
+"text": "A comic",
+"voz": "nativa"
+},
+{
+"file": "u02/q_bread.mp3",
+"text": "Where can I buy bread?",
+"voz": "chewie"
+},
+{
+"file": "u02/q_sausages.mp3",
+"text": "Where can I buy sausages?",
+"voz": "chewie"
+},
+{
+"file": "u02/q_apples.mp3",
+"text": "Where can I buy apples?",
+"voz": "chewie"
+},
+{
+"file": "u02/q_comic.mp3",
+"text": "Where can I buy a comic?",
+"voz": "chewie"
+},
+{
+"file": "u02/ans_bread.mp3",
+"text": "You can buy bread at the baker's.",
+"voz": "nativa"
+},
+{
+"file": "u02/at_baker_s.mp3",
+"text": "At the baker's.",
+"voz": "nativa"
+},
+{
+"file": "u02/at_butcher_s.mp3",
+"text": "At the butcher's.",
+"voz": "nativa"
+},
+{
+"file": "u02/at_green_s.mp3",
+"text": "At the greengrocer's.",
+"voz": "nativa"
+},
+{
+"file": "u02/at_fish_s.mp3",
+"text": "At the fishmonger's.",
+"voz": "nativa"
+},
+{
+"file": "u02/at_toy_s.mp3",
+"text": "At the toy shop.",
+"voz": "nativa"
+},
+{
+"file": "u02/at_news_s.mp3",
+"text": "At the newsagent's.",
+"voz": "nativa"
+},
+{
+"file": "u02/at_super_s.mp3",
+"text": "At the supermarket.",
+"voz": "nativa"
+},
+{
+"file": "u02/yes_can.mp3",
+"text": "Yes, you can!",
+"voz": "nativa"
+},
+{
+"file": "u02/no_cant.mp3",
+"text": "No, you can't!",
+"voz": "nativa"
+},
+{
+"file": "u02/c_fish_toy.mp3",
+"text": "Can you buy fish at the toy shop?",
+"voz": "chewie"
+},
+{
+"file": "u02/c_apples_green.mp3",
+"text": "Can you buy apples at the greengrocer's?",
+"voz": "chewie"
+},
+{
+"file": "u02/c_bread_gym.mp3",
+"text": "Can you buy bread at the gym?",
+"voz": "chewie"
+},
+{
+"file": "u02/c_comic_news.mp3",
+"text": "Can you buy a comic at the newsagent's?",
+"voz": "chewie"
+},
+{
+"file": "u02/i_flour.mp3",
+"text": "Flour",
+"voz": "nativa"
+},
+{
+"file": "u02/i_eggs.mp3",
+"text": "Eggs",
+"voz": "nativa"
+},
+{
+"file": "u02/i_milk.mp3",
+"text": "Milk",
+"voz": "nativa"
+},
+{
+"file": "u02/i_sugar.mp3",
+"text": "Sugar",
+"voz": "nativa"
+},
+{
+"file": "u02/i_butter.mp3",
+"text": "Butter",
+"voz": "nativa"
+},
+{
+"file": "u02/i_chocolate.mp3",
+"text": "Chocolate",
+"voz": "nativa"
+},
+{
+"file": "u02/i_strawberries.mp3",
+"text": "Strawberries",
+"voz": "nativa"
+},
+{
+"file": "u02/i_candles.mp3",
+"text": "Candles",
+"voz": "nativa"
+},
+{
+"file": "u02/cake.mp3",
+"text": "a birthday cake",
+"voz": "nativa"
+},
+{
+"file": "u02/need_q.mp3",
+"text": "What do you need to make a cake?",
+"voz": "chewie"
+},
+{
+"file": "u02/need_flour.mp3",
+"text": "You need flour, eggs and milk.",
+"voz": "nativa"
+},
+{
+"file": "u02/need_fish.mp3",
+"text": "You need fish and petrol.",
+"voz": "nativa"
+},
+{
+"file": "u02/need_comic.mp3",
+"text": "You need a comic and a teddy.",
+"voz": "nativa"
+},
+{
+"file": "u02/n_milk.mp3",
+"text": "You need milk to make a cake.",
+"voz": "nativa"
+},
+{
+"file": "u02/n_sausages.mp3",
+"text": "You need sausages to make a cake.",
+"voz": "nativa"
+},
+{
+"file": "u02/n_eggs.mp3",
+"text": "You need eggs to make a cake.",
+"voz": "nativa"
+},
+{
+"file": "u02/n_flour.mp3",
+"text": "You need flour to make a cake.",
+"voz": "nativa"
+},
+{
+"file": "u02/true.mp3",
+"text": "True",
+"voz": "nativa"
+},
+{
+"file": "u02/false.mp3",
+"text": "False",
+"voz": "nativa"
+},
+{
+"file": "u02/d_straight.mp3",
+"text": "Go straight on.",
+"voz": "nativa"
+},
+{
+"file": "u02/d_left.mp3",
+"text": "Turn left.",
+"voz": "nativa"
+},
+{
+"file": "u02/d_right.mp3",
+"text": "Turn right.",
+"voz": "nativa"
+},
+{
+"file": "u02/excuse.mp3",
+"text": "Excuse me, where is the baker's?",
+"voz": "chewie"
+},
+{
+"file": "u02/next_to.mp3",
+"text": "The toy shop is next to the baker's.",
+"voz": "nativa"
+},
+{
+"file": "u02/in_front.mp3",
+"text": "The gym is in front of the supermarket.",
+"voz": "nativa"
+},
+{
+"file": "u02/w_toy_q.mp3",
+"text": "Where is the toy shop?",
+"voz": "chewie"
+},
+{
+"file": "u02/w_gym_q.mp3",
+"text": "Where is the gym?",
+"voz": "chewie"
+},
+{
+"file": "u02/go_left.mp3",
+"text": "Turn left and go straight on.",
+"voz": "nativa"
+},
+{
+"file": "u02/f_happy.mp3",
+"text": "I'm happy.",
+"voz": "nativa"
+},
+{
+"file": "u02/f_sad.mp3",
+"text": "I'm sad.",
+"voz": "nativa"
+},
+{
+"file": "u02/f_angry.mp3",
+"text": "I'm angry.",
+"voz": "nativa"
+},
+{
+"file": "u02/f_scared.mp3",
+"text": "I'm scared.",
+"voz": "nativa"
+},
+{
+"file": "u02/f_tired.mp3",
+"text": "I'm tired.",
+"voz": "nativa"
+},
+{
+"file": "u02/f_ill.mp3",
+"text": "I'm ill.",
+"voz": "nativa"
+},
+{
+"file": "u02/f_cold.mp3",
+"text": "I'm cold.",
+"voz": "nativa"
+},
+{
+"file": "u02/f_hot.mp3",
+"text": "I'm hot.",
+"voz": "nativa"
+},
+{
+"file": "u02/feel_q.mp3",
+"text": "How do you feel?",
+"voz": "chewie"
+},
+{
+"file": "u02/r_smile.mp3",
+"text": "She's smiling.",
+"voz": "nativa"
+},
+{
+"file": "u02/r_cry.mp3",
+"text": "She's crying.",
+"voz": "nativa"
+},
+{
+"file": "u02/r_stamp.mp3",
+"text": "He's stamping his feet.",
+"voz": "nativa"
+},
+{
+"file": "u02/r_shiver.mp3",
+"text": "He's shivering.",
+"voz": "nativa"
+},
+{
+"file": "u02/r_sneeze.mp3",
+"text": "She's sneezing.",
+"voz": "nativa"
+},
+{
+"file": "u02/r_yawn.mp3",
+"text": "He's yawning.",
+"voz": "nativa"
+},
+{
+"file": "u02/why_cry.mp3",
+"text": "Why is she crying?",
+"voz": "chewie"
+},
+{
+"file": "u02/why_shiver.mp3",
+"text": "Why is he shivering?",
+"voz": "chewie"
+},
+{
+"file": "u02/why_stamp.mp3",
+"text": "Why is he stamping his feet?",
+"voz": "chewie"
+},
+{
+"file": "u02/bc_sad.mp3",
+"text": "Because she's sad.",
+"voz": "nativa"
+},
+{
+"file": "u02/bc_cold.mp3",
+"text": "Because he's cold.",
+"voz": "nativa"
+},
+{
+"file": "u02/bc_angry.mp3",
+"text": "Because he's angry.",
+"voz": "nativa"
+},
+{
+"file": "u02/bc_happy.mp3",
+"text": "Because she's happy.",
+"voz": "nativa"
+},
+{
+"file": "u02/bc_hot.mp3",
+"text": "Because he's hot.",
+"voz": "nativa"
+},
+{
+"file": "u02/why_you.mp3",
+"text": "Why are you crying?",
+"voz": "nativa"
+},
+{
+"file": "u02/s1.mp3",
+"text": "Today is Gina's birthday! Chewie wants to make a cake.",
+"voz": "chewie"
+},
+{
+"file": "u02/s2.mp3",
+"text": "He needs flour, eggs and milk.",
+"voz": "chewie"
+},
+{
+"file": "u02/s3.mp3",
+"text": "First, he goes to the supermarket. He buys flour and milk.",
+"voz": "chewie"
+},
+{
+"file": "u02/s4.mp3",
+"text": "Then he turns left. He buys strawberries at the greengrocer's.",
+"voz": "chewie"
+},
+{
+"file": "u02/s5.mp3",
+"text": "Oh no! The baker's is closed. Chewie is sad.",
+"voz": "chewie"
+},
+{
+"file": "u02/s6.mp3",
+"text": "He goes straight on. The toy shop is next to the gym. He buys a present.",
+"voz": "chewie"
+},
+{
+"file": "u02/s7.mp3",
+"text": "Chewie makes the cake. He's tired and very hot!",
+"voz": "chewie"
+},
+{
+"file": "u02/s8.mp3",
+"text": "Gina is very happy. She's smiling. Happy birthday, Gina!",
+"voz": "chewie"
+},
+{
+"file": "u02/sq_super.mp3",
+"text": "What does Chewie buy at the supermarket?",
+"voz": "chewie"
+},
+{
+"file": "u02/sq_sad.mp3",
+"text": "Why is Chewie sad?",
+"voz": "chewie"
+},
+{
+"file": "u02/sq_toy.mp3",
+"text": "Where is the toy shop?",
+"voz": "chewie"
+},
+{
+"file": "u02/sq_gina.mp3",
+"text": "How does Gina feel?",
+"voz": "chewie"
+},
+{
+"file": "u02/sa_flour.mp3",
+"text": "Flour and milk.",
+"voz": "nativa"
+},
+{
+"file": "u02/sa_fish.mp3",
+"text": "Fish and sausages.",
+"voz": "nativa"
+},
+{
+"file": "u02/sa_teddy.mp3",
+"text": "A teddy bear.",
+"voz": "nativa"
+},
+{
+"file": "u02/sa_closed.mp3",
+"text": "Because the baker's is closed.",
+"voz": "nativa"
+},
+{
+"file": "u02/sa_cold.mp3",
+"text": "Because he's cold.",
+"voz": "nativa"
+},
+{
+"file": "u02/sa_tired.mp3",
+"text": "Because he's tired.",
+"voz": "nativa"
+},
+{
+"file": "u02/sa_next_gym.mp3",
+"text": "It's next to the gym.",
+"voz": "nativa"
+},
+{
+"file": "u02/sa_front_super.mp3",
+"text": "It's in front of the supermarket.",
+"voz": "nativa"
+},
+{
+"file": "u02/sa_happy.mp3",
+"text": "She's happy.",
+"voz": "nativa"
+},
+{
+"file": "u02/sa_angry.mp3",
+"text": "She's angry.",
+"voz": "nativa"
+},
+{
+"file": "u02/sa_ill.mp3",
+"text": "She's ill.",
+"voz": "nativa"
+},
+{
+"file": "u02/m_go_baker.mp3",
+"text": "Go to the baker's!",
+"voz": "chewie"
+},
+{
+"file": "u02/m_go_toy.mp3",
+"text": "Find the toy shop!",
+"voz": "chewie"
+},
+{
+"file": "u02/m_go_super.mp3",
+"text": "Where is the supermarket?",
+"voz": "chewie"
+},
+{
+"file": "u02/m_go_petrol.mp3",
+"text": "Find the petrol station!",
+"voz": "chewie"
+},
+{
+"file": "u02/m_go_hair.mp3",
+"text": "Touch the hairdresser's!",
+"voz": "chewie"
+},
+{
+"file": "u02/m_buy_fish.mp3",
+"text": "Where can you buy fish?",
+"voz": "chewie"
+},
+{
+"file": "u02/m_buy_bread.mp3",
+"text": "Where can you buy bread?",
+"voz": "chewie"
+},
+{
+"file": "u02/m_buy_comic.mp3",
+"text": "Where can you buy a comic?",
+"voz": "chewie"
+},
+{
+"file": "u02/m_find_sausages.mp3",
+"text": "Find the sausages!",
+"voz": "chewie"
+},
+{
+"file": "u02/m_cake.mp3",
+"text": "Find something to make a cake!",
+"voz": "chewie"
+},
+{
+"file": "u02/m_candles.mp3",
+"text": "Find the candles for the cake!",
+"voz": "chewie"
+},
+{
+"file": "u02/m_choc.mp3",
+"text": "Touch the chocolate!",
+"voz": "chewie"
+},
+{
+"file": "u02/m_left.mp3",
+"text": "Turn left!",
+"voz": "chewie"
+},
+{
+"file": "u02/m_right.mp3",
+"text": "Turn right!",
+"voz": "chewie"
+},
+{
+"file": "u02/m_straight.mp3",
+"text": "Go straight on!",
+"voz": "chewie"
+},
+{
+"file": "u02/m_sad.mp3",
+"text": "Find someone sad!",
+"voz": "chewie"
+},
+{
+"file": "u02/m_happy.mp3",
+"text": "Find someone happy!",
+"voz": "chewie"
+},
+{
+"file": "u02/m_ill.mp3",
+"text": "Who is ill?",
+"voz": "chewie"
+},
+{
+"file": "u02/m_angry.mp3",
+"text": "Who is angry?",
+"voz": "chewie"
+},
+{
+"file": "u02/m_scared.mp3",
+"text": "Find someone scared!",
+"voz": "chewie"
+},
+{
+"file": "u02/m_april.mp3",
+"text": "Find April!",
+"voz": "chewie"
+},
+{
+"file": "u02/m_after_june.mp3",
+"text": "What month comes after June?",
+"voz": "chewie"
+},
+{
+"file": "u02/m_december.mp3",
+"text": "Touch December!",
+"voz": "chewie"
 }
 ]

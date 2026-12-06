@@ -1,0 +1,1796 @@
+{
+ "id": "u02",
+ "curso": "pampaul",
+ "titulo": "Around Town",
+ "sub": "Birthdays · Shops · Cake · Directions · Feelings",
+ "emoji": "🏪",
+ "dic": {
+  "m_jan": {
+   "en": "January",
+   "es": "enero",
+   "img": "Jan",
+   "txt": true,
+   "w": "january"
+  },
+  "m_feb": {
+   "en": "February",
+   "es": "febrero",
+   "img": "Feb",
+   "txt": true,
+   "w": "february"
+  },
+  "m_mar": {
+   "en": "March",
+   "es": "marzo",
+   "img": "Mar",
+   "txt": true,
+   "w": "march"
+  },
+  "m_apr": {
+   "en": "April",
+   "es": "abril",
+   "img": "Apr",
+   "txt": true,
+   "w": "april"
+  },
+  "m_may": {
+   "en": "May",
+   "es": "mayo",
+   "img": "May",
+   "txt": true,
+   "w": "may"
+  },
+  "m_jun": {
+   "en": "June",
+   "es": "junio",
+   "img": "Jun",
+   "txt": true,
+   "w": "june"
+  },
+  "m_jul": {
+   "en": "July",
+   "es": "julio",
+   "img": "Jul",
+   "txt": true,
+   "w": "july"
+  },
+  "m_aug": {
+   "en": "August",
+   "es": "agosto",
+   "img": "Aug",
+   "txt": true,
+   "w": "august"
+  },
+  "m_sep": {
+   "en": "September",
+   "es": "septiembre",
+   "img": "Sep",
+   "txt": true,
+   "w": "september"
+  },
+  "m_oct": {
+   "en": "October",
+   "es": "octubre",
+   "img": "Oct",
+   "txt": true,
+   "w": "october"
+  },
+  "m_nov": {
+   "en": "November",
+   "es": "noviembre",
+   "img": "Nov",
+   "txt": true,
+   "w": "november"
+  },
+  "m_dec": {
+   "en": "December",
+   "es": "diciembre",
+   "img": "Dec",
+   "txt": true,
+   "w": "december"
+  },
+  "bday_q": {
+   "en": "When is your birthday?",
+   "es": "¿Cuándo es tu cumpleaños?",
+   "voz": "chewie"
+  },
+  "bday_may": {
+   "en": "My birthday is in May.",
+   "es": "Mi cumpleaños es en mayo.",
+   "img": "🎂"
+  },
+  "happy_bday": {
+   "en": "Happy birthday!",
+   "es": "¡Feliz cumpleaños!",
+   "img": "🎉"
+  },
+  "chewie_bday_q": {
+   "en": "Chewie was born in April. When is his birthday?",
+   "es": "Chewie nació en abril. ¿Cuándo es su cumpleaños?",
+   "img": "img/chewie/alegre.webp",
+   "voz": "chewie"
+  },
+  "in_apr": {
+   "en": "It's in April.",
+   "es": "Es en abril."
+  },
+  "in_aug": {
+   "en": "It's in August.",
+   "es": "Es en agosto."
+  },
+  "in_dec": {
+   "en": "It's in December.",
+   "es": "Es en diciembre."
+  },
+  "after_mar": {
+   "en": "What month comes after March?",
+   "es": "¿Qué mes viene después de marzo?",
+   "voz": "chewie"
+  },
+  "months_q": {
+   "en": "How many months are there in a year?",
+   "es": "¿Cuántos meses tiene un año?",
+   "voz": "chewie"
+  },
+  "twelve_m": {
+   "en": "There are twelve months.",
+   "es": "Hay doce meses.",
+   "img": "📅"
+  },
+  "ten_m": {
+   "en": "There are ten months.",
+   "es": "Hay diez meses."
+  },
+  "seven_m": {
+   "en": "There are seven months.",
+   "es": "Hay siete meses."
+  },
+  "sh_baker": {
+   "en": "the baker's",
+   "es": "la panadería",
+   "img": "🥖"
+  },
+  "sh_butcher": {
+   "en": "the butcher's",
+   "es": "la carnicería",
+   "img": "🥩"
+  },
+  "sh_green": {
+   "en": "the greengrocer's",
+   "es": "la frutería",
+   "img": "🥕"
+  },
+  "sh_fish": {
+   "en": "the fishmonger's",
+   "es": "la pescadería",
+   "img": "🐟"
+  },
+  "sh_toy": {
+   "en": "the toy shop",
+   "es": "la juguetería",
+   "img": "🧸",
+   "w": "toys"
+  },
+  "sh_news": {
+   "en": "the newsagent's",
+   "es": "el quiosco",
+   "img": "📰"
+  },
+  "sh_super": {
+   "en": "the supermarket",
+   "es": "el supermercado",
+   "img": "🛒"
+  },
+  "sh_hair": {
+   "en": "the hairdresser's",
+   "es": "la peluquería",
+   "img": "💇"
+  },
+  "sh_gym": {
+   "en": "the gym",
+   "es": "el gimnasio",
+   "img": "🏋️",
+   "w": "gym"
+  },
+  "sh_petrol": {
+   "en": "the petrol station",
+   "es": "la gasolinera",
+   "img": "⛽"
+  },
+  "where_chewie": {
+   "en": "Where is Chewie?",
+   "es": "¿Dónde está Chewie?",
+   "voz": "chewie"
+  },
+  "at_toy": {
+   "en": "He's at the toy shop.",
+   "es": "Está en la juguetería."
+  },
+  "at_gym": {
+   "en": "He's at the gym.",
+   "es": "Está en el gimnasio."
+  },
+  "at_baker": {
+   "en": "He's at the baker's.",
+   "es": "Está en la panadería."
+  },
+  "b_bread": {
+   "en": "Bread",
+   "es": "Pan",
+   "img": "🍞",
+   "w": "bread"
+  },
+  "b_sausages": {
+   "en": "Sausages",
+   "es": "Salchichas",
+   "img": "🌭",
+   "w": "sausages"
+  },
+  "b_apples": {
+   "en": "Apples",
+   "es": "Manzanas",
+   "img": "img/casa/apple.webp",
+   "w": "apples"
+  },
+  "b_fishes": {
+   "en": "Fish",
+   "es": "Pescado",
+   "img": "🐠",
+   "w": "fish"
+  },
+  "b_teddy": {
+   "en": "A teddy bear",
+   "es": "Un osito",
+   "img": "img/casa/teddy.webp"
+  },
+  "b_comic": {
+   "en": "A comic",
+   "es": "Un cómic",
+   "img": "📖",
+   "w": "comic"
+  },
+  "q_bread": {
+   "en": "Where can I buy bread?",
+   "es": "¿Dónde puedo comprar pan?",
+   "img": "🍞",
+   "voz": "chewie"
+  },
+  "q_sausages": {
+   "en": "Where can I buy sausages?",
+   "es": "¿Dónde puedo comprar salchichas?",
+   "img": "🌭",
+   "voz": "chewie"
+  },
+  "q_apples": {
+   "en": "Where can I buy apples?",
+   "es": "¿Dónde puedo comprar manzanas?",
+   "img": "img/casa/apple.webp",
+   "voz": "chewie"
+  },
+  "q_comic": {
+   "en": "Where can I buy a comic?",
+   "es": "¿Dónde puedo comprar un cómic?",
+   "img": "📖",
+   "voz": "chewie"
+  },
+  "ans_bread": {
+   "en": "You can buy bread at the baker's.",
+   "es": "Puedes comprar pan en la panadería.",
+   "img": "🥖"
+  },
+  "at_baker_s": {
+   "en": "At the baker's.",
+   "es": "En la panadería.",
+   "img": "🥖"
+  },
+  "at_butcher_s": {
+   "en": "At the butcher's.",
+   "es": "En la carnicería.",
+   "img": "🥩"
+  },
+  "at_green_s": {
+   "en": "At the greengrocer's.",
+   "es": "En la frutería.",
+   "img": "🥕"
+  },
+  "at_fish_s": {
+   "en": "At the fishmonger's.",
+   "es": "En la pescadería.",
+   "img": "🐟"
+  },
+  "at_toy_s": {
+   "en": "At the toy shop.",
+   "es": "En la juguetería.",
+   "img": "🧸"
+  },
+  "at_news_s": {
+   "en": "At the newsagent's.",
+   "es": "En el quiosco.",
+   "img": "📰"
+  },
+  "at_super_s": {
+   "en": "At the supermarket.",
+   "es": "En el supermercado.",
+   "img": "🛒"
+  },
+  "yes_can": {
+   "en": "Yes, you can!",
+   "es": "¡Sí, puedes!",
+   "img": "👍"
+  },
+  "no_cant": {
+   "en": "No, you can't!",
+   "es": "¡No, no puedes!",
+   "img": "👎"
+  },
+  "c_fish_toy": {
+   "en": "Can you buy fish at the toy shop?",
+   "es": "¿Puedes comprar pescado en la juguetería?",
+   "img": "🐟",
+   "voz": "chewie"
+  },
+  "c_apples_green": {
+   "en": "Can you buy apples at the greengrocer's?",
+   "es": "¿Puedes comprar manzanas en la frutería?",
+   "img": "img/casa/apple.webp",
+   "voz": "chewie"
+  },
+  "c_bread_gym": {
+   "en": "Can you buy bread at the gym?",
+   "es": "¿Puedes comprar pan en el gimnasio?",
+   "img": "🍞",
+   "voz": "chewie"
+  },
+  "c_comic_news": {
+   "en": "Can you buy a comic at the newsagent's?",
+   "es": "¿Puedes comprar un cómic en el quiosco?",
+   "img": "📖",
+   "voz": "chewie"
+  },
+  "i_flour": {
+   "en": "Flour",
+   "es": "Harina",
+   "img": "🌾",
+   "w": "flour"
+  },
+  "i_eggs": {
+   "en": "Eggs",
+   "es": "Huevos",
+   "img": "🥚",
+   "w": "eggs"
+  },
+  "i_milk": {
+   "en": "Milk",
+   "es": "Leche",
+   "img": "🥛",
+   "w": "milk"
+  },
+  "i_sugar": {
+   "en": "Sugar",
+   "es": "Azúcar",
+   "img": "🧂",
+   "w": "sugar"
+  },
+  "i_butter": {
+   "en": "Butter",
+   "es": "Mantequilla",
+   "img": "🧈",
+   "w": "butter"
+  },
+  "i_chocolate": {
+   "en": "Chocolate",
+   "es": "Chocolate",
+   "img": "🍫",
+   "w": "chocolate"
+  },
+  "i_strawberries": {
+   "en": "Strawberries",
+   "es": "Fresas",
+   "img": "img/casa/strawberry.webp"
+  },
+  "i_candles": {
+   "en": "Candles",
+   "es": "Velas",
+   "img": "🕯️",
+   "w": "candles"
+  },
+  "cake": {
+   "en": "a birthday cake",
+   "es": "una tarta de cumpleaños",
+   "img": "🎂",
+   "w": "cake"
+  },
+  "need_q": {
+   "en": "What do you need to make a cake?",
+   "es": "¿Qué necesitas para hacer una tarta?",
+   "img": "🎂",
+   "voz": "chewie"
+  },
+  "need_flour": {
+   "en": "You need flour, eggs and milk.",
+   "es": "Necesitas harina, huevos y leche.",
+   "img": "🌾"
+  },
+  "need_fish": {
+   "en": "You need fish and petrol.",
+   "es": "Necesitas pescado y gasolina.",
+   "img": "🐟"
+  },
+  "need_comic": {
+   "en": "You need a comic and a teddy.",
+   "es": "Necesitas un cómic y un osito.",
+   "img": "📖"
+  },
+  "n_milk": {
+   "en": "You need milk to make a cake.",
+   "es": "Necesitas leche para hacer una tarta.",
+   "img": "🥛"
+  },
+  "n_sausages": {
+   "en": "You need sausages to make a cake.",
+   "es": "Necesitas salchichas para hacer una tarta.",
+   "img": "🌭"
+  },
+  "n_eggs": {
+   "en": "You need eggs to make a cake.",
+   "es": "Necesitas huevos para hacer una tarta.",
+   "img": "🥚"
+  },
+  "n_flour": {
+   "en": "You need flour to make a cake.",
+   "es": "Necesitas harina para hacer una tarta.",
+   "img": "🌾"
+  },
+  "true": {
+   "en": "True",
+   "es": "Verdadero",
+   "img": "✅"
+  },
+  "false": {
+   "en": "False",
+   "es": "Falso",
+   "img": "❌"
+  },
+  "d_straight": {
+   "en": "Go straight on.",
+   "es": "Sigue recto.",
+   "img": "⬆️"
+  },
+  "d_left": {
+   "en": "Turn left.",
+   "es": "Gira a la izquierda.",
+   "img": "⬅️",
+   "w": "left"
+  },
+  "d_right": {
+   "en": "Turn right.",
+   "es": "Gira a la derecha.",
+   "img": "➡️",
+   "w": "right"
+  },
+  "excuse": {
+   "en": "Excuse me, where is the baker's?",
+   "es": "Perdona, ¿dónde está la panadería?",
+   "img": "🥖",
+   "voz": "chewie"
+  },
+  "next_to": {
+   "en": "The toy shop is next to the baker's.",
+   "es": "La juguetería está al lado de la panadería.",
+   "img": "🧸🥖"
+  },
+  "in_front": {
+   "en": "The gym is in front of the supermarket.",
+   "es": "El gimnasio está delante del supermercado.",
+   "img": "🏋️🛒"
+  },
+  "w_toy_q": {
+   "en": "Where is the toy shop?",
+   "es": "¿Dónde está la juguetería?",
+   "img": "🧸",
+   "voz": "chewie"
+  },
+  "w_gym_q": {
+   "en": "Where is the gym?",
+   "es": "¿Dónde está el gimnasio?",
+   "img": "🏋️",
+   "voz": "chewie"
+  },
+  "go_left": {
+   "en": "Turn left and go straight on.",
+   "es": "Gira a la izquierda y sigue recto."
+  },
+  "f_happy": {
+   "en": "I'm happy.",
+   "es": "Estoy contenta.",
+   "img": "😊",
+   "w": "happy"
+  },
+  "f_sad": {
+   "en": "I'm sad.",
+   "es": "Estoy triste.",
+   "img": "😢",
+   "w": "sad"
+  },
+  "f_angry": {
+   "en": "I'm angry.",
+   "es": "Estoy enfadada.",
+   "img": "😠",
+   "w": "angry"
+  },
+  "f_scared": {
+   "en": "I'm scared.",
+   "es": "Tengo miedo.",
+   "img": "😨",
+   "w": "scared"
+  },
+  "f_tired": {
+   "en": "I'm tired.",
+   "es": "Estoy cansada.",
+   "img": "🥱"
+  },
+  "f_ill": {
+   "en": "I'm ill.",
+   "es": "Estoy enferma.",
+   "img": "🤒",
+   "w": "ill"
+  },
+  "f_cold": {
+   "en": "I'm cold.",
+   "es": "Tengo frío.",
+   "img": "🥶"
+  },
+  "f_hot": {
+   "en": "I'm hot.",
+   "es": "Tengo calor.",
+   "img": "🥵"
+  },
+  "feel_q": {
+   "en": "How do you feel?",
+   "es": "¿Cómo te sientes?",
+   "voz": "chewie"
+  },
+  "r_smile": {
+   "en": "She's smiling.",
+   "es": "Está sonriendo.",
+   "img": "😄"
+  },
+  "r_cry": {
+   "en": "She's crying.",
+   "es": "Está llorando.",
+   "img": "😭"
+  },
+  "r_stamp": {
+   "en": "He's stamping his feet.",
+   "es": "Está dando pisotones.",
+   "img": "🦶"
+  },
+  "r_shiver": {
+   "en": "He's shivering.",
+   "es": "Está tiritando.",
+   "img": "🥶"
+  },
+  "r_sneeze": {
+   "en": "She's sneezing.",
+   "es": "Está estornudando.",
+   "img": "🤧"
+  },
+  "r_yawn": {
+   "en": "He's yawning.",
+   "es": "Está bostezando.",
+   "img": "🥱"
+  },
+  "why_cry": {
+   "en": "Why is she crying?",
+   "es": "¿Por qué está llorando?",
+   "img": "😭",
+   "voz": "chewie"
+  },
+  "why_shiver": {
+   "en": "Why is he shivering?",
+   "es": "¿Por qué está tiritando?",
+   "img": "🥶",
+   "voz": "chewie"
+  },
+  "why_stamp": {
+   "en": "Why is he stamping his feet?",
+   "es": "¿Por qué da pisotones?",
+   "img": "🦶",
+   "voz": "chewie"
+  },
+  "bc_sad": {
+   "en": "Because she's sad.",
+   "es": "Porque está triste."
+  },
+  "bc_cold": {
+   "en": "Because he's cold.",
+   "es": "Porque tiene frío."
+  },
+  "bc_angry": {
+   "en": "Because he's angry.",
+   "es": "Porque está enfadado."
+  },
+  "bc_happy": {
+   "en": "Because she's happy.",
+   "es": "Porque está contenta."
+  },
+  "bc_hot": {
+   "en": "Because he's hot.",
+   "es": "Porque tiene calor."
+  },
+  "why_you": {
+   "en": "Why are you crying?",
+   "es": "¿Por qué lloras?",
+   "img": "😭"
+  },
+  "s1": {
+   "en": "Today is Gina's birthday! Chewie wants to make a cake.",
+   "es": "¡Hoy es el cumpleaños de Gina! Chewie quiere hacer una tarta.",
+   "img": "🎂🐹",
+   "voz": "chewie"
+  },
+  "s2": {
+   "en": "He needs flour, eggs and milk.",
+   "es": "Necesita harina, huevos y leche.",
+   "img": "🌾🥚🥛",
+   "voz": "chewie"
+  },
+  "s3": {
+   "en": "First, he goes to the supermarket. He buys flour and milk.",
+   "es": "Primero va al supermercado. Compra harina y leche.",
+   "img": "🛒🌾🥛",
+   "voz": "chewie"
+  },
+  "s4": {
+   "en": "Then he turns left. He buys strawberries at the greengrocer's.",
+   "es": "Luego gira a la izquierda. Compra fresas en la frutería.",
+   "img": "⬅️🍓",
+   "voz": "chewie"
+  },
+  "s5": {
+   "en": "Oh no! The baker's is closed. Chewie is sad.",
+   "es": "¡Oh, no! La panadería está cerrada. Chewie está triste.",
+   "img": "🥖🔒😢",
+   "voz": "chewie"
+  },
+  "s6": {
+   "en": "He goes straight on. The toy shop is next to the gym. He buys a present.",
+   "es": "Sigue recto. La juguetería está al lado del gimnasio. Compra un regalo.",
+   "img": "⬆️🧸🎁",
+   "voz": "chewie"
+  },
+  "s7": {
+   "en": "Chewie makes the cake. He's tired and very hot!",
+   "es": "Chewie hace la tarta. ¡Está cansado y tiene mucho calor!",
+   "img": "🎂🥵",
+   "voz": "chewie"
+  },
+  "s8": {
+   "en": "Gina is very happy. She's smiling. Happy birthday, Gina!",
+   "es": "Gina está muy contenta. Está sonriendo. ¡Feliz cumpleaños, Gina!",
+   "img": "👧😄🎉",
+   "voz": "chewie"
+  },
+  "sq_super": {
+   "en": "What does Chewie buy at the supermarket?",
+   "es": "¿Qué compra Chewie en el supermercado?",
+   "voz": "chewie"
+  },
+  "sq_sad": {
+   "en": "Why is Chewie sad?",
+   "es": "¿Por qué está triste Chewie?",
+   "voz": "chewie"
+  },
+  "sq_toy": {
+   "en": "Where is the toy shop?",
+   "es": "¿Dónde está la juguetería?",
+   "voz": "chewie"
+  },
+  "sq_gina": {
+   "en": "How does Gina feel?",
+   "es": "¿Cómo se siente Gina?",
+   "voz": "chewie"
+  },
+  "sa_flour": {
+   "en": "Flour and milk.",
+   "es": "Harina y leche.",
+   "img": "🌾🥛"
+  },
+  "sa_fish": {
+   "en": "Fish and sausages.",
+   "es": "Pescado y salchichas.",
+   "img": "🐟🌭"
+  },
+  "sa_teddy": {
+   "en": "A teddy bear.",
+   "es": "Un osito.",
+   "img": "img/casa/teddy.webp"
+  },
+  "sa_closed": {
+   "en": "Because the baker's is closed.",
+   "es": "Porque la panadería está cerrada.",
+   "img": "🔒"
+  },
+  "sa_cold": {
+   "en": "Because he's cold.",
+   "es": "Porque tiene frío.",
+   "img": "🥶"
+  },
+  "sa_tired": {
+   "en": "Because he's tired.",
+   "es": "Porque está cansado.",
+   "img": "🥱"
+  },
+  "sa_next_gym": {
+   "en": "It's next to the gym.",
+   "es": "Está al lado del gimnasio.",
+   "img": "🏋️"
+  },
+  "sa_front_super": {
+   "en": "It's in front of the supermarket.",
+   "es": "Está delante del supermercado.",
+   "img": "🛒"
+  },
+  "sa_happy": {
+   "en": "She's happy.",
+   "es": "Está contenta.",
+   "img": "😄"
+  },
+  "sa_angry": {
+   "en": "She's angry.",
+   "es": "Está enfadada.",
+   "img": "😠"
+  },
+  "sa_ill": {
+   "en": "She's ill.",
+   "es": "Está enferma.",
+   "img": "🤒"
+  },
+  "m_go_baker": {
+   "en": "Go to the baker's!",
+   "es": "¡Ve a la panadería!",
+   "voz": "chewie"
+  },
+  "m_go_toy": {
+   "en": "Find the toy shop!",
+   "es": "¡Encuentra la juguetería!",
+   "voz": "chewie"
+  },
+  "m_go_super": {
+   "en": "Where is the supermarket?",
+   "es": "¿Dónde está el supermercado?",
+   "voz": "chewie"
+  },
+  "m_go_petrol": {
+   "en": "Find the petrol station!",
+   "es": "¡Encuentra la gasolinera!",
+   "voz": "chewie"
+  },
+  "m_go_hair": {
+   "en": "Touch the hairdresser's!",
+   "es": "¡Toca la peluquería!",
+   "voz": "chewie"
+  },
+  "m_buy_fish": {
+   "en": "Where can you buy fish?",
+   "es": "¿Dónde puedes comprar pescado?",
+   "voz": "chewie"
+  },
+  "m_buy_bread": {
+   "en": "Where can you buy bread?",
+   "es": "¿Dónde puedes comprar pan?",
+   "voz": "chewie"
+  },
+  "m_buy_comic": {
+   "en": "Where can you buy a comic?",
+   "es": "¿Dónde puedes comprar un cómic?",
+   "voz": "chewie"
+  },
+  "m_find_sausages": {
+   "en": "Find the sausages!",
+   "es": "¡Encuentra las salchichas!",
+   "voz": "chewie"
+  },
+  "m_cake": {
+   "en": "Find something to make a cake!",
+   "es": "¡Encuentra algo para hacer una tarta!",
+   "voz": "chewie"
+  },
+  "m_candles": {
+   "en": "Find the candles for the cake!",
+   "es": "¡Encuentra las velas para la tarta!",
+   "voz": "chewie"
+  },
+  "m_choc": {
+   "en": "Touch the chocolate!",
+   "es": "¡Toca el chocolate!",
+   "voz": "chewie"
+  },
+  "m_left": {
+   "en": "Turn left!",
+   "es": "¡Gira a la izquierda!",
+   "voz": "chewie"
+  },
+  "m_right": {
+   "en": "Turn right!",
+   "es": "¡Gira a la derecha!",
+   "voz": "chewie"
+  },
+  "m_straight": {
+   "en": "Go straight on!",
+   "es": "¡Sigue recto!",
+   "voz": "chewie"
+  },
+  "m_sad": {
+   "en": "Find someone sad!",
+   "es": "¡Encuentra a alguien triste!",
+   "voz": "chewie"
+  },
+  "m_happy": {
+   "en": "Find someone happy!",
+   "es": "¡Encuentra a alguien contento!",
+   "voz": "chewie"
+  },
+  "m_ill": {
+   "en": "Who is ill?",
+   "es": "¿Quién está enfermo?",
+   "voz": "chewie"
+  },
+  "m_angry": {
+   "en": "Who is angry?",
+   "es": "¿Quién está enfadado?",
+   "voz": "chewie"
+  },
+  "m_scared": {
+   "en": "Find someone scared!",
+   "es": "¡Encuentra a alguien con miedo!",
+   "voz": "chewie"
+  },
+  "m_april": {
+   "en": "Find April!",
+   "es": "¡Encuentra abril!",
+   "voz": "chewie"
+  },
+  "m_after_june": {
+   "en": "What month comes after June?",
+   "es": "¿Qué mes viene después de junio?",
+   "voz": "chewie"
+  },
+  "m_december": {
+   "en": "Touch December!",
+   "es": "¡Toca diciembre!",
+   "voz": "chewie"
+  }
+ },
+ "lecciones": [
+  {
+   "id": "l1",
+   "titulo": "Birthdays",
+   "emoji": "🎂",
+   "pasos": [
+    {
+     "t": "aprende",
+     "ids": [
+      "m_jan",
+      "m_feb",
+      "m_mar",
+      "m_apr",
+      "m_may",
+      "m_jun"
+     ]
+    },
+    {
+     "t": "orden",
+     "ids": [
+      "m_jan",
+      "m_feb",
+      "m_mar",
+      "m_apr",
+      "m_may",
+      "m_jun"
+     ]
+    },
+    {
+     "t": "aprende",
+     "ids": [
+      "m_jul",
+      "m_aug",
+      "m_sep",
+      "m_oct",
+      "m_nov",
+      "m_dec"
+     ]
+    },
+    {
+     "t": "orden",
+     "ids": [
+      "m_jul",
+      "m_aug",
+      "m_sep",
+      "m_oct",
+      "m_nov",
+      "m_dec"
+     ]
+    },
+    {
+     "t": "escucha",
+     "id": "m_oct",
+     "op": [
+      "m_aug",
+      "m_oct",
+      "m_dec"
+     ]
+    },
+    {
+     "t": "escucha",
+     "id": "m_may",
+     "op": [
+      "m_may",
+      "m_mar",
+      "m_jan"
+     ]
+    },
+    {
+     "t": "pregunta",
+     "q": "after_mar",
+     "op": [
+      "m_feb",
+      "m_apr",
+      "m_may"
+     ],
+     "ok": "m_apr"
+    },
+    {
+     "t": "aprende",
+     "ids": [
+      "bday_q",
+      "bday_may",
+      "happy_bday"
+     ]
+    },
+    {
+     "t": "pregunta",
+     "q": "chewie_bday_q",
+     "op": [
+      "in_aug",
+      "in_apr",
+      "in_dec"
+     ],
+     "ok": "in_apr"
+    },
+    {
+     "t": "pregunta",
+     "q": "months_q",
+     "op": [
+      "ten_m",
+      "twelve_m",
+      "seven_m"
+     ],
+     "ok": "twelve_m"
+    },
+    {
+     "t": "frase",
+     "id": "bday_may",
+     "extra": [
+      "in",
+      "June"
+     ]
+    },
+    {
+     "t": "repite",
+     "id": "happy_bday"
+    }
+   ]
+  },
+  {
+   "id": "l2",
+   "titulo": "Shops in town",
+   "emoji": "🏪",
+   "pasos": [
+    {
+     "t": "aprende",
+     "ids": [
+      "sh_baker",
+      "sh_butcher",
+      "sh_green",
+      "sh_fish",
+      "sh_toy"
+     ]
+    },
+    {
+     "t": "escucha",
+     "id": "sh_green",
+     "op": [
+      "sh_baker",
+      "sh_green",
+      "sh_fish"
+     ]
+    },
+    {
+     "t": "escucha",
+     "id": "sh_butcher",
+     "op": [
+      "sh_butcher",
+      "sh_toy",
+      "sh_baker"
+     ]
+    },
+    {
+     "t": "aprende",
+     "ids": [
+      "sh_news",
+      "sh_super",
+      "sh_hair",
+      "sh_gym",
+      "sh_petrol"
+     ]
+    },
+    {
+     "t": "parejas",
+     "ids": [
+      "sh_news",
+      "sh_super",
+      "sh_hair",
+      "sh_gym"
+     ]
+    },
+    {
+     "t": "escucha",
+     "id": "sh_petrol",
+     "op": [
+      "sh_gym",
+      "sh_super",
+      "sh_petrol"
+     ]
+    },
+    {
+     "t": "escucha",
+     "id": "sh_fish",
+     "op": [
+      "sh_fish",
+      "sh_news",
+      "sh_hair"
+     ]
+    },
+    {
+     "t": "pregunta",
+     "q": "where_chewie",
+     "img": "🐹🧸",
+     "op": [
+      "at_gym",
+      "at_toy",
+      "at_baker"
+     ],
+     "ok": "at_toy"
+    },
+    {
+     "t": "parejas",
+     "ids": [
+      "sh_baker",
+      "sh_toy",
+      "sh_fish",
+      "sh_petrol"
+     ]
+    },
+    {
+     "t": "repite",
+     "id": "sh_green"
+    }
+   ]
+  },
+  {
+   "id": "l3",
+   "titulo": "Where can I buy…?",
+   "emoji": "🛍️",
+   "pasos": [
+    {
+     "t": "aprende",
+     "ids": [
+      "b_bread",
+      "b_sausages",
+      "b_apples",
+      "b_fishes",
+      "b_teddy",
+      "b_comic"
+     ]
+    },
+    {
+     "t": "aprende",
+     "ids": [
+      "q_bread",
+      "ans_bread"
+     ]
+    },
+    {
+     "t": "pregunta",
+     "q": "q_bread",
+     "op": [
+      "at_baker_s",
+      "at_butcher_s",
+      "at_toy_s"
+     ],
+     "ok": "at_baker_s"
+    },
+    {
+     "t": "pregunta",
+     "q": "q_sausages",
+     "op": [
+      "at_green_s",
+      "at_butcher_s",
+      "at_news_s"
+     ],
+     "ok": "at_butcher_s"
+    },
+    {
+     "t": "pregunta",
+     "q": "q_apples",
+     "op": [
+      "at_fish_s",
+      "at_super_s",
+      "at_green_s"
+     ],
+     "ok": "at_green_s"
+    },
+    {
+     "t": "pregunta",
+     "q": "q_comic",
+     "op": [
+      "at_news_s",
+      "at_baker_s",
+      "at_fish_s"
+     ],
+     "ok": "at_news_s"
+    },
+    {
+     "t": "aprende",
+     "ids": [
+      "yes_can",
+      "no_cant"
+     ]
+    },
+    {
+     "t": "dos",
+     "id": "c_fish_toy",
+     "bot": [
+      "yes_can",
+      "no_cant"
+     ],
+     "ok": "no_cant"
+    },
+    {
+     "t": "dos",
+     "id": "c_apples_green",
+     "bot": [
+      "yes_can",
+      "no_cant"
+     ],
+     "ok": "yes_can"
+    },
+    {
+     "t": "dos",
+     "id": "c_bread_gym",
+     "bot": [
+      "yes_can",
+      "no_cant"
+     ],
+     "ok": "no_cant"
+    },
+    {
+     "t": "dos",
+     "id": "c_comic_news",
+     "bot": [
+      "yes_can",
+      "no_cant"
+     ],
+     "ok": "yes_can"
+    },
+    {
+     "t": "frase",
+     "id": "ans_bread",
+     "extra": [
+      "fish"
+     ]
+    },
+    {
+     "t": "repite",
+     "id": "q_bread"
+    }
+   ]
+  },
+  {
+   "id": "l4",
+   "titulo": "Let's make a cake!",
+   "emoji": "🧁",
+   "pasos": [
+    {
+     "t": "aprende",
+     "ids": [
+      "i_flour",
+      "i_eggs",
+      "i_milk",
+      "i_sugar"
+     ]
+    },
+    {
+     "t": "aprende",
+     "ids": [
+      "i_butter",
+      "i_chocolate",
+      "i_strawberries",
+      "i_candles"
+     ]
+    },
+    {
+     "t": "parejas",
+     "ids": [
+      "i_flour",
+      "i_eggs",
+      "i_milk",
+      "i_butter"
+     ]
+    },
+    {
+     "t": "escucha",
+     "id": "i_sugar",
+     "op": [
+      "i_sugar",
+      "i_chocolate",
+      "i_candles"
+     ]
+    },
+    {
+     "t": "escucha",
+     "id": "i_strawberries",
+     "op": [
+      "i_milk",
+      "i_strawberries",
+      "i_eggs"
+     ]
+    },
+    {
+     "t": "aprende",
+     "ids": [
+      "cake",
+      "need_q",
+      "need_flour"
+     ]
+    },
+    {
+     "t": "pregunta",
+     "q": "need_q",
+     "op": [
+      "need_fish",
+      "need_flour",
+      "need_comic"
+     ],
+     "ok": "need_flour"
+    },
+    {
+     "t": "dos",
+     "id": "n_milk",
+     "bot": [
+      "true",
+      "false"
+     ],
+     "ok": "true"
+    },
+    {
+     "t": "dos",
+     "id": "n_sausages",
+     "bot": [
+      "true",
+      "false"
+     ],
+     "ok": "false"
+    },
+    {
+     "t": "dos",
+     "id": "n_eggs",
+     "bot": [
+      "true",
+      "false"
+     ],
+     "ok": "true"
+    },
+    {
+     "t": "frase",
+     "id": "n_flour",
+     "extra": [
+      "milk"
+     ]
+    },
+    {
+     "t": "repite",
+     "id": "need_q"
+    }
+   ]
+  },
+  {
+   "id": "l5",
+   "titulo": "Turn left!",
+   "emoji": "🧭",
+   "pasos": [
+    {
+     "t": "aprende",
+     "ids": [
+      "d_straight",
+      "d_left",
+      "d_right"
+     ]
+    },
+    {
+     "t": "escucha",
+     "id": "d_left",
+     "op": [
+      "d_left",
+      "d_right",
+      "d_straight"
+     ]
+    },
+    {
+     "t": "escucha",
+     "id": "d_right",
+     "op": [
+      "d_straight",
+      "d_left",
+      "d_right"
+     ]
+    },
+    {
+     "t": "escucha",
+     "id": "d_straight",
+     "op": [
+      "d_right",
+      "d_straight",
+      "d_left"
+     ]
+    },
+    {
+     "t": "aprende",
+     "ids": [
+      "excuse",
+      "next_to",
+      "in_front"
+     ]
+    },
+    {
+     "t": "pregunta",
+     "q": "w_toy_q",
+     "img": "🧸🥖",
+     "op": [
+      "next_to",
+      "in_front"
+     ],
+     "ok": "next_to"
+    },
+    {
+     "t": "pregunta",
+     "q": "w_gym_q",
+     "img": "🏋️🛒",
+     "op": [
+      "next_to",
+      "in_front"
+     ],
+     "ok": "in_front"
+    },
+    {
+     "t": "frase",
+     "id": "go_left",
+     "extra": [
+      "right"
+     ]
+    },
+    {
+     "t": "frase",
+     "id": "next_to",
+     "extra": [
+      "in",
+      "front"
+     ]
+    },
+    {
+     "t": "repite",
+     "id": "excuse"
+    }
+   ]
+  },
+  {
+   "id": "l6",
+   "titulo": "How do you feel?",
+   "emoji": "😊",
+   "pasos": [
+    {
+     "t": "aprende",
+     "ids": [
+      "f_happy",
+      "f_sad",
+      "f_angry",
+      "f_scared"
+     ]
+    },
+    {
+     "t": "aprende",
+     "ids": [
+      "f_tired",
+      "f_ill",
+      "f_cold",
+      "f_hot"
+     ]
+    },
+    {
+     "t": "parejas",
+     "ids": [
+      "f_happy",
+      "f_sad",
+      "f_ill",
+      "f_cold"
+     ]
+    },
+    {
+     "t": "escucha",
+     "id": "f_angry",
+     "op": [
+      "f_angry",
+      "f_scared",
+      "f_hot"
+     ]
+    },
+    {
+     "t": "pregunta",
+     "q": "feel_q",
+     "img": "🤒",
+     "op": [
+      "f_tired",
+      "f_ill",
+      "f_happy"
+     ],
+     "ok": "f_ill"
+    },
+    {
+     "t": "aprende",
+     "ids": [
+      "r_smile",
+      "r_cry",
+      "r_stamp",
+      "r_shiver",
+      "r_sneeze",
+      "r_yawn"
+     ]
+    },
+    {
+     "t": "escucha",
+     "id": "r_sneeze",
+     "op": [
+      "r_yawn",
+      "r_sneeze",
+      "r_smile"
+     ]
+    },
+    {
+     "t": "pregunta",
+     "q": "why_cry",
+     "op": [
+      "bc_happy",
+      "bc_sad",
+      "bc_hot"
+     ],
+     "ok": "bc_sad"
+    },
+    {
+     "t": "pregunta",
+     "q": "why_shiver",
+     "op": [
+      "bc_cold",
+      "bc_angry",
+      "bc_happy"
+     ],
+     "ok": "bc_cold"
+    },
+    {
+     "t": "pregunta",
+     "q": "why_stamp",
+     "op": [
+      "bc_hot",
+      "bc_sad",
+      "bc_angry"
+     ],
+     "ok": "bc_angry"
+    },
+    {
+     "t": "frase",
+     "id": "why_you",
+     "extra": [
+      "is"
+     ]
+    },
+    {
+     "t": "repite",
+     "id": "feel_q"
+    }
+   ]
+  },
+  {
+   "id": "l7",
+   "titulo": "Story: Chewie goes shopping",
+   "emoji": "📖",
+   "pasos": [
+    {
+     "t": "historia",
+     "ids": [
+      "s1",
+      "s2",
+      "s3",
+      "s4",
+      "s5",
+      "s6",
+      "s7",
+      "s8"
+     ]
+    },
+    {
+     "t": "pregunta",
+     "q": "sq_super",
+     "op": [
+      "sa_fish",
+      "sa_flour",
+      "sa_teddy"
+     ],
+     "ok": "sa_flour"
+    },
+    {
+     "t": "pregunta",
+     "q": "sq_sad",
+     "op": [
+      "sa_cold",
+      "sa_closed",
+      "sa_tired"
+     ],
+     "ok": "sa_closed"
+    },
+    {
+     "t": "pregunta",
+     "q": "sq_toy",
+     "op": [
+      "sa_front_super",
+      "sa_next_gym"
+     ],
+     "ok": "sa_next_gym"
+    },
+    {
+     "t": "pregunta",
+     "q": "sq_gina",
+     "op": [
+      "sa_angry",
+      "sa_ill",
+      "sa_happy"
+     ],
+     "ok": "sa_happy"
+    },
+    {
+     "t": "repite",
+     "id": "s8"
+    }
+   ]
+  }
+ ],
+ "manda": [
+  {
+   "id": "m_go_baker",
+   "ok": [
+    "sh_baker"
+   ],
+   "l": "l2",
+   "no": [
+    "at_baker_s",
+    "ans_bread"
+   ]
+  },
+  {
+   "id": "m_go_toy",
+   "ok": [
+    "sh_toy"
+   ],
+   "l": "l2",
+   "no": [
+    "at_toy_s"
+   ]
+  },
+  {
+   "id": "m_go_super",
+   "ok": [
+    "sh_super"
+   ],
+   "l": "l2",
+   "no": [
+    "at_super_s"
+   ]
+  },
+  {
+   "id": "m_go_petrol",
+   "ok": [
+    "sh_petrol"
+   ],
+   "l": "l2"
+  },
+  {
+   "id": "m_go_hair",
+   "ok": [
+    "sh_hair"
+   ],
+   "l": "l2"
+  },
+  {
+   "id": "m_buy_fish",
+   "ok": [
+    "sh_fish"
+   ],
+   "l": "l3",
+   "no": [
+    "at_fish_s"
+   ]
+  },
+  {
+   "id": "m_buy_bread",
+   "ok": [
+    "sh_baker"
+   ],
+   "l": "l3",
+   "no": [
+    "ans_bread",
+    "at_baker_s"
+   ]
+  },
+  {
+   "id": "m_buy_comic",
+   "ok": [
+    "sh_news"
+   ],
+   "l": "l3",
+   "no": [
+    "at_news_s"
+   ]
+  },
+  {
+   "id": "m_find_sausages",
+   "ok": [
+    "b_sausages"
+   ],
+   "l": "l3",
+   "no": [
+    "n_sausages",
+    "q_sausages"
+   ]
+  },
+  {
+   "id": "m_cake",
+   "ok": [
+    "i_flour",
+    "i_eggs",
+    "i_milk",
+    "i_sugar",
+    "i_butter"
+   ],
+   "l": "l4",
+   "no": [
+    "i_chocolate",
+    "i_strawberries",
+    "i_candles",
+    "cake",
+    "need_flour",
+    "n_flour",
+    "n_milk",
+    "n_eggs",
+    "sa_flour"
+   ]
+  },
+  {
+   "id": "m_candles",
+   "ok": [
+    "i_candles"
+   ],
+   "l": "l4"
+  },
+  {
+   "id": "m_choc",
+   "ok": [
+    "i_chocolate"
+   ],
+   "l": "l4"
+  },
+  {
+   "id": "m_left",
+   "ok": [
+    "d_left"
+   ],
+   "l": "l5"
+  },
+  {
+   "id": "m_right",
+   "ok": [
+    "d_right"
+   ],
+   "l": "l5"
+  },
+  {
+   "id": "m_straight",
+   "ok": [
+    "d_straight"
+   ],
+   "l": "l5"
+  },
+  {
+   "id": "m_sad",
+   "ok": [
+    "f_sad"
+   ],
+   "l": "l6",
+   "no": [
+    "r_cry",
+    "why_cry",
+    "why_you"
+   ]
+  },
+  {
+   "id": "m_happy",
+   "ok": [
+    "f_happy"
+   ],
+   "l": "l6",
+   "no": [
+    "r_smile",
+    "sa_happy"
+   ]
+  },
+  {
+   "id": "m_ill",
+   "ok": [
+    "f_ill"
+   ],
+   "l": "l6",
+   "no": [
+    "r_sneeze",
+    "sa_ill"
+   ]
+  },
+  {
+   "id": "m_angry",
+   "ok": [
+    "f_angry"
+   ],
+   "l": "l6",
+   "no": [
+    "r_stamp",
+    "why_stamp",
+    "sa_angry"
+   ]
+  },
+  {
+   "id": "m_scared",
+   "ok": [
+    "f_scared"
+   ],
+   "l": "l6"
+  },
+  {
+   "id": "m_april",
+   "ok": [
+    "m_apr"
+   ],
+   "l": "l1"
+  },
+  {
+   "id": "m_after_june",
+   "ok": [
+    "m_jul"
+   ],
+   "l": "l1"
+  },
+  {
+   "id": "m_december",
+   "ok": [
+    "m_dec"
+   ],
+   "l": "l1"
+  }
+ ]
+}

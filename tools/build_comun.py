@@ -128,6 +128,13 @@ hungry=con hambre;thirsty=con sed;tired=cansado;reading=leyendo;drawing=dibujand
 running=corriendo;wheel=rueda;sleeping=durmiendo;eating=comiendo;seeds=pipas/semillas;sunflower=girasol;chore=tarea de casa;fun=diversión;make=hacer;bed=cama;rubbish=basura;take=llevar/sacar;out=fuera;draw=dibujar;picture=dibujo;
 book=libro;little=pequeño/a;house=casa;drinking=bebiendo;surprise=sorpresa;yummy=¡qué rico!;get=recibir;great=genial;job=trabajo;well=bien;done=hecho;try=intentar;again=otra vez;listen=escucha;learn=aprende;find=encuentra;pairs=parejas;
 build=construye;sentence=frase;choose=elige;answer=respuesta;repeat=repite;now=ahora;story=cuento;time=hora/tiempo;ready=preparado/a;new=nuevo/a;adventure=aventura;practise=practicar;tricky=difícil;words=palabras;love=encantar;thank=gracias;wow=¡hala!;treasure=tesoro;chest=cofre;look=mira;all=todos;did=hiciste;right=correcta;order=orden;put=pon;them=los/las;one=uno;
+january=enero;february=febrero;march=marzo;april=abril;may=mayo;june=junio;july=julio;august=agosto;september=septiembre;october=octubre;november=noviembre;december=diciembre;
+month=mes;birthday=cumpleaños;born=nació;year=año;happy=feliz/contento;there=allí/hay;many=muchos;when=cuándo;was=era/estaba;in=en;
+baker's=panadería;butcher's=carnicería;greengrocer's=frutería;fishmonger's=pescadería;newsagent's=quiosco;hairdresser's=peluquería;shop=tienda;toy=juguete;supermarket=supermercado;gym=gimnasio;petrol=gasolina;station=estación;
+buy=comprar;buys=compra;can=poder;can't=no poder;bread=pan;sausages=salchichas;apples=manzanas;fish=pescado;teddy=osito;bear=oso;comic=cómic;yes=sí;no=no;
+flour=harina;eggs=huevos;milk=leche;sugar=azúcar;butter=mantequilla;chocolate=chocolate;strawberries=fresas;candles=velas;cake=tarta;need=necesitar;true=verdadero;false=falso;
+go=ir;goes=va;straight=recto;turn=gira;turns=gira;left=izquierda;right=derecha;excuse=perdona;next=al lado;front=delante;of=de;first=primero;then=luego;closed=cerrado;present=regalo;makes=hace;very=muy;wants=quiere;oh=oh;
+feel=sentir;sad=triste;angry=enfadado;scared=con miedo;ill=enfermo;smiling=sonriendo;crying=llorando;stamping=dando pisotones;feet=pies;shivering=tiritando;sneezing=estornudando;yawning=bostezando;
 two=dos;three=tres;four=cuatro;five=cinco;six=seis;seven=siete;eight=ocho;nine=nueve;ten=diez;eleven=once;twelve=doce;at=en;home=casa;eight=ocho'''
 glos = {}
 for par in G.replace('\n', '').split(';'):

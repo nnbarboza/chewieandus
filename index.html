@@ -210,6 +210,22 @@ body.cargando::before{content:'';position:fixed;top:0;left:0;height:3px;width:40
 .manda-grid .op img.pic{height:auto;width:88%;max-height:88%}
 .manda-grid .op .tx{font-size:30px}
 @media (orientation:landscape){ .manda-grid{grid-template-columns:repeat(5,1fr)} .manda-grid .op{aspect-ratio:4/3} }
+.guia{max-width:520px}
+.meta-guia{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:8px 12px;margin:4px 0 10px}
+.meta-guia img.pic{height:52px;width:auto}
+.meta-guia b{font-family:var(--tit);font-size:20px;display:block}
+.meta-guia small{color:var(--muted);font-size:13px}
+.gmapa{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;background:#D9CFE3;padding:6px;border-radius:18px;max-width:420px;margin:0 auto}
+.gcelda{position:relative;aspect-ratio:1;background:#F6EFE2;border-radius:12px;display:grid;place-items:center;overflow:hidden}
+.gcelda img.pic{width:84%;height:84%;object-fit:contain}
+.gcelda .arbol{font-size:26px;opacity:.5}
+.gcelda.meta{box-shadow:inset 0 0 0 4px var(--sec)}
+.gchewie{position:absolute;inset:0;display:grid;place-items:center;background:rgba(255,253,248,.55)}
+.gchewie img{width:72%}
+.gchewie b{position:absolute;top:2px;right:6px;color:var(--pri);font-size:18px}
+.gbotones{display:grid;grid-template-columns:1fr 1.3fr 1fr;gap:8px;margin:12px auto 0;max-width:420px}
+.gbotones .btn{font-size:15px;padding:12px 6px}
+@media (orientation:landscape){ .guia{max-width:900px;display:grid;grid-template-columns:1fr 1fr;gap:0 16px;align-items:start} .guia .les-top,.guia .meta-guia{grid-column:1/-1} .gbotones{grid-template-columns:1fr;align-self:center} }
 .gus-zona{display:flex;align-items:center;justify-content:center;gap:6px;margin:6px 0 10px;min-height:96px}
 .gus-chewie{width:110px}
 .gusano{display:flex;align-items:center}
@@ -382,7 +398,7 @@ body.cargando::before{content:'';position:fixed;top:0;left:0;height:3px;width:40
    Chewie&Us — app de inglés para Gina y sus compis
    Al subir versión: APP_VERSION aquí y CACHE en sw.js a la vez.
    ============================================================ */
-const APP_VERSION = '0.4.2';
+const APP_VERSION = '0.5.0';
 /* URL /exec del Apps Script (Implementar › Aplicación web). Vacía = solo funciona en el móvil. */
 const BACKEND_URL = 'https://script.google.com/macros/s/AKfycbxEFRbAeptFOth3ENSU6jZAkj0JgFLdZqyvgflRMfXxIwet06aYr7TB_eAm4kT1riYf/exec';
 
@@ -426,6 +442,7 @@ const NIVELES = [
 const nivelDe = e => { const xp = (e.st || {}).ganadas || 0; let n = 0; NIVELES.forEach((l, i) => { if(xp >= l.xp) n = i; }); return n; };
 const imgNivel = n => `img/chewie/nivel_${n + 1}.webp`;
 function revisarNivel(){
+  if(state.screen === 'les' || $('.velo')) return;
   const e = E(), n = nivelDe(e);
   if(e.st.nivel === undefined){ e.st.nivel = n; return; }
   if(n <= e.st.nivel) return;
@@ -552,7 +569,7 @@ function goScreen(s){
   cerrarFull();
   if(s === 'juegos'){ state.juego = null; renderJuegos(); }
   if(s === 'quien') renderQuien();
-  if(s === 'mapa') renderMapa();
+  if(s === 'mapa'){ renderMapa(); setTimeout(() => { revisarMedallas(); setTimeout(revisarNivel, 300); }, 600); }
   if(s !== 'casa' && state.jaulaFull){ state.jaulaFull = false; document.body.style.overflow = ''; }
   if(s === 'casa'){ state.selObj = null; renderCasa(); }
   if(s === 'medallas') renderMedallas();
@@ -1253,11 +1270,12 @@ function renderJuegos(){
     <button class="card juego-card" data-juego="cruci"><span class="jg-ico"><img src="img/ui/juego_cruci.webp" alt=""></span><div><b>Crossword</b><span class="muted">Crucigrama · deletrea con fichas</span></div></button>
     <button class="card juego-card" data-juego="manda"><span class="jg-ico"><img src="img/ui/juego_manda.webp" alt=""></span><div><b>Chewie says</b><span class="muted">Escucha a Chewie y toca lo que pide</span></div></button>
     <button class="card juego-card" data-juego="gusano"><span class="jg-ico"><img src="img/ui/juego_gusano.webp" alt=""></span><div><b>Save the gusanito</b><span class="muted">Adivina la palabra antes de que Chewie se coma el gusanito</span></div></button>
+    <button class="card juego-card" data-juego="guia"><span class="jg-ico">🧭</span><div><b>Guide Chewie</b><span class="muted">Llévalo a la tienda: left, right, straight on · unidad 2</span></div></button>
     <div class="card juego-card pronto"><span class="jg-ico"><img src="img/ui/juego_quien.webp" alt=""></span><div><b>Guess who?</b><span class="muted">¿Quién es quién? · llega con la historia 3</span></div></div>`;
   $('#s-juegos').innerHTML = h;
 }
 $('#s-juegos').addEventListener('click', e => {
-  const j = e.target.closest('[data-juego]'); if(j) return ({ sopa:nuevaSopa, cruci:nuevoCruci, manda:nuevoManda, gusano:nuevoGusano }[j.dataset.juego])();
+  const j = e.target.closest('[data-juego]'); if(j) return ({ sopa:nuevaSopa, cruci:nuevoCruci, manda:nuevoManda, gusano:nuevoGusano, guia:nuevaGuia }[j.dataset.juego])();
   const pi = e.target.closest('[data-pista]'); if(pi){ const U = state.unidades[pi.dataset.u]; decirItem(U, pi.dataset.pista); if(state.juego && state.juego.tipo === 'cruci') elegirPalabraCruci(pi.dataset.pista); return; }
   const a = e.target.closest('[data-jg]'); if(!a) return;
   if(a.dataset.jg === 'volver'){ cerrarFull(); state.juego = null; return renderJuegos(); }
@@ -1425,8 +1443,9 @@ document.addEventListener('click', e => {
   if(!e.target.closest('#jfull') || e.target.closest('.w.g')) return;
   const a = e.target.closest('[data-jg]'); if(!a) return;
   if(a.dataset.jg === 'volver'){ cerrarFull(); state.juego = null; return renderJuegos(); }
-  if(a.dataset.jg === 'otra') return nuevoManda();
+  if(a.dataset.jg === 'otra') return state.juego && state.juego.tipo === 'guia' ? nuevaGuia() : nuevoManda();
   if(state.juego && state.juego.tipo === 'manda') clicManda(a);
+  if(state.juego && state.juego.tipo === 'guia') clicGuia(a);
 });
 
 /* ---- Chewie says: Chewie da una orden y hay que tocar el dibujo (pantalla completa) ---- */
@@ -1522,6 +1541,63 @@ function clicGusano(a){
   pintarGusano();
 }
 
+/* ---- Guide Chewie: mapa 4×4; Turn left / Turn right / Go straight on hasta la tienda pedida ---- */
+const DIRS = [[-1, 0], [0, 1], [1, 0], [0, -1]];   // arriba, derecha, abajo, izquierda
+async function nuevaGuia(){
+  if(!E().lec['u02.l5']){ toast('Se desbloquea con la lección «Turn left!» de la unidad 2 🧭'); return; }
+  const U = await unidad('u02');
+  const tiendas = barajar(Object.keys(U.dic).filter(k => k.indexOf('sh_') === 0)).slice(0, 8);
+  const celdas = barajar(Array.from({ length:16 }, (_, i) => i));
+  const mapa = {}; tiendas.forEach((t, i) => mapa[celdas[i]] = t);
+  const libres = celdas.slice(8);
+  state.juego = { tipo:'guia', U, mapa, pos:libres[0], dir:0, meta:null, hechas:0, total:5, pasos:0, msg:'' };
+  nuevaMetaGuia(); pintarGuia(); setTimeout(decirMetaGuia, 300);
+}
+function nuevaMetaGuia(){
+  const J = state.juego, [r, c] = [Math.floor(J.pos / 4), J.pos % 4];
+  const lejos = Object.keys(J.mapa).map(Number).filter(i => Math.abs(Math.floor(i / 4) - r) + Math.abs(i % 4 - c) >= 2);
+  J.meta = Number(barajar(lejos.length ? lejos : Object.keys(J.mapa).map(Number))[0]); J.pasos = 0;
+}
+function decirMetaGuia(){ const J = state.juego; decirItem(J.U, J.mapa[J.meta]); }
+function pintarGuia(){
+  const J = state.juego, t = J.U.dic[J.mapa[J.meta]];
+  if(J.hechas >= J.total){
+    E().st.partidas = (E().st.partidas || 0) + 1; guardarEstado(true); setTimeout(revisarMedallas, 1500);
+    return abrirFull(`<div class="manda fin"><img src="${chewSrc('animando')}" alt="" style="width:140px"><h1>You did it!</h1><p class="muted">Chewie llegó a las ${J.total} tiendas</p>
+      <button class="btn prim full" data-jg="otra">Play again ▶</button><button class="btn full" data-jg="volver" style="margin-top:10px">Back to games</button></div>`);
+  }
+  const giro = ['▲', '▶', '▼', '◀'][J.dir];
+  let celdas = '';
+  for(let i = 0; i < 16; i++){
+    const tid = J.mapa[i], d = tid ? J.U.dic[tid] : null;
+    celdas += `<div class="gcelda ${i === J.meta ? 'meta' : ''}">${d ? ico(d.img, 'im') : '<span class="arbol">🌳</span>'}${i === J.pos ? `<div class="gchewie"><img src="${chewSrc('alegre')}" alt="" style="transform:scaleX(${J.dir === 3 ? -1 : 1})"><b>${giro}</b></div>` : ''}</div>`;
+  }
+  abrirFull(`<div class="manda guia">
+    <div class="les-top"><button class="x" data-jg="volver">${ic('cerrar')}</button><div class="barra"><i style="width:${100 * J.hechas / J.total}%"></i></div><div class="pp">${PIPA} ${J.hechas}</div></div>
+    <button class="card meta-guia" data-jg="oirmeta">${ico(t.img, 'im')}<div><b>Go to ${esc(t.en)}!</b><small>${esc(t.es)} · ${J.msg || 'Chewie mira hacia ' + giro}</small></div></button>
+    <div class="gmapa">${celdas}</div>
+    <div class="gbotones"><button class="btn" data-jg="gl">⬅️ Turn left</button><button class="btn prim" data-jg="gs">⬆️ Go straight on</button><button class="btn" data-jg="gr">Turn right ➡️</button></div></div>`);
+}
+function clicGuia(a){
+  const J = state.juego; if(!J || J.hechas >= J.total) return;
+  const acc = a.dataset.jg; J.msg = '';
+  if(acc === 'oirmeta') return decirMetaGuia();
+  if(acc === 'gl'){ J.dir = (J.dir + 3) % 4; decirItem(J.U, 'd_left'); }
+  else if(acc === 'gr'){ J.dir = (J.dir + 1) % 4; decirItem(J.U, 'd_right'); }
+  else if(acc === 'gs'){
+    const r = Math.floor(J.pos / 4) + DIRS[J.dir][0], c = J.pos % 4 + DIRS[J.dir][1];
+    if(r < 0 || r > 3 || c < 0 || c > 3){ J.msg = '¡Ahí no hay calle! Gira 🙃'; decirUI('oops'); return pintarGuia(); }
+    J.pos = r * 4 + c; J.pasos++; decirItem(J.U, 'd_straight');
+    if(J.pos === J.meta){
+      J.hechas++; premioJuego(1); setTimeout(() => decirUI('great'), 700);
+      if(J.hechas < J.total){ nuevaMetaGuia(); setTimeout(() => { pintarGuia(); decirMetaGuia(); }, 1600); }
+      J.msg = '¡Llegaste!'; return pintarGuia();
+    }
+    if(J.mapa[J.pos]) J.msg = 'This is ' + J.U.dic[J.mapa[J.pos]].en + '…';
+  } else return;
+  pintarGuia();
+}
+
 /* ============================================================
    MEDALLAS (transversales, con progreso visible)
    ============================================================ */
@@ -1551,6 +1627,7 @@ const MEDALLAS = [
   { id:'game_lover', en:'Game Lover', es:'Juega 15 partidas', meta:15, v:(st) => st.partidas || 0 }
 ];
 function revisarMedallas(){
+  if(state.screen === 'les' || $('.velo')) return;   // nunca encima de una lección u otro aviso; se revisa al volver al mapa
   const e = E(), nuevas = [];
   MEDALLAS.forEach(m => { if(!e.med[m.id] && m.v(e.st, e) >= m.meta){ e.med[m.id] = new Date().toISOString(); nuevas.push(m); } });
   if(!nuevas.length) return;

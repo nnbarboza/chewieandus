@@ -178,8 +178,8 @@ body.cargando::before{content:'';position:fixed;top:0;left:0;height:3px;width:40
 .tab{flex:none;font-family:var(--tit);font-weight:700;font-size:15px;padding:6px 12px;border-radius:99px;background:var(--card);border:2px solid var(--linea)}
 .tab.on{background:var(--pri);color:#fff;border-color:var(--pri-d)}
 .juego-card{display:flex;align-items:center;gap:14px;width:100%;text-align:left;padding:14px;margin-bottom:12px}
-.juego-card .jg-ico{font-size:40px;width:64px;height:64px;border-radius:16px;background:#F4EDF8;display:grid;place-items:center;flex:none}
-.juego-card .jg-ico img{width:64px;height:64px;object-fit:contain}
+.juego-card .jg-ico{width:68px;height:68px;flex:none;display:grid;place-items:center}
+.juego-card .jg-ico img{width:68px;height:68px;object-fit:contain}
 .juego-card b{font-family:var(--tit);font-size:21px;display:block}
 .juego-card .muted{font-size:13px}
 .juego-card.pronto{opacity:.55;box-shadow:none}
@@ -244,10 +244,10 @@ body.cargando::before{content:'';position:fixed;top:0;left:0;height:3px;width:40
 .fila{display:block;width:100%;text-align:left;padding:8px 12px;margin-bottom:8px}
 .fila.yo{border-color:var(--pri);background:#F4EDF8}
 .fila .cab{display:flex;align-items:center;gap:10px}
-.fila .pos{font-family:var(--tit);font-weight:800;font-size:18px;width:24px;text-align:center;color:var(--muted)}
+.fila .pos{font-family:var(--tit);font-weight:800;font-size:18px;width:28px;display:grid;place-items:center;text-align:center;color:var(--muted)}
 .fila .av{position:relative;width:48px;height:48px;flex:none}
 .fila .av img.a{width:48px;height:48px;border-radius:50%;object-fit:cover;background:var(--acc)}
-.fila .av img.podio{position:absolute;right:-6px;bottom:-4px;width:24px}
+.fila .pos img{width:30px;height:auto;display:block;margin:0 -3px}
 .fila .n{flex:1;font-family:var(--tit);font-weight:700;font-size:18px}
 .fila .v{font-family:var(--tit);font-weight:800;font-size:19px;display:flex;align-items:center;gap:4px}
 .fila .det{display:none;margin-top:8px;padding-top:8px;border-top:2px dashed var(--linea);font-size:14px}
@@ -398,7 +398,7 @@ body.cargando::before{content:'';position:fixed;top:0;left:0;height:3px;width:40
    Chewie&Us — app de inglés para Gina y sus compis
    Al subir versión: APP_VERSION aquí y CACHE en sw.js a la vez.
    ============================================================ */
-const APP_VERSION = '0.5.2';
+const APP_VERSION = '0.5.3';
 /* URL /exec del Apps Script (Implementar › Aplicación web). Vacía = solo funciona en el móvil. */
 const BACKEND_URL = 'https://script.google.com/macros/s/AKfycbxEFRbAeptFOth3ENSU6jZAkj0JgFLdZqyvgflRMfXxIwet06aYr7TB_eAm4kT1riYf/exec';
 
@@ -1270,7 +1270,7 @@ function renderJuegos(){
     <button class="card juego-card" data-juego="cruci"><span class="jg-ico"><img src="img/ui/juego_cruci.webp" alt=""></span><div><b>Crossword</b><span class="muted">Crucigrama · deletrea con fichas</span></div></button>
     <button class="card juego-card" data-juego="manda"><span class="jg-ico"><img src="img/ui/juego_manda.webp" alt=""></span><div><b>Chewie says</b><span class="muted">Escucha a Chewie y toca lo que pide</span></div></button>
     <button class="card juego-card" data-juego="gusano"><span class="jg-ico"><img src="img/ui/juego_gusano.webp" alt=""></span><div><b>Save the gusanito</b><span class="muted">Adivina la palabra antes de que Chewie se coma el gusanito</span></div></button>
-    <button class="card juego-card" data-juego="guia"><span class="jg-ico">🧭</span><div><b>Guide Chewie</b><span class="muted">Llévalo a la tienda: left, right, straight on · unidad 2</span></div></button>
+    <button class="card juego-card" data-juego="guia"><span class="jg-ico"><img src="img/ui/juego_guia.webp" alt=""></span><div><b>Guide Chewie</b><span class="muted">Llévalo a la tienda: left, right, straight on · unidad 2</span></div></button>
     <div class="card juego-card pronto"><span class="jg-ico"><img src="img/ui/juego_quien.webp" alt=""></span><div><b>Guess who?</b><span class="muted">¿Quién es quién? · llega con la historia 3</span></div></div>`;
   $('#s-juegos').innerHTML = h;
 }
@@ -1279,7 +1279,7 @@ $('#s-juegos').addEventListener('click', e => {
   const pi = e.target.closest('[data-pista]'); if(pi){ const U = state.unidades[pi.dataset.u]; decirItem(U, pi.dataset.pista); if(state.juego && state.juego.tipo === 'cruci') elegirPalabraCruci(pi.dataset.pista); return; }
   const a = e.target.closest('[data-jg]'); if(!a) return;
   if(a.dataset.jg === 'volver'){ cerrarFull(); state.juego = null; return renderJuegos(); }
-  if(a.dataset.jg === 'otra') return ({ sopa:nuevaSopa, cruci:nuevoCruci, manda:nuevoManda, gusano:nuevoGusano }[state.juego.tipo])();
+  if(a.dataset.jg === 'otra') return ({ sopa:nuevaSopa, cruci:nuevoCruci, manda:nuevoManda, gusano:nuevoGusano, guia:nuevaGuia }[state.juego.tipo])();
   if(state.juego && state.juego.tipo === 'gusano') return clicGusano(a);
   if(state.juego && state.juego.tipo === 'sopa') return clicSopa(a);
   if(state.juego && state.juego.tipo === 'cruci') return clicCruci(a);
@@ -1672,11 +1672,11 @@ function renderCompis(){
   let h = cabecera() + chewie('friends', 'riendo', true) + `<div class="tabs">${RANKINGS.map(r => `<button class="tab ${r.id === R.id ? 'on' : ''}" data-tab="${r.id}">${esc(r.en)}</button>`).join('')}</div>`;
   gente.forEach((g, i) => {
     if(g.val !== prev){ pos = i + 1; prev = g.val; }
-    const podio = g.val > 0 && pos <= 3 ? `<img class="podio" src="img/ui/${['oro', 'plata', 'bronce'][pos - 1]}.webp" alt="">` : '';
+    const podio = g.val > 0 && pos <= 3 ? `<img src="img/ui/${['oro', 'plata', 'bronce'][pos - 1]}.webp" alt="${pos}">` : pos;
     const meds = MEDALLAS.filter(m => (g.e.med || {})[m.id]);
     const tes = (g.e.casa || []).filter(id => (objDe(id) || {}).tesoro).length;
     h += `<button class="card fila ${g.u.username === state.user ? 'yo' : ''} ${state.filaAbierta === g.u.username ? 'abierta' : ''}" data-fila="${esc(g.u.username)}">
-      <div class="cab"><span class="pos">${pos}</span><span class="av"><img class="a" src="${esc(avatarDe(g.u))}" alt="" ${g.u.color ? `style="background:${esc(g.u.color)}"` : ''}>${podio}</span>
+      <div class="cab"><span class="pos">${podio}</span><span class="av"><img class="a" src="${esc(avatarDe(g.u))}" alt="" ${g.u.color ? `style="background:${esc(g.u.color)}"` : ''}></span>
       <span class="n">${esc(g.u.nombre || g.u.username)}</span><span class="v">${R.ico()} ${g.val}</span></div>
       <div class="det">${PIPA} ${(g.e.st || {}).ganadas || 0} pipas · ${(g.e.st || {}).lecciones || 0} lecciones · ${RANKINGS[2].v(g.e)} estrellas · ${(g.e.casa || []).length} cosas en la jaula · ${tes} tesoros
         <div class="meds">${meds.length ? meds.map(m => `<img src="img/medallas/${m.id}.webp" alt="${esc(m.en)}" title="${esc(m.en)}">`).join('') : '<span class="muted">Aún sin medallas</span>'}</div></div></button>`;

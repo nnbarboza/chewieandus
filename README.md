@@ -27,4 +27,4 @@ PWA para practicar inglés (Kids&Us · Pam&Paul) con Chewie de guía. Hecha por 
 4. Cambios en handlers → Gestionar implementaciones › ✏️ › Versión nueva.
 
 ## Voces
-Propiedad del script: `TTS_KEY` (la de AventurApp). `probarVoces()` → muestras en Drive. `generarAudios()` → Drive › Chewie&Us voces › audio (repetir hasta «Todo listo»). Descargar la carpeta y subirla a `audio/`.
+Propiedad del script: `TTS_KEY` (la de AventurApp). `probarVoces()` → muestras en Drive. `generarAudios()` → solo los que faltan (`audio/faltan.json`) → Drive › Chewie&Us voces › Nuevos AAAA-MM-DD. Descargar esa carpeta y dejarla en CHEWIEANDUS.

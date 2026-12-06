@@ -11,4 +11,6 @@ for f in sorted(glob.glob('content/*/u*.json')):
         out.append(dict(file='%s/%s.mp3' % (U['id'], k), text=v['en'], voz=v.get('voz', 'nativa')))
 os.makedirs('audio', exist_ok=True)
 json.dump(out, open('audio/textos.json', 'w'), ensure_ascii=False, indent=0)
-print(len(out), 'audios')
+faltan = [a for a in out if not os.path.exists('audio/' + a['file'])]
+json.dump(faltan, open('audio/faltan.json', 'w'), ensure_ascii=False, indent=0)  # generarAudios() solo hace estos
+print(len(out), 'audios ·', len(faltan), 'faltan')

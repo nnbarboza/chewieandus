@@ -211,13 +211,12 @@ body.cargando::before{content:'';position:fixed;top:0;left:0;height:3px;width:40
 .manda-grid .op .tx{font-size:30px}
 @media (orientation:landscape){ .manda-grid{grid-template-columns:repeat(5,1fr)} .manda-grid .op{aspect-ratio:4/3} }
 .gus-zona{display:flex;align-items:center;justify-content:center;gap:6px;margin:6px 0 10px;min-height:96px}
-.gus-chewie{width:92px}
+.gus-chewie{width:110px}
 .gusano{display:flex;align-items:center}
-.seg{width:34px;height:34px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#FCD98C,#E7A66B 70%,#C98447);margin-left:-9px;box-shadow:0 2px 0 rgba(62,51,80,.15);transition:transform .3s,opacity .3s}
-.seg.cabeza{width:44px;height:44px;position:relative}
-.seg.cabeza i::before,.seg.cabeza i::after{content:'';position:absolute;top:13px;width:6px;height:7px;border-radius:50%;background:var(--ink)}
-.seg.cabeza i::before{left:12px}.seg.cabeza i::after{left:24px}
-.seg.comido{transform:scale(0);opacity:0}
+.seg{height:36px;width:auto;margin-left:-12px;transition:transform .35s,opacity .35s}
+.seg.gus_cabeza{height:48px}
+.seg.gus_cola{height:30px;margin-left:0}
+.seg.comido{transform:scale(0) rotate(40deg);opacity:0}
 .gus-pista{display:flex;align-items:center;gap:12px;margin-bottom:14px}
 .gus-pista .pista{width:96px;flex:none}
 .gus-palabra{display:flex;flex-wrap:wrap;gap:6px}
@@ -383,7 +382,7 @@ body.cargando::before{content:'';position:fixed;top:0;left:0;height:3px;width:40
    Chewie&Us — app de inglés para Gina y sus compis
    Al subir versión: APP_VERSION aquí y CACHE en sw.js a la vez.
    ============================================================ */
-const APP_VERSION = '0.4.1';
+const APP_VERSION = '0.4.2';
 /* URL /exec del Apps Script (Implementar › Aplicación web). Vacía = solo funciona en el móvil. */
 const BACKEND_URL = 'https://script.google.com/macros/s/AKfycbxEFRbAeptFOth3ENSU6jZAkj0JgFLdZqyvgflRMfXxIwet06aYr7TB_eAm4kT1riYf/exec';
 
@@ -1252,8 +1251,8 @@ function renderJuegos(){
   if(pal.length < 6){ $('#s-juegos').innerHTML = h + `<p class="muted" style="text-align:center">Haz alguna lección más para desbloquear los juegos 🐹</p>`; return; }
   h += `<button class="card juego-card" data-juego="sopa"><span class="jg-ico"><img src="img/ui/juego_sopa.webp" alt=""></span><div><b>Word search</b><span class="muted">Sopa de letras · encuentra las palabras</span></div></button>
     <button class="card juego-card" data-juego="cruci"><span class="jg-ico"><img src="img/ui/juego_cruci.webp" alt=""></span><div><b>Crossword</b><span class="muted">Crucigrama · deletrea con fichas</span></div></button>
-    <button class="card juego-card" data-juego="manda"><span class="jg-ico">🗣️</span><div><b>Chewie says</b><span class="muted">Escucha a Chewie y toca lo que pide</span></div></button>
-    <button class="card juego-card" data-juego="gusano"><span class="jg-ico">🐛</span><div><b>Save the gusanito</b><span class="muted">Adivina la palabra antes de que Chewie se coma el gusanito</span></div></button>
+    <button class="card juego-card" data-juego="manda"><span class="jg-ico"><img src="img/ui/juego_manda.webp" alt=""></span><div><b>Chewie says</b><span class="muted">Escucha a Chewie y toca lo que pide</span></div></button>
+    <button class="card juego-card" data-juego="gusano"><span class="jg-ico"><img src="img/ui/juego_gusano.webp" alt=""></span><div><b>Save the gusanito</b><span class="muted">Adivina la palabra antes de que Chewie se coma el gusanito</span></div></button>
     <div class="card juego-card pronto"><span class="jg-ico"><img src="img/ui/juego_quien.webp" alt=""></span><div><b>Guess who?</b><span class="muted">¿Quién es quién? · llega con la historia 3</span></div></div>`;
   $('#s-juegos').innerHTML = h;
 }
@@ -1490,17 +1489,16 @@ function nuevoGusano(){
   state.juego = { tipo:'gusano', p:pal[0], dichas:new Set(), vidas:VIDAS };
   pintarGusano(); setTimeout(() => decirItem(pal[0].U, pal[0].id), 300);
 }
-function gusanitoHTML(v, comido){
-  /* cabeza + cuerpo; cada vida es un trozo. Provisional en CSS hasta tener los dibujos. */
-  let h = '<div class="gusano">';
-  for(let i = VIDAS - 1; i >= 1; i--) h += `<span class="seg ${i >= v ? 'comido' : ''}"></span>`;
-  return h + `<span class="seg cabeza ${v <= 0 ? 'comido' : ''}"><i></i></span></div>`;
+function gusanitoHTML(v){
+  /* cola + 4 trozos + cabeza = 6 vidas. Chewie se come primero la cola y la cabeza al final. */
+  const piezas = ['gus_cola', 'gus_trozo', 'gus_trozo', 'gus_trozo', 'gus_trozo', 'gus_cabeza'];
+  return '<div class="gusano">' + piezas.map((src, i) => `<img class="seg ${src} ${i < VIDAS - v ? 'comido' : ''}" src="img/juegos/${src}.webp" alt="">`).join('') + '</div>';
 }
 function pintarGusano(){
   const J = state.juego, p = J.p, gana = [...p.w].every(ch => J.dichas.has(ch)), pierde = J.vidas <= 0;
   const fig = p.txt ? `<span class="tx">${esc(p.U.dic[p.id].img)}</span>` : ico(p.img, 'im');
   let h = cabJuego('Save the gusanito', 'Mira el dibujo, escucha y adivina la palabra') + `<div class="gus-zona">
-    <img class="gus-chewie" src="${chewSrc(gana ? 'riendo' : pierde ? 'pipas' : J.mordisco ? 'pipas' : 'pensativo')}" alt="">
+    <img class="gus-chewie" src="${gana ? 'img/juegos/chewie_abrazo.webp' : pierde ? 'img/juegos/chewie_lleno.webp' : J.mordisco ? 'img/juegos/chewie_nom.webp' : chewSrc('pensativo')}" alt="">
     ${gusanitoHTML(J.vidas)}</div>
     <div class="gus-pista"><button class="card pista" data-pista="${p.id}" data-u="${p.U.id}">${fig}</button>
       <div class="gus-palabra">${[...p.w].map(ch => `<span>${J.dichas.has(ch) || pierde ? ch : ''}</span>`).join('')}</div></div>`;

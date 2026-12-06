@@ -201,11 +201,14 @@ function probarVoces() {
   Logger.log('✅ ' + n + ' muestras: ' + f.getUrl());
 }
 
-/** 2) Genera todos los MP3 que la app espera (lista: audio/textos.json en GitHub Pages).
-    Drive › Chewie&Us voces › audio › u01/, ui/, casa/… Salta los que ya existen; si se corta por tiempo, ejecútalo otra vez. */
+/** 2) Genera SOLO los MP3 que faltan en el repo (lista: audio/faltan.json en GitHub Pages).
+    Los deja en Drive › Chewie&Us voces › Nuevos AAAA-MM-DD › audio › u01/, ui/, casa/…
+    Descargá esa carpeta «Nuevos…» y dejala en CHEWIEANDUS del Escritorio. Si se corta por tiempo, ejecútalo otra vez (sigue en la misma carpeta). */
 function generarAudios() {
-  const t0 = Date.now(), raiz = _carpeta('audio', _carpeta('Chewie&Us voces'));
-  const lista = JSON.parse(UrlFetchApp.fetch(PAGES_URL + 'audio/textos.json?t=' + Date.now()).getContentText());
+  const t0 = Date.now(), hoy = Utilities.formatDate(new Date(), 'Europe/Madrid', 'yyyy-MM-dd');
+  const lote = _carpeta('Nuevos ' + hoy, _carpeta('Chewie&Us voces')), raiz = _carpeta('audio', lote);
+  const lista = JSON.parse(UrlFetchApp.fetch(PAGES_URL + 'audio/faltan.json?t=' + Date.now()).getContentText());
+  if (!lista.length) { Logger.log('✅ No falta ningún audio.'); return; }
   const dirs = {}, hay = {};
   const dir = sub => {
     if (!dirs[sub]) { dirs[sub] = _carpeta(sub, raiz); hay[sub] = {}; const it = dirs[sub].getFiles(); while (it.hasNext()) hay[sub][it.next().getName()] = true; }
@@ -219,5 +222,5 @@ function generarAudios() {
     try { d.createFile(Utilities.newBlob(_tts(a.text, VOZ[a.voz] || VOZ.nativa), 'audio/mpeg', file)); hay[sub][file] = true; n++; }
     catch (e) { Logger.log('✗ ' + a.file + ': ' + e.message); faltan++; }
   }
-  Logger.log((faltan ? '⏳ Faltan ' + faltan + ', ejecútalo otra vez. ' : '✅ Todo listo. ') + 'Hechos ahora: ' + n + '. Carpeta: ' + raiz.getUrl());
+  Logger.log((faltan ? '⏳ Faltan ' + faltan + ', ejecútalo otra vez. ' : '✅ Listo: descargá la carpeta «Nuevos ' + hoy + '». ') + 'Hechos ahora: ' + n + '. ' + lote.getUrl());
 }

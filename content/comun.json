@@ -472,6 +472,21 @@
    "fondo": null
   },
   {
+   "id": "gusanitos",
+   "en": "a bowl of gusanitos",
+   "es": "un cuenco de gusanitos",
+   "img": "img/casa/gusanitos.webp",
+   "precio": 50,
+   "tipo": "obj",
+   "ancho": 10,
+   "x": 66,
+   "y": 90,
+   "cat": "food",
+   "cuelga": null,
+   "tesoro": null,
+   "fondo": null
+  },
+  {
    "id": "ball",
    "en": "a ball",
    "es": "una pelota",

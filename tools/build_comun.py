@@ -60,6 +60,7 @@ CASA = [
  ('banana','a banana','un plátano','🍌',5,'obj',6,80,92,'food',0),
  ('oats','some oats','unos copos de avena','🥣',6,'obj',8,90,92,'food',0),
  ('sunflower_head','a big sunflower','un girasol grande','🌻',10,'obj',10,12,90,'food',0),
+ ('gusanitos','a bowl of gusanitos','un cuenco de gusanitos','🐛',12,'obj',10,66,90,'food',0),
  # Toys
  ('ball','a ball','una pelota','⚽',10,'obj',7,40,88,'toys',0),
  ('book','a book','un libro','📖',12,'obj',8,62,88,'toys',0),

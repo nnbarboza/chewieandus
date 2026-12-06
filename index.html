@@ -72,6 +72,11 @@ body.cargando::before{content:'';position:fixed;top:0;left:0;height:3px;width:40
 .es-btn{font-size:13px;color:var(--muted);text-decoration:underline;margin-top:6px;display:inline-block}
 
 /* mapa */
+.chew img.chew-nivel{width:118px}
+.nivel{padding:10px 14px;margin:0 0 10px}
+.nivel b{font-family:var(--tit);font-size:18px}
+.nivel .barra{height:12px;margin:6px 0 4px}
+.nivel small{font-size:12.5px;color:var(--muted)}
 .semana{display:flex;align-items:center;gap:10px;padding:10px 14px;margin:6px 0 12px}
 .semana .pts{display:flex;gap:5px}
 .semana .pts i{width:14px;height:14px;border-radius:50%;background:#EDE5F2;border:2px solid var(--linea)}
@@ -353,7 +358,7 @@ body.cargando::before{content:'';position:fixed;top:0;left:0;height:3px;width:40
    Chewie&Us — app de inglés para Gina y sus compis
    Al subir versión: APP_VERSION aquí y CACHE en sw.js a la vez.
    ============================================================ */
-const APP_VERSION = '0.3.0';
+const APP_VERSION = '0.3.1';
 /* URL /exec del Apps Script (Implementar › Aplicación web). Vacía = solo funciona en el móvil. */
 const BACKEND_URL = 'https://script.google.com/macros/s/AKfycbxEFRbAeptFOth3ENSU6jZAkj0JgFLdZqyvgflRMfXxIwet06aYr7TB_eAm4kT1riYf/exec';
 
@@ -388,6 +393,24 @@ function E(u){
 const todosUsuarios = () => state.usuarios.concat(state.invitados);
 const yo = () => todosUsuarios().find(u => u.username === state.user) || { username:state.user, nombre:state.user };
 const cursoDe = () => norm(yo().curso) || 'pampaul';
+/* Nivel de Chewie: sube con las pipas ganadas en total (esfuerzo). Solo cambia el Chewie del inicio. */
+const NIVELES = [
+  { xp:0, en:'Baby Hamster' }, { xp:40, en:'Little Learner' }, { xp:100, en:'Explorer' }, { xp:180, en:'Adventurer' },
+  { xp:300, en:'Space Hamster' }, { xp:450, en:'Super Hamster' }, { xp:650, en:'Brave Knight' }, { xp:900, en:'Hamster King' },
+  { xp:1250, en:'Hamster Legend' }
+];
+const nivelDe = e => { const xp = (e.st || {}).ganadas || 0; let n = 0; NIVELES.forEach((l, i) => { if(xp >= l.xp) n = i; }); return n; };
+const imgNivel = n => `img/chewie/nivel_${n + 1}.webp`;
+function revisarNivel(){
+  const e = E(), n = nivelDe(e);
+  if(e.st.nivel === undefined){ e.st.nivel = n; return; }
+  if(n <= e.st.nivel) return;
+  e.st.nivel = n; guardarEstado(true);
+  hoja(`<p class="muted" style="margin:0">Level up!</p><img class="grande" src="${imgNivel(n)}" onerror="this.src='img/chewie/animando.webp'" alt="">
+    <h2>Level ${n + 1}: ${esc(NIVELES[n].en)}</h2><p class="muted" style="margin:4px 0 16px">¡Chewie ha subido de nivel!</p>
+    <button class="btn prim full" data-hoja="ok">Yay!</button>`, a => a === 'ok');
+  decirUI('super');
+}
 function guardarEstado(subir){
   const e = E(); e.ts = new Date().toISOString(); guardar(LS.est, state.est);
   if(subir && !yo().invitado) encolar('saveEstado', { username:state.user, ts:e.ts, json:JSON.stringify(e) });
@@ -668,7 +691,9 @@ function renderMapa(){
   if(!state.idx) return;
   const e = E(), n = leccionesSemana(), cofreListo = n >= META_SEMANA && !e.cofres[semanaClave()];
   const rep = pendientesRepaso();
-  let h = cabecera() + chewie('hi', 'alegre');
+  const nv = nivelDe(e), sig = NIVELES[nv + 1], xp = e.st.ganadas || 0;
+  let h = cabecera() + chewie('hi', 'alegre').replace(`src="${chewSrc('alegre')}"`, `src="${imgNivel(nv)}" onerror="this.onerror=null;this.src='${chewSrc('alegre')}'" class="chew-nivel"`);
+  h += `<div class="card nivel"><b>Level ${nv + 1} · ${esc(NIVELES[nv].en)}</b>${sig ? `<div class="barra"><i style="width:${Math.round(100 * (xp - NIVELES[nv].xp) / (sig.xp - NIVELES[nv].xp))}%"></i></div><small>${sig.xp - xp} pipas para el nivel ${nv + 2}</small>` : '<small>¡Nivel máximo! 👑</small>'}</div>`;
   h += `<button class="card semana" data-acc="cofre" style="width:100%;text-align:left"><div class="pts">${Array.from({ length:META_SEMANA }, (_, i) => `<i class="${i < n ? 'on' : ''}"></i>`).join('')}</div>
     <div class="t"><b>${e.cofres[semanaClave()] ? 'Chest opened!' : cofreListo ? 'Open your chest!' : 'Weekly chest'}</b>${e.cofres[semanaClave()] ? 'Vuelve la semana que viene' : `${Math.min(n, META_SEMANA)}/${META_SEMANA} lecciones esta semana · ¡trae un tesoro!`}</div>
     <div class="cofre ${cofreListo ? 'listo' : ''}"><img src="img/ui/${e.cofres[semanaClave()] ? 'cofre_abierto' : 'cofre'}.webp" alt=""></div></button>`;
@@ -704,23 +729,24 @@ function abrirCofre(){
   if(e.cofres[k]) return toast('Ya abriste el cofre de esta semana 🎁');
   if(leccionesSemana() < META_SEMANA) return toast(`Haz ${META_SEMANA - leccionesSemana()} lección(es) más esta semana para abrirlo`);
   e.cofres[k] = true; e.st.cofres = (e.st.cofres || 0) + 1;
+  /* Alterna: cofres impares → tesoro (si queda alguno); pares → pipas */
   const faltan = state.comun.casa.filter(c => c.tesoro && e.casa.indexOf(c.id) < 0);
-  const t = faltan.length ? barajar(faltan)[0] : null;
-  if(t){ e.casa.push(t.id); if(t.tipo === 'ropa') e.puesto = [t.id]; } else e.pipas += 30;
+  const t = (e.st.cofres % 2 === 1 && faltan.length) ? barajar(faltan)[0] : null;
+  if(t){ e.casa.push(t.id); if(t.tipo === 'ropa') e.puesto = [t.id]; } else { e.pipas += 40; e.st.ganadas = (e.st.ganadas || 0) + 40; }
   guardarEstado(true); renderMapa();
   hoja(`<img src="img/ui/cofre_abierto.webp" alt="" style="width:110px">
     <h2 style="margin:4px 0">${t ? 'A treasure!' : 'Seeds!'}</h2>
     ${t ? `<img class="grande" src="${esc(esImg(`img/casa/chewie_${t.id}.webp`) ? `img/casa/chewie_${t.id}.webp` : t.img)}" alt="">
       <button class="btn amar" data-hoja="oir" style="margin:4px 0 6px">${ic('altavoz')} ${esc(t.en)}</button>
       <p class="muted" style="margin:0 0 14px">${esc(t.es)} · solo se consigue en el cofre</p>`
-      : `<p class="premio">+30 ${PIPA}</p><p class="muted">¡Ya tienes todos los tesoros!</p>`}
+      : `<p class="premio">+40 ${PIPA}</p><p class="muted">${faltan.length ? 'La semana que viene, ¡un tesoro!' : '¡Ya tienes todos los tesoros!'}</p>`}
     <button class="btn prim full" data-hoja="${t ? 'jaula' : 'ok'}">${t ? 'Put it in my cage' : 'Great!'}</button>`, a => {
       if(a === 'oir') hablar('casa/' + t.id, t.en, 'nativa');
       if(a === 'jaula'){ state.selObj = t.tipo === 'ropa' ? 'chewie' : t.id; goScreen('casa'); return true; }
       if(a === 'ok') return true;
     });
   setTimeout(() => decirUI(t ? 'treasure' : 'chest'), 300);
-  revisarMedallas();
+  revisarMedallas(); setTimeout(revisarNivel, 400);
 }
 /* Hoja inferior genérica: cb(acción) devuelve true para cerrar */
 function hoja(html, cb){
@@ -1056,7 +1082,7 @@ function terminar(){
     <button class="btn prim full" data-acc="mapa">Continue</button>
     <button class="btn full" data-acc="casa" style="margin-top:10px">${ic('casa')} Spend seeds in Chewie's cage</button></div>`;
   goScreen('fin'); decirUI('finish');
-  setTimeout(revisarMedallas, 1600);
+  setTimeout(revisarMedallas, 1600); setTimeout(revisarNivel, 1700);
 }
 $('#s-fin').addEventListener('click', e => { const a = e.target.closest('[data-acc]'); if(a && a.dataset.acc !== 'perfil') goScreen(a.dataset.acc); });
 
@@ -1185,7 +1211,7 @@ function pipasJuegoHoy(){ const st = E().st; if(st.jd !== hoyLocal()){ st.jd = h
 function premioJuego(n){
   const e = E(), st = e.st, dar = Math.max(0, Math.min(n, TOPE_JUEGOS - pipasJuegoHoy()));
   if(!dar){ if(!state.avisoTope){ state.avisoTope = true; toast('Ya ganaste las ' + TOPE_JUEGOS + ' pipas de juegos de hoy. ¡Puedes seguir jugando por diversión!'); } return 0; }
-  st.jp += dar; e.pipas += dar; st.ganadas = (st.ganadas || 0) + dar; guardarEstado(true);
+  st.jp += dar; e.pipas += dar; st.ganadas = (st.ganadas || 0) + dar; guardarEstado(true); setTimeout(revisarNivel, 1200);
   const n_ = $('#nPipas'); if(n_) n_.textContent = e.pipas;
   return dar;
 }
@@ -1256,7 +1282,8 @@ function clicSopa(a){
   }
   const p = J.pal.find(p => !J.hechas.has(p.w) && (p.w === letras || p.w === [...letras].reverse().join('')));
   if(p){
-    J.hechas.add(p.w); decirItem(p.U, p.id); premioJuego(1);
+    J.hechas.add(p.w); decirItem(p.U, p.id); premioJuego(1); E().st.sopaPal = (E().st.sopaPal || 0) + 1;
+    if(J.hechas.size === J.pal.length){ E().st.partidas = (E().st.partidas || 0) + 1; setTimeout(revisarMedallas, 1500); }
     if(J.hechas.size === J.pal.length){ setTimeout(() => decirUI('allfound'), 1200); premioJuego(2); }
   } else if(letras.length > 1) toast('Esa no es… ¡prueba otra vez!');
   pintarSopa();
@@ -1344,8 +1371,8 @@ function clicCruci(a){
     J.letras[k] = b.ch; b.usada = true;
     if(ks.every(k => J.letras[k])){
       if(ks.map(k => J.letras[k]).join('') === p.w){
-        J.bien.add(p.id); decirItem(p.U, p.id); premioJuego(1);
-        if(J.bien.size === J.pal.length){ premioJuego(2); setTimeout(() => decirUI('allfound'), 1200); return pintarCruci(); }
+        J.bien.add(p.id); decirItem(p.U, p.id); premioJuego(1); E().st.deletreadas = (E().st.deletreadas || 0) + 1;
+        if(J.bien.size === J.pal.length){ premioJuego(2); E().st.crucis = (E().st.crucis || 0) + 1; E().st.partidas = (E().st.partidas || 0) + 1; setTimeout(revisarMedallas, 1500); setTimeout(() => decirUI('allfound'), 1200); return pintarCruci(); }
         const sig = J.pal.find(x => !J.bien.has(x.id)); return elegirPalabraCruci(sig.id, true);
       }
       toast('Casi… ¡revisa las letras!'); decirUI('oops');
@@ -1377,7 +1404,11 @@ const MEDALLAS = [
   { id:'champion', en:'Unit Champion', es:'Termina una unidad entera', meta:1, v:(st, e) => unidadesCompletas(e) },
   { id:'sharp_ears', en:'Sharp Ears', es:'10 «Listen and find» seguidos', meta:10, v:(st) => st.escMax || 0 },
   { id:'speedy', en:'Speedy', es:'Una lección en menos de 3 min', meta:1, v:(st) => st.rapidas || 0 },
-  { id:'best_friends', en:'Best Friends', es:'Juega 10 días distintos', meta:10, v:(st) => (st.dias || []).length }
+  { id:'best_friends', en:'Best Friends', es:'Juega 10 días distintos', meta:10, v:(st) => (st.dias || []).length },
+  { id:'word_detective', en:'Word Detective', es:'Encuentra 30 palabras en sopas', meta:30, v:(st) => st.sopaPal || 0 },
+  { id:'crossword_champ', en:'Crossword Champ', es:'Completa 5 crucigramas', meta:5, v:(st) => st.crucis || 0 },
+  { id:'spelling_bee', en:'Spelling Bee', es:'Deletrea 50 palabras', meta:50, v:(st) => st.deletreadas || 0 },
+  { id:'game_lover', en:'Game Lover', es:'Juega 15 partidas', meta:15, v:(st) => st.partidas || 0 }
 ];
 function revisarMedallas(){
   const e = E(), nuevas = [];
@@ -1398,7 +1429,7 @@ function renderMedallas(){
   let h = cabecera() + `<div class="seccion" style="margin-top:4px"><h2>My medals</h2><span class="pipas">${n} / ${MEDALLAS.length}</span></div><div class="medallas">`;
   MEDALLAS.forEach(m => {
     const v = Math.min(m.meta, m.v(e.st, e)), ok = !!e.med[m.id];
-    h += `<div class="card med ${ok ? '' : 'no'}"><img src="img/medallas/${m.id}.webp" alt=""><b>${esc(m.en)}</b><small>${esc(m.es)}</small>
+    h += `<div class="card med ${ok ? '' : 'no'}"><img src="img/medallas/${m.id}.webp" onerror="this.onerror=null;this.src='img/ui/oro.webp'" alt=""><b>${esc(m.en)}</b><small>${esc(m.es)}</small>
       ${ok ? '' : m.meta > 1 ? `<div class="prog"><i style="width:${Math.round(100 * v / m.meta)}%"></i></div><small>${v}/${m.meta}</small>` : ''}</div>`;
   });
   $('#s-medallas').innerHTML = h + `</div>`;

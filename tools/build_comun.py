@@ -33,6 +33,7 @@ UI = {
  'found':  ("You found it!", '¡La encontraste!'),
  'allfound': ("Wow! You found them all!", '¡Hala! ¡Las encontraste todas!'),
 }
+for _c in 'abcdefghijklmnopqrstuvwxyz': UI['l_' + _c] = (_c.upper(), _c.upper())   # letras deletreadas (gusanito)
 # id, en, es, emoji, precio (0 = tesoro), tipo (obj|ropa), ancho (% jaula), x, y (pie, %), categoría, cuelga (de los barrotes)
 CASA = [
  # Home

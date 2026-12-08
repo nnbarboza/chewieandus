@@ -398,7 +398,7 @@ body.cargando::before{content:'';position:fixed;top:0;left:0;height:3px;width:40
    Chewie&Us — app de inglés para Gina y sus compis
    Al subir versión: APP_VERSION aquí y CACHE en sw.js a la vez.
    ============================================================ */
-const APP_VERSION = '0.5.4';
+const APP_VERSION = '0.5.5';
 /* URL /exec del Apps Script (Implementar › Aplicación web). Vacía = solo funciona en el móvil. */
 const BACKEND_URL = 'https://script.google.com/macros/s/AKfycbxEFRbAeptFOth3ENSU6jZAkj0JgFLdZqyvgflRMfXxIwet06aYr7TB_eAm4kT1riYf/exec';
 
@@ -1204,7 +1204,7 @@ $('#s-casa').addEventListener('click', e => {
     const p = posDe(id), zs = Object.values(E_.jaula).map(q => q.z || 0);
     if(bb.dataset.b === 'oir') return hablarObj(id);
     if(bb.dataset.b === 'front'){ p.z = Math.max(...zs) + 1; decirUI('front'); }
-    if(bb.dataset.b === 'back'){ p.z = Math.min(...zs) - 1; decirUI('back'); }
+    if(bb.dataset.b === 'back'){ Object.keys(E_.jaula).filter(k => E_.jaula[k] !== p).sort((a, b) => (E_.jaula[a].z || 0) - (E_.jaula[b].z || 0)).forEach((k, n) => { E_.jaula[k].z = n + 2; }); p.z = 1; decirUI('back'); }
     if(bb.dataset.b === 'away'){ E_.guardado.push(id); state.selObj = null; decirUI('away'); }
     guardarEstado(true); renderCasa(); return;
   }
@@ -1462,13 +1462,21 @@ function pintarManda(hablarYa){
   const J = state.juego, m = J.ronda[J.i];
   if(!m) return finManda();
   const okId = barajar(m.ok.filter(id => m.U.dic[id]))[0], d = m.U.dic[okId];
-  const mismoTipo = h => d.txt ? (h.d.txt && h.id.slice(0, 2) === okId.slice(0, 2)) : !h.d.txt;
+  const grupo = id => id.replace(/\d+$/, '').split('_')[0];
+  const mismoTipo = h => d.txt ? (h.d.txt && grupo(h.id) === grupo(okId)) : !h.d.txt;
   const evita = new Set(m.ok.concat(m.no || []).map(id => (m.U.dic[id] || {}).img).concat([d.img]));
   const vistas = new Set(), distr = [];
   for(const h of barajar(J.hechos)){
     if(distr.length >= 8) break;
     if(!mismoTipo(h) || evita.has(h.d.img) || vistas.has(h.d.img) || (h.U === m.U && (m.ok.concat(m.no || [])).indexOf(h.id) >= 0)) continue;
     vistas.add(h.d.img); distr.push(h);
+  }
+  if(d.txt && distr.length < 5){   // números, días y meses: completa con el resto de la serie aunque no salieran en lecciones
+    for(const id of barajar(Object.keys(m.U.dic))){
+      const x = m.U.dic[id]; if(distr.length >= 8) break;
+      if(!x.txt || grupo(id) !== grupo(okId) || evita.has(x.img) || vistas.has(x.img) || (m.ok.concat(m.no || [])).indexOf(id) >= 0) continue;
+      vistas.add(x.img); distr.push({ U:m.U, id, d:x });
+    }
   }
   J.fichas = barajar([{ U:m.U, id:okId, d }].concat(distr)); J.err = 0; J.listo = false;
   const t = m.U.dic[m.id];
@@ -1533,11 +1541,11 @@ function pintarGusano(){
 function clicGusano(a){
   const J = state.juego; if(a.dataset.jg !== 't' || J.vidas <= 0) return;
   const ch = a.dataset.ch; if(J.dichas.has(ch)) return;
-  J.dichas.add(ch);
-  if(J.p.w.indexOf(ch) < 0){ J.vidas--; J.mordisco = true; decirUI('oops'); }
+  J.dichas.add(ch); hablar('ui/l_' + ch, ch.toUpperCase(), 'nativa');
+  if(J.p.w.indexOf(ch) < 0){ J.vidas--; J.mordisco = true; setTimeout(() => decirUI('oops'), 750); }
   const gana = [...J.p.w].every(c => J.dichas.has(c));
-  if(gana){ premioJuego(2); const st = E().st; st.deletreadas = (st.deletreadas || 0) + 1; st.partidas = (st.partidas || 0) + 1; decirItem(J.p.U, J.p.id); setTimeout(revisarMedallas, 1500); }
-  else if(J.vidas <= 0){ E().st.partidas = (E().st.partidas || 0) + 1; guardarEstado(true); setTimeout(() => decirItem(J.p.U, J.p.id), 400); }
+  if(gana){ premioJuego(2); const st = E().st; st.deletreadas = (st.deletreadas || 0) + 1; st.partidas = (st.partidas || 0) + 1; setTimeout(() => decirItem(J.p.U, J.p.id), 750); setTimeout(revisarMedallas, 1800); }
+  else if(J.vidas <= 0){ E().st.partidas = (E().st.partidas || 0) + 1; guardarEstado(true); setTimeout(() => decirItem(J.p.U, J.p.id), 1500); }
   pintarGusano();
 }
 

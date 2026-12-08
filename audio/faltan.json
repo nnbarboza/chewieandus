@@ -1,1 +1,132 @@
-[]
+[
+{
+"file": "ui/l_a.mp3",
+"text": "A",
+"voz": "chewie"
+},
+{
+"file": "ui/l_b.mp3",
+"text": "B",
+"voz": "chewie"
+},
+{
+"file": "ui/l_c.mp3",
+"text": "C",
+"voz": "chewie"
+},
+{
+"file": "ui/l_d.mp3",
+"text": "D",
+"voz": "chewie"
+},
+{
+"file": "ui/l_e.mp3",
+"text": "E",
+"voz": "chewie"
+},
+{
+"file": "ui/l_f.mp3",
+"text": "F",
+"voz": "chewie"
+},
+{
+"file": "ui/l_g.mp3",
+"text": "G",
+"voz": "chewie"
+},
+{
+"file": "ui/l_h.mp3",
+"text": "H",
+"voz": "chewie"
+},
+{
+"file": "ui/l_i.mp3",
+"text": "I",
+"voz": "chewie"
+},
+{
+"file": "ui/l_j.mp3",
+"text": "J",
+"voz": "chewie"
+},
+{
+"file": "ui/l_k.mp3",
+"text": "K",
+"voz": "chewie"
+},
+{
+"file": "ui/l_l.mp3",
+"text": "L",
+"voz": "chewie"
+},
+{
+"file": "ui/l_m.mp3",
+"text": "M",
+"voz": "chewie"
+},
+{
+"file": "ui/l_n.mp3",
+"text": "N",
+"voz": "chewie"
+},
+{
+"file": "ui/l_o.mp3",
+"text": "O",
+"voz": "chewie"
+},
+{
+"file": "ui/l_p.mp3",
+"text": "P",
+"voz": "chewie"
+},
+{
+"file": "ui/l_q.mp3",
+"text": "Q",
+"voz": "chewie"
+},
+{
+"file": "ui/l_r.mp3",
+"text": "R",
+"voz": "chewie"
+},
+{
+"file": "ui/l_s.mp3",
+"text": "S",
+"voz": "chewie"
+},
+{
+"file": "ui/l_t.mp3",
+"text": "T",
+"voz": "chewie"
+},
+{
+"file": "ui/l_u.mp3",
+"text": "U",
+"voz": "chewie"
+},
+{
+"file": "ui/l_v.mp3",
+"text": "V",
+"voz": "chewie"
+},
+{
+"file": "ui/l_w.mp3",
+"text": "W",
+"voz": "chewie"
+},
+{
+"file": "ui/l_x.mp3",
+"text": "X",
+"voz": "chewie"
+},
+{
+"file": "ui/l_y.mp3",
+"text": "Y",
+"voz": "chewie"
+},
+{
+"file": "ui/l_z.mp3",
+"text": "Z",
+"voz": "chewie"
+}
+]

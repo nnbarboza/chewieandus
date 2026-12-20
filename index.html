@@ -360,6 +360,13 @@ body.cargando::before{content:'';position:fixed;top:0;left:0;height:3px;width:40
 .pal.on{box-shadow:0 0 0 3px var(--pri)}
 .pal-t{font-family:var(--tit);font-weight:700;margin:6px 0 0}
 .perfil-acc{display:flex;flex-direction:column;gap:10px;margin:6px 0 14px}
+.inst{padding:16px;margin-bottom:14px}
+.inst h2{font-family:var(--tit);font-size:20px;margin:0 0 8px;display:flex;align-items:center;gap:8px}
+.inst h2 img{width:30px;height:30px;object-fit:contain}
+.inst ol,.inst ul{margin:0;padding-left:22px;font-size:16px;line-height:1.5}
+.inst.yo{border-color:var(--pri);border-width:3px}
+.kbd{display:inline-block;border:1.5px solid var(--linea);border-radius:6px;padding:0 6px;font-weight:800;background:#fff}
+#s-instalar .logo-inst{display:block;width:62%;max-width:260px;margin:8px auto 0}
 .aviso{font-size:12px;color:var(--muted);line-height:1.45;margin-top:14px;text-align:left}
 .inv-form{padding:16px;margin-top:14px;text-align:left}
 .inv-form input{width:100%;font:inherit;font-size:20px;padding:10px 12px;border-radius:12px;border:2px solid var(--linea);margin:6px 0 12px;-webkit-user-select:text;user-select:text}
@@ -374,6 +381,7 @@ body.cargando::before{content:'';position:fixed;top:0;left:0;height:3px;width:40
 </head>
 <body>
 <div class="app">
+  <section class="screen" id="s-instalar"></section>
   <section class="screen" id="s-quien"></section>
   <section class="screen" id="s-mapa"></section>
   <section class="screen" id="s-casa"></section>
@@ -398,7 +406,7 @@ body.cargando::before{content:'';position:fixed;top:0;left:0;height:3px;width:40
    Chewie&Us — app de inglés para Gina y sus compis
    Al subir versión: APP_VERSION aquí y CACHE en sw.js a la vez.
    ============================================================ */
-const APP_VERSION = '0.5.5';
+const APP_VERSION = '0.5.6';
 /* URL /exec del Apps Script (Implementar › Aplicación web). Vacía = solo funciona en el móvil. */
 const BACKEND_URL = 'https://script.google.com/macros/s/AKfycbxEFRbAeptFOth3ENSU6jZAkj0JgFLdZqyvgflRMfXxIwet06aYr7TB_eAm4kT1riYf/exec';
 
@@ -569,6 +577,7 @@ function goScreen(s){
   cerrarFull();
   if(s === 'juegos'){ state.juego = null; renderJuegos(); }
   if(s === 'quien') renderQuien();
+  if(s === 'instalar') renderInstalar();
   if(s === 'mapa'){ renderMapa(); setTimeout(() => { revisarMedallas(); setTimeout(revisarNivel, 300); }, 600); }
   if(s !== 'casa' && state.jaulaFull){ state.jaulaFull = false; document.body.style.overflow = ''; }
   if(s === 'casa'){ state.selObj = null; renderCasa(); }
@@ -1753,7 +1762,41 @@ function forzarActualizacion(){
     .catch(() => {}).then(fin);
 }
 function repintar(){ ({ mapa:renderMapa, casa:renderCasa, quien:renderQuien, medallas:renderMedallas, compis:renderCompis, juegos:() => !state.juego && renderJuegos() }[state.screen] || (() => {}))(); }
-function arrancarPantalla(){
+/* ---- INSTALAR: landing para las familias (enlace o QR con ?qr=1) ---- */
+const esApp = () => (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
+const esIOS = () => /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+let promptInstalar = null;
+window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); promptInstalar = e; if(state.screen === 'instalar') renderInstalar(); });
+function renderInstalar(){
+  const ios = esIOS(), android = /android/i.test(navigator.userAgent);
+  $('#s-instalar').innerHTML = `<img class="logo-inst" src="img/logo.webp" alt="Chewie&amp;Us">
+    <h2 style="text-align:center;font-family:var(--tit);font-size:26px;margin:8px 0 4px">¡Te invitamos a Chewie&amp;Us!</h2>
+    <p class="muted" style="text-align:center;margin:0 0 16px">Una app para repasar el inglés de Kids&amp;Us jugando, con Chewie el hámster de guía.</p>
+    <div class="card inst"><h2><img src="${chewSrc('saludando')}" alt=""> Para las familias</h2><ul>
+      <li>Lecciones cortas de escuchar, tocar y repetir: casi no hay que escribir.</li>
+      <li>Audios con voz británica y palabras que se tocan para ver la traducción.</li>
+      <li>Una lección nueva al día, juegos con el vocabulario y una jaula que decorar con las pipas que ganan.</li>
+      <li>Gratis, sin publicidad y sin compras.</li></ul></div>
+    ${promptInstalar ? `<button class="btn prim full" data-acc="instalar" style="margin-bottom:14px">Instalar Chewie&amp;Us</button>` : ''}
+    <div class="card inst ${ios ? 'yo' : ''}"><h2><img src="img/marca/ico_iphone.webp" alt=""> iPhone / iPad</h2><ol>
+      <li>Abre esta página en <b>Safari</b>.</li>
+      <li>Toca el botón <b>Compartir</b> <span class="kbd">⬆︎</span>.</li>
+      <li>Elige <b>«Añadir a pantalla de inicio»</b> y toca <b>Añadir</b>.</li></ol></div>
+    <div class="card inst ${android ? 'yo' : ''}"><h2><img src="img/marca/ico_android.webp" alt=""> Android</h2><ol>
+      <li>Abre esta página en <b>Chrome</b>.</li>
+      <li>Toca el menú <span class="kbd">⋮</span> (arriba a la derecha).</li>
+      <li>Elige <b>«Instalar aplicación»</b> o <b>«Añadir a pantalla de inicio»</b>.</li></ol></div>
+    <div class="card inst"><h2>Y después…</h2><ol><li>Abre <b>Chewie&amp;Us</b> desde el icono nuevo.</li><li>Elige tu nombre (o entra como invitado).</li><li>Mejor con auriculares o en un sitio tranquilo: hay que escuchar.</li></ol></div>
+    <button class="btn full" data-acc="seguir" style="margin-top:6px">Probar ahora desde el navegador</button>
+    <p class="aviso">${AVISO}</p>`;
+}
+$('#s-instalar').addEventListener('click', e => {
+  const a = e.target.closest('[data-acc]'); if(!a) return;
+  if(a.dataset.acc === 'instalar' && promptInstalar){ promptInstalar.prompt(); promptInstalar.userChoice.finally(() => { promptInstalar = null; renderInstalar(); }); }
+  if(a.dataset.acc === 'seguir'){ history.replaceState(null, '', location.pathname); arrancarPantalla(true); }
+});
+function arrancarPantalla(saltarInstalar){
+  if(!saltarInstalar && /[?&]qr\b/.test(location.search) && !esApp()) return goScreen('instalar');
   if(!state.user || !todosUsuarios().some(u => u.username === state.user)) goScreen('quien'); else goScreen('mapa');
 }
 async function bootstrap(){

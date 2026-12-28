@@ -114,11 +114,31 @@ CASA = [
  ('cage_pirate','a pirate ship cage','una jaula barco pirata','🏴‍☠️',800,'jaula',0,0,0,'cages',0),
  ('cage_magic','a magic school cage','una jaula colegio de magia','🪄',600,'jaula',0,0,0,'cages',0),
  ('cage_candy','a candy cage','una jaula de chuches','🍭',800,'jaula',0,0,0,'cages',0),
+ # Chewie's house: un espacio nuevo (por dentro de su casita). Se compra la casa y luego sus muebles.
+ ('chewie_house',"Chewie's house",'la casa de Chewie','🏡',700,'espacio',0,0,0,'house',0),
+ ('cosy_bed','a cosy bed','una cama calentita','🛏️',30,'obj',30,22,74,'house',0),
+ ('sofa','a sofa','un sofá','🛋️',30,'obj',30,52,76,'house',0),
+ ('armchair','an armchair','un sillón','💺',20,'obj',18,80,76,'house',0),
+ ('big_rug','a big rug','una alfombra grande','🟪',12,'obj',34,50,90,'house',0),
+ ('floor_lamp','a lamp','una lámpara','💡',12,'obj',10,92,62,'house',0),
+ ('tall_bookcase','a bookcase','una librería','📚',25,'obj',20,10,58,'house',0),
+ ('fireplace','a fireplace','una chimenea','🔥',40,'obj',26,50,58,'house',0),
+ ('kitchen_table','a table','una mesa','🪵',20,'obj',22,70,80,'house',0),
+ ('chair','a chair','una silla','🪑',8,'obj',10,84,80,'house',0),
+ ('fridge','a fridge','una nevera','🧊',30,'obj',16,8,66,'house',0),
+ ('cooker','a cooker','una cocina','🍳',30,'obj',18,24,70,'house',0),
+ ('bathtub','a bath','una bañera','🛁',35,'obj',26,40,80,'house',0),
+ ('wardrobe','a wardrobe','un armario','🚪',30,'obj',18,90,62,'house',0),
+ ('desk','a desk','un escritorio','🖥️',25,'obj',22,62,72,'house',0),
+ ('wall_clock','a clock','un reloj','🕰️',10,'obj',10,30,22,'house',1),
+ ('window','a window','una ventana','🪟',15,'obj',18,70,26,'house',1),
+ ('tv','a TV','una tele','📺',35,'obj',18,46,60,'house',0),
+ ('seed_jar','a jar of seeds','un tarro de pipas','🫙',8,'obj',8,30,82,'house',0),
 ]
 # Economía: las cosas se ganan con esfuerzo (≈ 13 pipas por lección nueva, 1 lección nueva al día)
 PRECIO_X = 4
 def precio(p, t):
-    if t == 'jaula': return max(p, 0)
+    if t in ('jaula', 'espacio'): return max(p, 0)
     return 0 if p == 0 else int(round(p * PRECIO_X / 5.0)) * 5
 G = '''a=un/una;an=un/una;the=el/la;i=yo;i'm=yo soy/estoy;you=tú;he=él;he's=él es/está;she=ella;she's=ella es/está;we=nosotros;my=mi;your=tu;his=su (de él);her=su (de ella);him=él/lo;me=me/mí;
 is=es/está;are=son/están;it's=es/está/hace;what's=¿qué es?;what=qué;who=quién;where=dónde;why=por qué;how=cómo;because=porque;and=y;or=o;in=en;on=en/sobre;to=a/para;with=con;from=de/desde;after=después de;every=cada;
@@ -144,7 +164,8 @@ for par in G.replace('\n', '').split(';'):
 json.dump(dict(ui={k: dict(en=a, es=b) for k, (a, b) in UI.items()},
                casa=[dict(id=i, en=a, es=b, img=('img/casa/%s.webp' % i if os.path.exists('img/casa/%s.webp' % i) else c), precio=precio(p, t), tipo=t,
             ancho=w, x=x, y=y, cat=cat, cuelga=bool(cu) or None, tesoro=(p == 0) or None,
-            fondo=('img/casa/%s_fondo.webp' % i if t == 'jaula' else None)) for i, a, b, c, p, t, w, x, y, cat, cu in CASA
-      if t != 'jaula' or i == 'cage_basic' or os.path.exists('img/casa/%s_fondo.webp' % i)],
+            fondo=('img/casa/%s_fondo.webp' % i if t in ('jaula', 'espacio') else None)) for i, a, b, c, p, t, w, x, y, cat, cu in CASA
+      if (t != 'jaula' or i == 'cage_basic' or os.path.exists('img/casa/%s_fondo.webp' % i))
+      and (cat != 'house' or os.path.exists('img/casa/chewie_house_fondo.webp'))],
                glos=glos), open('content/comun.json', 'w'), ensure_ascii=False, indent=1)
 print('ok', len(glos), 'palabras')

@@ -128,5 +128,20 @@
 "file": "ui/l_z.mp3",
 "text": "zed",
 "voz": "chewie"
+},
+{
+"file": "u02/on_left.mp3",
+"text": "It's on your left.",
+"voz": "nativa"
+},
+{
+"file": "u02/on_right.mp3",
+"text": "It's on your right.",
+"voz": "nativa"
+},
+{
+"file": "u02/i_need.mp3",
+"text": "Can you help me? I need…",
+"voz": "chewie"
 }
 ]

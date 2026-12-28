@@ -468,6 +468,19 @@
    "img": "img/u02/d_right.webp",
    "w": "right"
   },
+  "on_left": {
+   "en": "It's on your left.",
+   "es": "Está a tu izquierda."
+  },
+  "on_right": {
+   "en": "It's on your right.",
+   "es": "Está a tu derecha."
+  },
+  "i_need": {
+   "en": "Can you help me? I need…",
+   "es": "¿Me ayudas? Necesito…",
+   "voz": "chewie"
+  },
   "excuse": {
    "en": "Excuse me, where is the baker's?",
    "es": "Perdona, ¿dónde está la panadería?",

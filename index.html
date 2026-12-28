@@ -215,9 +215,25 @@ body.cargando::before{content:'';position:fixed;top:0;left:0;height:3px;width:40
 .meta-guia img.pic{height:52px;width:auto}
 .meta-guia b{font-family:var(--tit);font-size:20px;display:block}
 .meta-guia small{color:var(--muted);font-size:13px}
-.gmapa{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;background:#D9CFE3;padding:6px;border-radius:18px;max-width:420px;margin:0 auto}
-.gcelda{position:relative;aspect-ratio:1;background:#F6EFE2;border-radius:12px;display:grid;place-items:center;overflow:hidden}
-.gcelda img.pic{width:84%;height:84%;object-fit:contain}
+.meta-guia .alt img{width:34px;height:34px}
+.meta-guia b{font-size:18px}
+.gmapa{position:relative;display:grid;grid-template-columns:repeat(5,1fr);gap:0;background:#CFE3C4;padding:0;border-radius:18px;max-width:420px;margin:0 auto;overflow:hidden}
+.gcelda{position:relative;aspect-ratio:1;display:grid;place-items:center;overflow:hidden;border:0;padding:0;background:none}
+.gcelda.calle{background:#E9E1D2}
+.gcelda.salida{background:linear-gradient(#E9E1D2,#F4D9B8)}
+.gcelda.tienda{background:#F6EFE2;border-radius:14px;margin:3px;box-shadow:0 2px 0 rgba(62,51,80,.12)}
+.gcelda.tienda.mal{animation:tiembla .4s;background:#F6D3CB}
+.gcelda.tienda.bien{box-shadow:inset 0 0 0 4px var(--sec)}
+.gchewie{position:absolute;width:20%;transform:translate(-50%,-50%);transition:left .35s linear,top .35s linear;pointer-events:none;text-align:center}
+.gchewie img{width:78%;display:block;margin:0 auto}
+.gchewie b{position:absolute;right:2px;top:0;font-size:13px;color:var(--pri);background:#fff;border-radius:8px;padding:0 3px}
+.compra .cesta{display:flex;align-items:center;gap:8px;padding:8px 12px;margin:6px auto 10px;max-width:420px;min-height:72px}
+.compra .cesta img.pic{width:54px;height:54px;object-fit:contain}
+.compra .cesta .cesta-ic{width:34px;opacity:.55;margin-right:4px}
+.compra .hueco{width:54px;height:54px;border:2px dashed var(--linea);border-radius:12px;display:grid;place-items:center;font-family:var(--tit);font-size:22px;color:var(--muted)}
+.compra .op.usada{opacity:.25;pointer-events:none}
+.compra .op.mal{animation:tiembla .4s;background:#F6D3CB}
+.gcelda img.pic{position:absolute;left:8%;top:8%;width:84%;height:84%;object-fit:contain}
 .gcelda .arbol{font-size:26px;opacity:.5}
 .gcelda.meta{box-shadow:inset 0 0 0 4px var(--sec)}
 .gchewie{position:absolute;inset:0;display:grid;place-items:center;background:rgba(255,253,248,.55)}
@@ -225,7 +241,7 @@ body.cargando::before{content:'';position:fixed;top:0;left:0;height:3px;width:40
 .gchewie b{position:absolute;top:2px;right:6px;color:var(--pri);font-size:18px}
 .gbotones{display:grid;grid-template-columns:1fr 1.3fr 1fr;gap:8px;margin:12px auto 0;max-width:420px}
 .gbotones .btn{font-size:15px;padding:12px 6px}
-@media (orientation:landscape){ .guia{max-width:900px;display:grid;grid-template-columns:1fr 1fr;gap:0 16px;align-items:start} .guia .les-top,.guia .meta-guia{grid-column:1/-1} .gbotones{grid-template-columns:1fr;align-self:center} }
+@media (orientation:landscape){ .guia .gmapa{max-width:min(420px,62vh)} }
 .gus-zona{display:flex;align-items:center;justify-content:center;gap:6px;margin:6px 0 10px;min-height:96px}
 .gus-chewie{height:100px;width:auto;max-width:130px;object-fit:contain}
 .gusano{display:flex;align-items:center}
@@ -367,6 +383,8 @@ body.cargando::before{content:'';position:fixed;top:0;left:0;height:3px;width:40
 .inst.yo{border-color:var(--pri);border-width:3px}
 .kbd{display:inline-block;border:1.5px solid var(--linea);border-radius:6px;padding:0 6px;font-weight:800;background:#fff}
 #s-instalar .logo-inst{display:block;width:62%;max-width:260px;margin:8px auto 0}
+.espacios{margin:0 0 8px}
+.espacios .tab .ic{width:14px;height:14px}
 .aviso{font-size:12px;color:var(--muted);line-height:1.45;margin-top:14px;text-align:left}
 .inv-form{padding:16px;margin-top:14px;text-align:left}
 .inv-form input{width:100%;font:inherit;font-size:20px;padding:10px 12px;border-radius:12px;border:2px solid var(--linea);margin:6px 0 12px;-webkit-user-select:text;user-select:text}
@@ -406,7 +424,7 @@ body.cargando::before{content:'';position:fixed;top:0;left:0;height:3px;width:40
    Chewie&Us — app de inglés para Gina y sus compis
    Al subir versión: APP_VERSION aquí y CACHE en sw.js a la vez.
    ============================================================ */
-const APP_VERSION = '0.5.7';
+const APP_VERSION = '0.6.0';
 /* URL /exec del Apps Script (Implementar › Aplicación web). Vacía = solo funciona en el móvil. */
 const BACKEND_URL = 'https://script.google.com/macros/s/AKfycbxEFRbAeptFOth3ENSU6jZAkj0JgFLdZqyvgflRMfXxIwet06aYr7TB_eAm4kT1riYf/exec';
 
@@ -564,7 +582,7 @@ function chewie(k, pose, peq){
   return `<div class="chew ${peq ? 'peq' : ''}"><img src="${chewSrc(pose)}" alt="Chewie">
     <button class="bocadillo" data-ui="${k}"><span class="alt"><img src="img/ui/altavoz_color.webp" alt=""></span><b>${conGlosa(t.en)}</b><small>${esc(t.es)}</small></button></div>`;
 }
-document.addEventListener('click', e => { const b = e.target.closest('[data-ui]'); if(b && !e.target.closest('.w.g')) decirUI(b.dataset.ui); });
+document.addEventListener('click', e => { const b = e.target.closest('[data-ui]'); if(b && !e.target.closest('.w.g')){ decirUI(b.dataset.ui); if(state.user){ const st = E().st; st.oidos = (st.oidos || 0) + 1; } } });
 
 /* ============================================================
    NAVEGACIÓN
@@ -1113,6 +1131,10 @@ function terminar(){
   }
   /* hábitos */
   const d = new Date(), hora = d.getHours() + d.getMinutes() / 60, hoy = d.toISOString().slice(0, 10);
+  const ult = (st.dias || []).slice(-1)[0]; if(ult && ult !== hoy && (new Date(hoy) - new Date(ult)) / DIA >= 7) st.vuelta = (st.vuelta || 0) + 1;
+  if(hora >= 13.5 && hora < 15.5) st.comida = (st.comida || 0) + 1;
+  if(d.getMonth() === 0 && d.getDate() === 1) st.anioNuevo = 1;
+  if(!S.repaso){ st.sinFallo = S.nErr ? 0 : (st.sinFallo || 0) + 1; st.sinFalloMax = Math.max(st.sinFalloMax || 0, st.sinFallo); if(now - S.t0 > 15 * 60000) st.lentas = (st.lentas || 0) + 1; }
   st.dias = Array.from(new Set((st.dias || []).concat(hoy))).slice(-400);
   if(hora < 8.5) st.madrugada = (st.madrugada || 0) + 1;
   if(hora >= 21) st.noche = (st.noche || 0) + 1;
@@ -1141,37 +1163,45 @@ $('#s-fin').addEventListener('click', e => { const a = e.target.closest('[data-a
    LA CASA DE CHEWIE — crece con el uso
    ============================================================ */
 const CHEWIE_ANCHO = 14;
-const CATS = [['cages', 'Cages'], ['home', 'Home'], ['food', 'Food'], ['toys', 'Toys'], ['deco', 'Deco'], ['clothes', 'Clothes'], ['treasures', 'Treasures']];
+const CATS_BASE = [['cages', 'Cages'], ['house', "Chewie's house"], ['home', 'Home'], ['food', 'Food'], ['toys', 'Toys'], ['deco', 'Deco'], ['clothes', 'Clothes'], ['treasures', 'Treasures']];
+const CATS_ = () => CATS_BASE.filter(k => state.comun.casa.some(c => (c.cat || 'home') === k[0]));
+/* Espacios: la jaula y, por dentro, la casa de Chewie (se compra). Cada uno guarda sus posiciones. */
+const hayCasita = () => !!objDe('chewie_house');
+const tengoCasita = () => E().casa.indexOf('chewie_house') >= 0;
+const espacio = () => E().esp === 'casita' && tengoCasita() ? 'casita' : 'jaula';
+const mapaPos = () => { const e = E(); return espacio() === 'casita' ? (e.casita = e.casita || {}) : e.jaula; };
+const esDeCasita = c => c.cat === 'house';
 const objDe = id => state.comun.casa.find(c => c.id === id);
 function posDe(id){
-  const e = E(), c = objDe(id);
-  if(!e.jaula[id]){
-    const z = Math.max(0, ...Object.values(e.jaula).map(p => p.z || 0)) + 1;
-    e.jaula[id] = id === 'chewie' ? { x:50, y:86, z:999 } : { x:c.x, y:c.y, z };
+  const c = objDe(id), m = c && esDeCasita(c) ? (E().casita = E().casita || {}) : id === 'chewie' ? mapaPos() : E().jaula;
+  if(!m[id]){
+    const z = Math.max(0, ...Object.values(m).map(p => p.z || 0)) + 1;
+    m[id] = id === 'chewie' ? { x:50, y:86, z:999 } : { x:c.x, y:c.y, z };
   }
-  return e.jaula[id];
+  return m[id];
 }
 function renderCasa(){
   const e = E(), C = state.comun.casa, mio = id => e.casa.indexOf(id) >= 0;
   const puesto = e.puesto.filter(id => mio(id))[0];
   const yoImg = puesto ? `img/casa/chewie_${puesto}.webp` : chewSrc(e.casa.length ? 'alegre' : 'oops');
-  const enJaula = C.filter(c => c.tipo === 'obj' && mio(c.id) && e.guardado.indexOf(c.id) < 0);
+  const casita = espacio() === 'casita';
+  const enJaula = C.filter(c => c.tipo === 'obj' && mio(c.id) && e.guardado.indexOf(c.id) < 0 && esDeCasita(c) === casita);
   const objs = enJaula.map(c => ({ id:c.id, img:c.img, ancho:c.ancho })).concat([{ id:'chewie', img:yoImg, ancho:CHEWIE_ANCHO }]);
-  const fondo = (objDe(e.fondo || 'cage_basic') || objDe('cage_basic')).fondo;
-  let h = cabecera() + `<div id="jwrap" class="${state.jaulaFull ? 'full' : ''}"><div class="jaula" id="jaula" style="background-image:url(${esc(fondo)})"><button class="btn-full" data-b="full" aria-label="Pantalla completa">${state.jaulaFull ? ic('cerrar') : '⤢'}</button>${!e.casa.length ? '<div class="jaula-pista">¡Cómprame cosas con tus pipas!</div>' : '<div class="jaula-pista">Arrastra las cosas · Drag them!</div>'}` +
+  const fondo = casita ? objDe('chewie_house').fondo : (objDe(e.fondo || 'cage_basic') || objDe('cage_basic')).fondo;
+  let h = cabecera() + (hayCasita() ? `<div class="tabs espacios"><button class="tab ${casita ? '' : 'on'}" data-esp="jaula">Cage</button><button class="tab ${casita ? 'on' : ''}" data-esp="casita">${tengoCasita() ? '' : ic('candado') + ' '}Chewie's house</button></div>` : '') + `<div id="jwrap" class="${state.jaulaFull ? 'full' : ''}"><div class="jaula" id="jaula" style="background-image:url(${esc(fondo)})"><button class="btn-full" data-b="full" aria-label="Pantalla completa">${state.jaulaFull ? ic('cerrar') : '⤢'}</button>${!e.casa.length ? '<div class="jaula-pista">¡Cómprame cosas con tus pipas!</div>' : '<div class="jaula-pista">Arrastra las cosas · Drag them!</div>'}` +
     objs.map(o => { const p = posDe(o.id);
       return `<img class="obj ${state.selObj === o.id ? 'sel' : ''}" data-o="${o.id}" src="${esc(o.img)}" alt="" draggable="false" style="left:${p.x}%;top:${p.y}%;width:${o.ancho}%;z-index:${p.z || 1}">`; }).join('') + `</div>`;
   h += barraObjeto() + `</div>`;
-  const cat = state.tabTienda || 'home', lista = C.filter(c => (c.cat || 'home') === cat);
+  const cat = state.tabTienda || (casita ? 'house' : 'home'), lista = C.filter(c => (c.cat || 'home') === cat);
   h += `<div class="seccion"><h2>Shop</h2><span class="muted" style="font-size:13px">${cat === 'treasures' ? 'Solo en el cofre semanal' : 'Toca para oír el nombre'}</span></div>
-    <div class="tabs" style="margin-top:8px">${CATS.map(k => `<button class="tab ${k[0] === cat ? 'on' : ''}" data-cat="${k[0]}">${k[1]}</button>`).join('')}</div>
+    <div class="tabs" style="margin-top:8px">${CATS_().map(k => `<button class="tab ${k[0] === cat ? 'on' : ''}" data-cat="${k[0]}">${k[1]}</button>`).join('')}</div>
     <div class="tienda" style="margin-top:4px">` + lista.map(c => prodHTML(c, mio, puesto)).join('') + `</div>`;
   $('#s-casa').innerHTML = h;
 }
 function prodHTML(c, mio, puesto){
   const e = E(), tengo = mio(c.id) || c.id === 'cage_basic', lleva = puesto === c.id, fuera = e.guardado.indexOf(c.id) >= 0;
   const usando = (e.fondo || 'cage_basic') === c.id;
-  const accion = !tengo ? (c.tesoro ? 'Chest' : PIPA + ' ' + c.precio) : c.tipo === 'jaula' ? (usando ? 'Using it' : 'Use it') : c.tipo === 'ropa' ? (lleva ? 'Take off' : 'Put on') : fuera ? 'Put back' : 'In my cage';
+  const accion = !tengo ? (c.tesoro ? 'Chest' : PIPA + ' ' + c.precio) : c.tipo === 'espacio' ? (espacio() === 'casita' ? "I'm here" : 'Go in') : c.tipo === 'jaula' ? (usando ? 'Using it' : 'Use it') : c.tipo === 'ropa' ? (lleva ? 'Take off' : 'Put on') : fuera ? 'Put back' : esDeCasita(c) ? 'In my house' : 'In my cage';
   return `<button class="card prod ${tengo ? 'mio' : c.tesoro ? 'bloq' : e.pipas < c.precio ? 'caro' : ''}" data-prod="${c.id}">${tengo ? `<span class="tick">${ic('check')}</span>` : ''}
     ${ico(c.img, 'im')}<div class="en">${esc(c.en)}</div><div class="pr">${accion}</div></button>`;
 }
@@ -1202,18 +1232,23 @@ $('#s-casa').addEventListener('pointermove', e => {
 });
 const soltar = () => { if(!arrastre) return; arrastre.o.classList.remove('arrastrando'); if(arrastre.movido) guardarEstado(true); arrastre = null; };
 $('#s-casa').addEventListener('pointerup', soltar); $('#s-casa').addEventListener('pointercancel', soltar);
-function hablarObj(id){ if(id === 'chewie') return decirUI('house'); const c = objDe(id); if(c) hablar('casa/' + c.id, c.en, 'nativa'); }
+function hablarObj(id){ if(id === 'chewie'){ E().st.mimos = (E().st.mimos || 0) + 1; setTimeout(revisarMedallas, 800); return decirUI('house'); } const c = objDe(id); if(c) hablar('casa/' + c.id, c.en, 'nativa'); }
 $('#s-casa').addEventListener('click', e => {
   const E_ = E();
+  const te = e.target.closest('[data-esp]');
+  if(te){
+    if(te.dataset.esp === 'casita' && !tengoCasita()){ state.tabTienda = 'house'; renderCasa(); const t = $('.tienda'); if(t) t.scrollIntoView({ behavior:'smooth' }); return toast("Compra la casa de Chewie en la tienda 🏡"); }
+    E_.esp = te.dataset.esp; state.selObj = null; state.tabTienda = te.dataset.esp === 'casita' ? 'house' : null; guardarEstado(true); return renderCasa();
+  }
   const tc = e.target.closest('[data-cat]'); if(tc){ state.tabTienda = tc.dataset.cat; const y = scrollY; renderCasa(); scrollTo(0, y); return; }
   const bb = e.target.closest('[data-b]');
   if(bb){
     if(bb.dataset.b === 'full'){ state.jaulaFull = !state.jaulaFull; document.body.style.overflow = state.jaulaFull ? 'hidden' : ''; return renderCasa(); }
     const id = state.selObj; if(!id) return;
-    const p = posDe(id), zs = Object.values(E_.jaula).map(q => q.z || 0);
+    const p = posDe(id), M = id === 'chewie' ? mapaPos() : objDe(id) && esDeCasita(objDe(id)) ? E_.casita : E_.jaula, zs = Object.values(M).map(q => q.z || 0);
     if(bb.dataset.b === 'oir') return hablarObj(id);
     if(bb.dataset.b === 'front'){ p.z = Math.max(...zs) + 1; decirUI('front'); }
-    if(bb.dataset.b === 'back'){ Object.keys(E_.jaula).filter(k => E_.jaula[k] !== p).sort((a, b) => (E_.jaula[a].z || 0) - (E_.jaula[b].z || 0)).forEach((k, n) => { E_.jaula[k].z = n + 2; }); p.z = 1; decirUI('back'); }
+    if(bb.dataset.b === 'back'){ Object.keys(M).filter(k => M[k] !== p).sort((a, b) => (M[a].z || 0) - (M[b].z || 0)).forEach((k, n) => { M[k].z = n + 2; }); p.z = 1; decirUI('back'); }
     if(bb.dataset.b === 'away'){ E_.guardado.push(id); state.selObj = null; decirUI('away'); }
     guardarEstado(true); renderCasa(); return;
   }
@@ -1221,10 +1256,12 @@ $('#s-casa').addEventListener('click', e => {
   const c = objDe(b.dataset.prod), tengo = E_.casa.indexOf(c.id) >= 0 || c.id === 'cage_basic';
   hablar('casa/' + c.id, c.en, 'nativa');
   if(tengo){
-    if(c.tipo === 'jaula'){ E_.fondo = c.id; guardarEstado(true); renderCasa(); window.scrollTo({ top:0, behavior:'smooth' }); return; }
+    if(c.tipo === 'jaula'){ E_.fondo = c.id; E_.esp = 'jaula'; guardarEstado(true); renderCasa(); window.scrollTo({ top:0, behavior:'smooth' }); return; }
+    if(c.tipo === 'espacio'){ E_.esp = 'casita'; state.selObj = null; guardarEstado(true); renderCasa(); window.scrollTo({ top:0, behavior:'smooth' }); return; }
+    if(esDeCasita(c)) E_.esp = 'casita'; else if(c.tipo === 'obj') E_.esp = 'jaula';
     if(c.tipo === 'ropa'){
       const poner = E_.puesto[0] !== c.id; E_.puesto = poner ? [c.id] : [];
-      if(poner){ E_.st.probadas = Array.from(new Set((E_.st.probadas || []).concat(c.id))); }
+      if(poner){ E_.st.probadas = Array.from(new Set((E_.st.probadas || []).concat(c.id))); E_.st.cambiosRopa = (E_.st.cambiosRopa || 0) + 1; }
       state.selObj = 'chewie';
     } else {
       const i = E_.guardado.indexOf(c.id); if(i >= 0){ E_.guardado.splice(i, 1); posDe(c.id).z = 998; }
@@ -1233,12 +1270,14 @@ $('#s-casa').addEventListener('click', e => {
     guardarEstado(true); renderCasa(); revisarMedallas(); window.scrollTo({ top:0, behavior:'smooth' }); return;
   }
   if(c.tesoro) return toast('Este tesoro sale del cofre semanal 🎁');
+  if(esDeCasita(c) && c.tipo !== 'espacio' && !tengoCasita()) return toast('Primero compra la casa de Chewie 🏡');
   if(E_.pipas < c.precio) return toast(`Te faltan ${c.precio - E_.pipas} pipas 🌻`);
   if(b.dataset.seguro !== '1'){ b.dataset.seguro = '1'; $('.pr', b).textContent = '¿Comprar?'; return; }
-  E_.pipas -= c.precio; E_.casa.push(c.id); E_.st.compras = (E_.st.compras || 0) + 1;
-  if(c.tipo === 'jaula') E_.fondo = c.id;
+  E_.pipas -= c.precio; E_.casa.push(c.id); E_.st.compras = (E_.st.compras || 0) + 1; E_.st.gastadas = (E_.st.gastadas || 0) + c.precio;
+  if(c.tipo === 'jaula'){ E_.fondo = c.id; E_.esp = 'jaula'; }
+  else if(c.tipo === 'espacio'){ E_.esp = 'casita'; state.selObj = null; }
   else if(c.tipo === 'ropa'){ E_.puesto = [c.id]; E_.st.probadas = Array.from(new Set((E_.st.probadas || []).concat(c.id))); state.selObj = 'chewie'; }
-  else { posDe(c.id).z = 998; state.selObj = c.id; }
+  else { E_.esp = esDeCasita(c) ? 'casita' : 'jaula'; posDe(c.id).z = 998; state.selObj = c.id; }
   guardarEstado(true); renderCasa(); setTimeout(() => decirUI('thanks'), 900); revisarMedallas();
   window.scrollTo({ top:0, behavior:'smooth' });
 });
@@ -1279,16 +1318,17 @@ function renderJuegos(){
     <button class="card juego-card" data-juego="cruci"><span class="jg-ico"><img src="img/ui/juego_cruci.webp" alt=""></span><div><b>Crossword</b><span class="muted">Crucigrama · deletrea con fichas</span></div></button>
     <button class="card juego-card" data-juego="manda"><span class="jg-ico"><img src="img/ui/juego_manda.webp" alt=""></span><div><b>Chewie says</b><span class="muted">Escucha a Chewie y toca lo que pide</span></div></button>
     <button class="card juego-card" data-juego="gusano"><span class="jg-ico"><img src="img/ui/juego_gusano.webp" alt=""></span><div><b>Save the gusanito</b><span class="muted">Adivina la palabra antes de que Chewie se coma el gusanito</span></div></button>
-    <button class="card juego-card" data-juego="guia"><span class="jg-ico"><img src="img/ui/juego_guia.webp" alt=""></span><div><b>Guide Chewie</b><span class="muted">Llévalo a la tienda: left, right, straight on · unidad 2</span></div></button>
+    <button class="card juego-card" data-juego="guia"><span class="jg-ico"><img src="img/ui/juego_guia.webp" alt=""></span><div><b>Guide Chewie</b><span class="muted">Escucha la ruta y encuentra la tienda · unidad 2</span></div></button>
+    <button class="card juego-card" data-juego="compra"><span class="jg-ico"><img src="img/ui/juego_compra.webp" onerror="this.onerror=null;this.src='img/ui/juego_guia.webp'" alt=""></span><div><b>Shopping list</b><span class="muted">Escucha lo que necesita Chewie y llena la cesta · unidad 2</span></div></button>
     <div class="card juego-card pronto"><span class="jg-ico"><img src="img/ui/juego_quien.webp" alt=""></span><div><b>Guess who?</b><span class="muted">¿Quién es quién? · llega con la historia 3</span></div></div>`;
   $('#s-juegos').innerHTML = h;
 }
 $('#s-juegos').addEventListener('click', e => {
-  const j = e.target.closest('[data-juego]'); if(j) return ({ sopa:nuevaSopa, cruci:nuevoCruci, manda:nuevoManda, gusano:nuevoGusano, guia:nuevaGuia }[j.dataset.juego])();
+  const j = e.target.closest('[data-juego]'); if(j) return ({ sopa:nuevaSopa, cruci:nuevoCruci, manda:nuevoManda, gusano:nuevoGusano, guia:nuevaGuia, compra:nuevaCompra }[j.dataset.juego])();
   const pi = e.target.closest('[data-pista]'); if(pi){ const U = state.unidades[pi.dataset.u]; decirItem(U, pi.dataset.pista); if(state.juego && state.juego.tipo === 'cruci') elegirPalabraCruci(pi.dataset.pista); return; }
   const a = e.target.closest('[data-jg]'); if(!a) return;
   if(a.dataset.jg === 'volver'){ cerrarFull(); state.juego = null; return renderJuegos(); }
-  if(a.dataset.jg === 'otra') return ({ sopa:nuevaSopa, cruci:nuevoCruci, manda:nuevoManda, gusano:nuevoGusano, guia:nuevaGuia }[state.juego.tipo])();
+  if(a.dataset.jg === 'otra') return ({ sopa:nuevaSopa, cruci:nuevoCruci, manda:nuevoManda, gusano:nuevoGusano, guia:nuevaGuia, compra:nuevaCompra }[state.juego.tipo])();
   if(state.juego && state.juego.tipo === 'gusano') return clicGusano(a);
   if(state.juego && state.juego.tipo === 'sopa') return clicSopa(a);
   if(state.juego && state.juego.tipo === 'cruci') return clicCruci(a);
@@ -1452,9 +1492,10 @@ document.addEventListener('click', e => {
   if(!e.target.closest('#jfull') || e.target.closest('.w.g')) return;
   const a = e.target.closest('[data-jg]'); if(!a) return;
   if(a.dataset.jg === 'volver'){ cerrarFull(); state.juego = null; return renderJuegos(); }
-  if(a.dataset.jg === 'otra') return state.juego && state.juego.tipo === 'guia' ? nuevaGuia() : nuevoManda();
+  if(a.dataset.jg === 'otra') return ({ guia:nuevaGuia, compra:nuevaCompra }[state.juego && state.juego.tipo] || nuevoManda)();
   if(state.juego && state.juego.tipo === 'manda') clicManda(a);
   if(state.juego && state.juego.tipo === 'guia') clicGuia(a);
+  if(state.juego && state.juego.tipo === 'compra') clicCompra(a);
 });
 
 /* ---- Chewie says: Chewie da una orden y hay que tocar el dibujo (pantalla completa) ---- */
@@ -1553,66 +1594,137 @@ function clicGusano(a){
   J.dichas.add(ch); hablar('ui/l_' + ch, UI('l_' + ch).en, 'nativa');
   if(J.p.w.indexOf(ch) < 0){ J.vidas--; J.mordisco = true; setTimeout(() => decirUI('oops'), 750); }
   const gana = [...J.p.w].every(c => J.dichas.has(c));
-  if(gana){ premioJuego(2); const st = E().st; st.deletreadas = (st.deletreadas || 0) + 1; st.partidas = (st.partidas || 0) + 1; setTimeout(() => decirItem(J.p.U, J.p.id), 750); setTimeout(revisarMedallas, 1800); }
-  else if(J.vidas <= 0){ E().st.partidas = (E().st.partidas || 0) + 1; guardarEstado(true); setTimeout(() => decirItem(J.p.U, J.p.id), 1500); }
+  if(gana){ premioJuego(2); const st = E().st; st.deletreadas = (st.deletreadas || 0) + 1; if(J.vidas >= 6) st.gusPerfecto = (st.gusPerfecto || 0) + 1; st.partidas = (st.partidas || 0) + 1; setTimeout(() => decirItem(J.p.U, J.p.id), 750); setTimeout(revisarMedallas, 1800); }
+  else if(J.vidas <= 0){ E().st.partidas = (E().st.partidas || 0) + 1; E().st.gusPerdidos = (E().st.gusPerdidos || 0) + 1; guardarEstado(true); setTimeout(revisarMedallas, 2500); setTimeout(() => decirItem(J.p.U, J.p.id), 1500); }
   pintarGusano();
 }
 
-/* ---- Guide Chewie: mapa 4×4; Turn left / Turn right / Go straight on hasta la tienda pedida ---- */
-const DIRS = [[-1, 0], [0, 1], [1, 0], [0, -1]];   // arriba, derecha, abajo, izquierda
+/* ---- Guide Chewie: mapa fijo en T. Chewie sale de abajo mirando arriba; se oye la ruta y se toca la tienda ---- */
+// Celdas 5×5: fila 1 = calle de lado a lado; columna 2 = calle desde abajo (salida) hasta el cruce.
+const G_CALLE = [5, 6, 7, 8, 9, 12, 17, 22];
+const G_HUECOS = {   // tienda → ruta (audios de u02) y camino de Chewie (celdas) hasta pararse delante
+  A:{ celda:16, ruta:['d_straight', 'on_left'], camino:[22, 17], mira:3 },
+  B:{ celda:18, ruta:['d_straight', 'on_right'], camino:[22, 17], mira:1 },
+  C:{ celda:0, ruta:['d_straight', 'd_left', 'on_right'], camino:[22, 17, 12, 7, 6, 5], mira:0 },
+  D:{ celda:10, ruta:['d_straight', 'd_left', 'on_left'], camino:[22, 17, 12, 7, 6, 5], mira:2 },
+  E:{ celda:4, ruta:['d_straight', 'd_right', 'on_left'], camino:[22, 17, 12, 7, 8, 9], mira:0 },
+  F:{ celda:14, ruta:['d_straight', 'd_right', 'on_right'], camino:[22, 17, 12, 7, 8, 9], mira:2 }
+};
 async function nuevaGuia(){
   if(!E().lec['u02.l5']){ toast('Se desbloquea con la lección «Turn left!» de la unidad 2 🧭'); return; }
   const U = await unidad('u02');
-  const tiendas = barajar(Object.keys(U.dic).filter(k => k.indexOf('sh_') === 0)).slice(0, 8);
-  const celdas = barajar(Array.from({ length:16 }, (_, i) => i));
-  const mapa = {}; tiendas.forEach((t, i) => mapa[celdas[i]] = t);
-  const libres = celdas.slice(8);
-  state.juego = { tipo:'guia', U, mapa, pos:libres[0], dir:0, meta:null, hechas:0, total:5, pasos:0, msg:'' };
-  nuevaMetaGuia(); pintarGuia(); setTimeout(decirMetaGuia, 300);
+  const tiendas = barajar(Object.keys(U.dic).filter(k => k.indexOf('sh_') === 0)), mapa = {};
+  Object.keys(G_HUECOS).forEach((h, i) => { mapa[G_HUECOS[h].celda] = { h, t:tiendas[i] }; });
+  state.juego = { tipo:'guia', U, mapa, orden:barajar(Object.keys(G_HUECOS)), i:0, bien:0, err:0, pos:22, mira:0, bloq:false };
+  pintarGuia(); setTimeout(decirRuta, 400);
 }
-function nuevaMetaGuia(){
-  const J = state.juego, [r, c] = [Math.floor(J.pos / 4), J.pos % 4];
-  const lejos = Object.keys(J.mapa).map(Number).filter(i => Math.abs(Math.floor(i / 4) - r) + Math.abs(i % 4 - c) >= 2);
-  J.meta = Number(barajar(lejos.length ? lejos : Object.keys(J.mapa).map(Number))[0]); J.pasos = 0;
-}
-function decirMetaGuia(){ const J = state.juego; decirItem(J.U, J.mapa[J.meta]); }
+function decirRuta(){ const J = state.juego; if(!J || J.tipo !== 'guia') return; const h = G_HUECOS[J.orden[J.i]]; cadenaAudio(h.ruta.map(id => () => decirItem(J.U, id))); }
 function pintarGuia(){
-  const J = state.juego, t = J.U.dic[J.mapa[J.meta]];
-  if(J.hechas >= J.total){
-    E().st.partidas = (E().st.partidas || 0) + 1; guardarEstado(true); setTimeout(revisarMedallas, 1500);
-    return abrirFull(`<div class="manda fin"><img src="${chewSrc('animando')}" alt="" style="width:140px"><h1>You did it!</h1><p class="muted">Chewie llegó a las ${J.total} tiendas</p>
+  const J = state.juego;
+  if(J.i >= J.orden.length){
+    const st = E().st; st.partidas = (st.partidas || 0) + 1; guardarEstado(true); setTimeout(revisarMedallas, 1500);
+    return abrirFull(`<div class="manda fin"><img src="${chewSrc('animando')}" alt="" style="width:140px"><h1>Great guide!</h1><p class="muted">${J.bien} de ${J.orden.length} a la primera</p>
       <button class="btn prim full" data-jg="otra">Play again ▶</button><button class="btn full" data-jg="volver" style="margin-top:10px">Back to games</button></div>`);
   }
-  const giro = ['▲', '▶', '▼', '◀'][J.dir];
+  const h = G_HUECOS[J.orden[J.i]];
   let celdas = '';
-  for(let i = 0; i < 16; i++){
-    const tid = J.mapa[i], d = tid ? J.U.dic[tid] : null;
-    celdas += `<div class="gcelda ${i === J.meta ? 'meta' : ''}">${d ? ico(d.img, 'im') : '<span class="arbol">🌳</span>'}${i === J.pos ? `<div class="gchewie"><img src="${chewSrc('alegre')}" alt="" style="transform:scaleX(${J.dir === 3 ? -1 : 1})"><b>${giro}</b></div>` : ''}</div>`;
+  for(let i = 0; i < 25; i++){
+    const m = J.mapa[i], calle = G_CALLE.indexOf(i) >= 0;
+    celdas += m ? `<button class="gcelda tienda" data-jg="gt" data-c="${i}">${ico(J.U.dic[m.t].img, 'im')}</button>`
+      : `<div class="gcelda ${calle ? 'calle' : 'cesped'} ${i === 22 ? 'salida' : ''}">${!calle && [1, 3, 11, 13, 15, 19].indexOf(i) >= 0 ? '<span class="arbol">🌳</span>' : ''}</div>`;
   }
+  const fila = Math.floor(J.pos / 5), col = J.pos % 5;
   abrirFull(`<div class="manda guia">
-    <div class="les-top"><button class="x" data-jg="volver">${ic('cerrar')}</button><div class="barra"><i style="width:${100 * J.hechas / J.total}%"></i></div><div class="pp">${PIPA} ${J.hechas}</div></div>
-    <button class="card meta-guia" data-jg="oirmeta">${ico(t.img, 'im')}<div><b>Go to ${esc(t.en)}!</b><small>${esc(t.es)} · ${J.msg || 'Chewie mira hacia ' + giro}</small></div></button>
-    <div class="gmapa">${celdas}</div>
-    <div class="gbotones"><button class="btn" data-jg="gl">⬅️ Turn left</button><button class="btn prim" data-jg="gs">⬆️ Go straight on</button><button class="btn" data-jg="gr">Turn right ➡️</button></div></div>`);
+    <div class="les-top"><button class="x" data-jg="volver">${ic('cerrar')}</button><div class="barra"><i style="width:${100 * J.i / J.orden.length}%"></i></div><div class="pp">${PIPA} ${J.bien}</div></div>
+    <button class="card meta-guia" data-jg="oirruta"><span class="alt"><img src="img/ui/altavoz_color.webp" alt=""></span><div><b>${h.ruta.map(id => conGlosa(J.U.dic[id].en)).join(' ')}</b><small>Escucha la ruta y toca la tienda · Chewie sale de abajo</small></div></button>
+    <div class="gmapa">${celdas}<div class="gchewie" style="left:${col * 20 + 10}%;top:${fila * 20 + 10}%"><img src="${chewSrc('alegre')}" alt=""><b>${['▲', '▶', '▼', '◀'][J.mira]}</b></div></div></div>`);
+}
+function andarGuia(camino, mira, fin){
+  const J = state.juego; let k = 0;
+  const paso = () => {
+    if(state.juego !== J) return;
+    if(k < camino.length){
+      const prev = J.pos; J.pos = camino[k++];
+      if(J.pos !== prev) J.mira = J.pos === prev - 5 ? 0 : J.pos === prev + 1 ? 1 : J.pos === prev + 5 ? 2 : 3;
+      const g = $('.gchewie'); if(g){ g.style.left = (J.pos % 5 * 20 + 10) + '%'; g.style.top = (Math.floor(J.pos / 5) * 20 + 10) + '%'; $('b', g).textContent = ['▲', '▶', '▼', '◀'][J.mira]; }
+      return setTimeout(paso, 380);
+    }
+    J.mira = mira; const g = $('.gchewie b'); if(g) g.textContent = ['▲', '▶', '▼', '◀'][J.mira];
+    setTimeout(fin, 700);
+  };
+  paso();
 }
 function clicGuia(a){
-  const J = state.juego; if(!J || J.hechas >= J.total) return;
-  const acc = a.dataset.jg; J.msg = '';
-  if(acc === 'oirmeta') return decirMetaGuia();
-  if(acc === 'gl'){ J.dir = (J.dir + 3) % 4; decirItem(J.U, 'd_left'); }
-  else if(acc === 'gr'){ J.dir = (J.dir + 1) % 4; decirItem(J.U, 'd_right'); }
-  else if(acc === 'gs'){
-    const r = Math.floor(J.pos / 4) + DIRS[J.dir][0], c = J.pos % 4 + DIRS[J.dir][1];
-    if(r < 0 || r > 3 || c < 0 || c > 3){ J.msg = '¡Ahí no hay calle! Gira 🙃'; decirUI('oops'); return pintarGuia(); }
-    J.pos = r * 4 + c; J.pasos++; decirItem(J.U, 'd_straight');
-    if(J.pos === J.meta){
-      J.hechas++; premioJuego(1); setTimeout(() => decirUI('great'), 700);
-      if(J.hechas < J.total){ nuevaMetaGuia(); setTimeout(() => { pintarGuia(); decirMetaGuia(); }, 1600); }
-      J.msg = '¡Llegaste!'; return pintarGuia();
-    }
-    if(J.mapa[J.pos]) J.msg = 'This is ' + J.U.dic[J.mapa[J.pos]].en + '…';
-  } else return;
-  pintarGuia();
+  const J = state.juego; if(!J || J.i >= J.orden.length) return;
+  if(a.dataset.jg === 'oirruta') return decirRuta();
+  if(a.dataset.jg !== 'gt' || J.bloq) return;
+  const h = G_HUECOS[J.orden[J.i]], m = J.mapa[+a.dataset.c];
+  if(m.h !== J.orden[J.i]){
+    J.err++; a.classList.add('mal'); setTimeout(() => a.classList.remove('mal'), 500); decirUI('oops');
+    if(J.err < 2) return setTimeout(decirRuta, 900);
+  } else { a.classList.add('bien'); decirUI('great'); if(!J.err){ J.bien++; premioJuego(1); const st = E().st; st.rutas = (st.rutas || 0) + 1; } }
+  J.bloq = true; const ok = $(`.gcelda[data-c="${h.celda}"]`); if(ok) ok.classList.add('bien');
+  andarGuia(h.camino, h.mira, () => {
+    decirItem(J.U, J.mapa[h.celda].t);
+    setTimeout(() => { if(state.juego !== J) return; J.i++; J.err = 0; J.bloq = false; J.pos = 22; J.mira = 0; pintarGuia(); if(J.i < J.orden.length) setTimeout(decirRuta, 300); }, 1400);
+  });
+}
+
+/* ---- Shopping list: Chewie dice lo que necesita y se mete en la cesta (unidad 2) ---- */
+async function nuevaCompra(){
+  if(!E().lec['u02.l4']){ toast('Se desbloquea con la lección «Let\'s make a cake» de la unidad 2 🧺'); return; }
+  const U = await unidad('u02');
+  const pool = Object.keys(U.dic).filter(k => (/^(b|i)_/.test(k) && k !== 'i_need') || k === 'cake');
+  state.juego = { tipo:'compra', U, pool, largos:[2, 2, 3, 3, 4], r:0, bien:0 };
+  rondaCompra();
+}
+function rondaCompra(){
+  const J = state.juego, n = J.largos[J.r], todos = barajar(J.pool);
+  J.lista = todos.slice(0, n); J.fichas = barajar(todos.slice(0, Math.min(8, todos.length))); J.cesta = []; J.err = 0;
+  pintarCompra(); setTimeout(decirLista, 400);
+}
+function decirLista(){ const J = state.juego; if(!J || J.tipo !== 'compra') return; cadenaAudio([() => decirItem(J.U, 'i_need')].concat(J.lista.map(id => () => decirItem(J.U, id)))); }
+function pintarCompra(){
+  const J = state.juego;
+  if(J.r >= J.largos.length){
+    const st = E().st; st.partidas = (st.partidas || 0) + 1; guardarEstado(true); setTimeout(revisarMedallas, 1500);
+    return abrirFull(`<div class="manda fin"><img src="${chewSrc('animando')}" alt="" style="width:140px"><h1>Thank you!</h1><p class="muted">${J.bien} de ${J.largos.length} listas sin fallos</p>
+      <button class="btn prim full" data-jg="otra">Play again ▶</button><button class="btn full" data-jg="volver" style="margin-top:10px">Back to games</button></div>`);
+  }
+  const huecos = J.lista.map((id, k) => J.cesta[k] ? ico(J.U.dic[J.cesta[k]].img, 'im') : '<span class="hueco">?</span>').join('');
+  abrirFull(`<div class="manda compra">
+    <div class="les-top"><button class="x" data-jg="volver">${ic('cerrar')}</button><div class="barra"><i style="width:${100 * J.r / J.largos.length}%"></i></div><div class="pp">${PIPA} ${J.bien}</div></div>
+    <div class="chew peq"><img src="${chewSrc('pensativo')}" alt=""><button class="bocadillo" data-jg="oirlista"><span class="alt"><img src="img/ui/altavoz_color.webp" alt=""></span><b>${conGlosa(J.U.dic.i_need.en)}</b><small>Escucha y mete en la cesta lo que necesita</small></button></div>
+    <div class="cesta card"><img class="cesta-ic" src="img/ui/mochila.png" alt="">${huecos}</div>
+    <div class="manda-grid">${J.fichas.map((id, k) => `<button class="card op ${J.cesta.indexOf(id) >= 0 ? 'usada' : ''}" data-jg="cf" data-k="${k}">${ico(J.U.dic[id].img, 'im')}</button>`).join('')}</div></div>`);
+}
+function clicCompra(a){
+  const J = state.juego; if(!J || J.r >= J.largos.length) return;
+  if(a.dataset.jg === 'oirlista') return decirLista();
+  if(a.dataset.jg !== 'cf' || J.listo) return;
+  const id = J.fichas[+a.dataset.k]; if(J.cesta.indexOf(id) >= 0) return;
+  decirItem(J.U, id);
+  if(J.lista.indexOf(id) < 0){ J.err++; a.classList.add('mal'); setTimeout(() => { a.classList.remove('mal'); decirUI('oops'); }, 700); return; }
+  J.cesta.push(id); pintarCompra();
+  if(J.cesta.length === J.lista.length){
+    J.listo = true; const st = E().st;
+    if(!J.err){ J.bien++; st.listas = (st.listas || 0) + 1; }
+    premioJuego(J.err ? 1 : 2); setTimeout(() => decirUI('thanks'), 900);
+    setTimeout(() => { if(state.juego !== J) return; J.r++; J.listo = false; if(J.r < J.largos.length) rondaCompra(); else pintarCompra(); }, 2400);
+  }
+}
+
+/* Audios encadenados: cada paso espera a que acabe el anterior (o 2,6 s si suena la voz del navegador) */
+function cadenaAudio(pasos, pausa){
+  const tok = cadenaAudio.tok = {}; let i = 0;
+  const sig = () => {
+    if(cadenaAudio.tok !== tok || i >= pasos.length) return;
+    pasos[i++]();
+    let hecho = false;
+    const fin = () => { if(hecho) return; hecho = true; repro.removeEventListener('ended', fin); setTimeout(sig, pausa || 250); };
+    repro.addEventListener('ended', fin); setTimeout(fin, 2600);
+  };
+  sig();
 }
 
 /* ============================================================
@@ -1641,7 +1753,22 @@ const MEDALLAS = [
   { id:'word_detective', en:'Word Detective', es:'Encuentra 30 palabras en sopas', meta:30, v:(st) => st.sopaPal || 0 },
   { id:'crossword_champ', en:'Crossword Champ', es:'Completa 5 crucigramas', meta:5, v:(st) => st.crucis || 0 },
   { id:'spelling_bee', en:'Spelling Bee', es:'Deletrea 50 palabras', meta:50, v:(st) => st.deletreadas || 0 },
-  { id:'game_lover', en:'Game Lover', es:'Juega 15 partidas', meta:15, v:(st) => st.partidas || 0 }
+  { id:'game_lover', en:'Game Lover', es:'Juega 15 partidas', meta:15, v:(st) => st.partidas || 0 },
+  { id:'welcome_back', en:'Welcome Back!', es:'Vuelve después de una semana sin jugar', meta:1, v:(st) => st.vuelta || 0 },
+  { id:'flawless', en:'Flawless', es:'3 lecciones seguidas sin ningún fallo', meta:3, v:(st) => st.sinFalloMax || 0 },
+  { id:'dizzy', en:'Dizzy Chewie', es:'Toca a Chewie 30 veces en su casa', meta:30, v:(st) => st.mimos || 0 },
+  { id:'chatterbox', en:'Chatterbox', es:'Escucha a Chewie 100 veces', meta:100, v:(st) => st.oidos || 0 },
+  { id:'lunch_time', en:'Lunch Time', es:'Haz una lección a la hora de comer', meta:1, v:(st) => st.comida || 0 },
+  { id:'slowpoke', en:'Slowpoke', es:'Tómate más de 15 min en una lección', meta:1, v:(st) => st.lentas || 0 },
+  { id:'pop_star', en:'Pop Star', es:'Grábate 50 veces', meta:50, v:(st) => st.grabaciones || 0 },
+  { id:'worm_saver', en:'Worm Saver', es:'Salva al gusanito sin perder ni un trozo', meta:1, v:(st) => st.gusPerfecto || 0 },
+  { id:'worm_muncher', en:'Worm Muncher', es:'Chewie se come 5 gusanitos (¡ñam!)', meta:5, v:(st) => st.gusPerdidos || 0 },
+  { id:'seed_hoarder', en:'Seed Hoarder', es:'Junta 300 pipas sin gastarlas', meta:300, v:(st, e) => e.pipas || 0 },
+  { id:'big_spender', en:'Big Spender', es:'Gasta 1000 pipas en la tienda', meta:1000, v:(st) => st.gastadas || 0 },
+  { id:'fashion_victim', en:'Fashion Victim', es:'Cambia de ropa a Chewie 20 veces', meta:20, v:(st) => st.cambiosRopa || 0 },
+  { id:'new_year', en:'Happy New Year', es:'Haz una lección el 1 de enero', meta:1, v:(st) => st.anioNuevo || 0 },
+  { id:'perfect_shopper', en:'Perfect Shopper', es:'5 listas de la compra sin fallos', meta:5, v:(st) => st.listas || 0 },
+  { id:'town_guide', en:'Town Guide', es:'Encuentra 10 tiendas a la primera', meta:10, v:(st) => st.rutas || 0 }
 ];
 function revisarMedallas(){
   if(state.screen === 'les' || $('.velo')) return;   // nunca encima de una lección u otro aviso; se revisa al volver al mapa

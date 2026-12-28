@@ -33,7 +33,8 @@ UI = {
  'found':  ("You found it!", '¡La encontraste!'),
  'allfound': ("Wow! You found them all!", '¡Hala! ¡Las encontraste todas!'),
 }
-for _c in 'abcdefghijklmnopqrstuvwxyz': UI['l_' + _c] = (_c.upper(), _c.upper())   # letras deletreadas (gusanito)
+LETRAS = dict(zip('abcdefghijklmnopqrstuvwxyz', ['ay', 'bee', 'see', 'dee', 'ee', 'eff', 'gee', 'aitch', 'eye', 'jay', 'kay', 'el', 'em', 'en', 'oh', 'pee', 'cue', 'ar', 'ess', 'tee', 'you', 'vee', 'double you', 'ex', 'why', 'zed']))
+for _c, _f in LETRAS.items(): UI['l_' + _c] = (_f, _c.upper())   # letras deletreadas (gusanito): escritas como se dicen, si no la voz dice «capital A»
 # id, en, es, emoji, precio (0 = tesoro), tipo (obj|ropa), ancho (% jaula), x, y (pie, %), categoría, cuelga (de los barrotes)
 CASA = [
  # Home

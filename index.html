@@ -406,7 +406,7 @@ body.cargando::before{content:'';position:fixed;top:0;left:0;height:3px;width:40
    Chewie&Us — app de inglés para Gina y sus compis
    Al subir versión: APP_VERSION aquí y CACHE en sw.js a la vez.
    ============================================================ */
-const APP_VERSION = '0.5.6';
+const APP_VERSION = '0.5.7';
 /* URL /exec del Apps Script (Implementar › Aplicación web). Vacía = solo funciona en el móvil. */
 const BACKEND_URL = 'https://script.google.com/macros/s/AKfycbxEFRbAeptFOth3ENSU6jZAkj0JgFLdZqyvgflRMfXxIwet06aYr7TB_eAm4kT1riYf/exec';
 
@@ -1550,7 +1550,7 @@ function pintarGusano(){
 function clicGusano(a){
   const J = state.juego; if(a.dataset.jg !== 't' || J.vidas <= 0) return;
   const ch = a.dataset.ch; if(J.dichas.has(ch)) return;
-  J.dichas.add(ch); hablar('ui/l_' + ch, ch.toUpperCase(), 'nativa');
+  J.dichas.add(ch); hablar('ui/l_' + ch, UI('l_' + ch).en, 'nativa');
   if(J.p.w.indexOf(ch) < 0){ J.vidas--; J.mordisco = true; setTimeout(() => decirUI('oops'), 750); }
   const gana = [...J.p.w].every(c => J.dichas.has(c));
   if(gana){ premioJuego(2); const st = E().st; st.deletreadas = (st.deletreadas || 0) + 1; st.partidas = (st.partidas || 0) + 1; setTimeout(() => decirItem(J.p.U, J.p.id), 750); setTimeout(revisarMedallas, 1800); }

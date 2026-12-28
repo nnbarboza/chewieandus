@@ -424,7 +424,7 @@ body.cargando::before{content:'';position:fixed;top:0;left:0;height:3px;width:40
    Chewie&Us — app de inglés para Gina y sus compis
    Al subir versión: APP_VERSION aquí y CACHE en sw.js a la vez.
    ============================================================ */
-const APP_VERSION = '0.6.0';
+const APP_VERSION = '0.6.1';
 /* URL /exec del Apps Script (Implementar › Aplicación web). Vacía = solo funciona en el móvil. */
 const BACKEND_URL = 'https://script.google.com/macros/s/AKfycbxEFRbAeptFOth3ENSU6jZAkj0JgFLdZqyvgflRMfXxIwet06aYr7TB_eAm4kT1riYf/exec';
 
@@ -1206,7 +1206,7 @@ function prodHTML(c, mio, puesto){
     ${ico(c.img, 'im')}<div class="en">${esc(c.en)}</div><div class="pr">${accion}</div></button>`;
 }
 function barraObjeto(){
-  const id = state.selObj; if(!id) return `<div class="card barra-obj"><div class="nombre">Toca algo de la jaula<small>para moverlo delante, atrás o guardarlo</small></div></div>`;
+  const id = state.selObj; if(!id) return `<div class="card barra-obj"><div class="nombre">Toca algo<small>para moverlo delante, atrás o guardarlo</small></div></div>`;
   const c = id === 'chewie' ? { en:'Chewie', es:'¡Soy yo!' } : objDe(id);
   return `<div class="card barra-obj"><button class="nombre" data-b="oir">${esc(c.en)}<small>${esc(c.es)}</small></button>
     <button class="btn" data-b="front">Front<small>delante</small></button><button class="btn" data-b="back">Back<small>atrás</small></button>

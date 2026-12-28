@@ -625,6 +625,101 @@
 "voz": "nativa"
 },
 {
+"file": "casa/chewie_house.mp3",
+"text": "Chewie's house",
+"voz": "nativa"
+},
+{
+"file": "casa/cosy_bed.mp3",
+"text": "a cosy bed",
+"voz": "nativa"
+},
+{
+"file": "casa/sofa.mp3",
+"text": "a sofa",
+"voz": "nativa"
+},
+{
+"file": "casa/armchair.mp3",
+"text": "an armchair",
+"voz": "nativa"
+},
+{
+"file": "casa/big_rug.mp3",
+"text": "a big rug",
+"voz": "nativa"
+},
+{
+"file": "casa/floor_lamp.mp3",
+"text": "a lamp",
+"voz": "nativa"
+},
+{
+"file": "casa/tall_bookcase.mp3",
+"text": "a bookcase",
+"voz": "nativa"
+},
+{
+"file": "casa/fireplace.mp3",
+"text": "a fireplace",
+"voz": "nativa"
+},
+{
+"file": "casa/kitchen_table.mp3",
+"text": "a table",
+"voz": "nativa"
+},
+{
+"file": "casa/chair.mp3",
+"text": "a chair",
+"voz": "nativa"
+},
+{
+"file": "casa/fridge.mp3",
+"text": "a fridge",
+"voz": "nativa"
+},
+{
+"file": "casa/cooker.mp3",
+"text": "a cooker",
+"voz": "nativa"
+},
+{
+"file": "casa/bathtub.mp3",
+"text": "a bath",
+"voz": "nativa"
+},
+{
+"file": "casa/wardrobe.mp3",
+"text": "a wardrobe",
+"voz": "nativa"
+},
+{
+"file": "casa/desk.mp3",
+"text": "a desk",
+"voz": "nativa"
+},
+{
+"file": "casa/wall_clock.mp3",
+"text": "a clock",
+"voz": "nativa"
+},
+{
+"file": "casa/window.mp3",
+"text": "a window",
+"voz": "nativa"
+},
+{
+"file": "casa/tv.mp3",
+"text": "a TV",
+"voz": "nativa"
+},
+{
+"file": "casa/seed_jar.mp3",
+"text": "a jar of seeds",
+"voz": "nativa"
+},
+{
 "file": "u01/hello.mp3",
 "text": "Hello!",
 "voz": "nativa"

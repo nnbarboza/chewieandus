@@ -1,147 +1,97 @@
 [
 {
-"file": "ui/l_a.mp3",
-"text": "ay",
-"voz": "chewie"
-},
-{
-"file": "ui/l_b.mp3",
-"text": "bee",
-"voz": "chewie"
-},
-{
-"file": "ui/l_c.mp3",
-"text": "see",
-"voz": "chewie"
-},
-{
-"file": "ui/l_d.mp3",
-"text": "dee",
-"voz": "chewie"
-},
-{
-"file": "ui/l_e.mp3",
-"text": "ee",
-"voz": "chewie"
-},
-{
-"file": "ui/l_f.mp3",
-"text": "eff",
-"voz": "chewie"
-},
-{
-"file": "ui/l_g.mp3",
-"text": "gee",
-"voz": "chewie"
-},
-{
-"file": "ui/l_h.mp3",
-"text": "aitch",
-"voz": "chewie"
-},
-{
-"file": "ui/l_i.mp3",
-"text": "eye",
-"voz": "chewie"
-},
-{
-"file": "ui/l_j.mp3",
-"text": "jay",
-"voz": "chewie"
-},
-{
-"file": "ui/l_k.mp3",
-"text": "kay",
-"voz": "chewie"
-},
-{
-"file": "ui/l_l.mp3",
-"text": "el",
-"voz": "chewie"
-},
-{
-"file": "ui/l_m.mp3",
-"text": "em",
-"voz": "chewie"
-},
-{
-"file": "ui/l_n.mp3",
-"text": "en",
-"voz": "chewie"
-},
-{
-"file": "ui/l_o.mp3",
-"text": "oh",
-"voz": "chewie"
-},
-{
-"file": "ui/l_p.mp3",
-"text": "pee",
-"voz": "chewie"
-},
-{
-"file": "ui/l_q.mp3",
-"text": "cue",
-"voz": "chewie"
-},
-{
-"file": "ui/l_r.mp3",
-"text": "ar",
-"voz": "chewie"
-},
-{
-"file": "ui/l_s.mp3",
-"text": "ess",
-"voz": "chewie"
-},
-{
-"file": "ui/l_t.mp3",
-"text": "tee",
-"voz": "chewie"
-},
-{
-"file": "ui/l_u.mp3",
-"text": "you",
-"voz": "chewie"
-},
-{
-"file": "ui/l_v.mp3",
-"text": "vee",
-"voz": "chewie"
-},
-{
-"file": "ui/l_w.mp3",
-"text": "double you",
-"voz": "chewie"
-},
-{
-"file": "ui/l_x.mp3",
-"text": "ex",
-"voz": "chewie"
-},
-{
-"file": "ui/l_y.mp3",
-"text": "why",
-"voz": "chewie"
-},
-{
-"file": "ui/l_z.mp3",
-"text": "zed",
-"voz": "chewie"
-},
-{
-"file": "u02/on_left.mp3",
-"text": "It's on your left.",
+"file": "casa/chewie_house.mp3",
+"text": "Chewie's house",
 "voz": "nativa"
 },
 {
-"file": "u02/on_right.mp3",
-"text": "It's on your right.",
+"file": "casa/cosy_bed.mp3",
+"text": "a cosy bed",
 "voz": "nativa"
 },
 {
-"file": "u02/i_need.mp3",
-"text": "Can you help me? I need…",
-"voz": "chewie"
+"file": "casa/sofa.mp3",
+"text": "a sofa",
+"voz": "nativa"
+},
+{
+"file": "casa/armchair.mp3",
+"text": "an armchair",
+"voz": "nativa"
+},
+{
+"file": "casa/big_rug.mp3",
+"text": "a big rug",
+"voz": "nativa"
+},
+{
+"file": "casa/floor_lamp.mp3",
+"text": "a lamp",
+"voz": "nativa"
+},
+{
+"file": "casa/tall_bookcase.mp3",
+"text": "a bookcase",
+"voz": "nativa"
+},
+{
+"file": "casa/fireplace.mp3",
+"text": "a fireplace",
+"voz": "nativa"
+},
+{
+"file": "casa/kitchen_table.mp3",
+"text": "a table",
+"voz": "nativa"
+},
+{
+"file": "casa/chair.mp3",
+"text": "a chair",
+"voz": "nativa"
+},
+{
+"file": "casa/fridge.mp3",
+"text": "a fridge",
+"voz": "nativa"
+},
+{
+"file": "casa/cooker.mp3",
+"text": "a cooker",
+"voz": "nativa"
+},
+{
+"file": "casa/bathtub.mp3",
+"text": "a bath",
+"voz": "nativa"
+},
+{
+"file": "casa/wardrobe.mp3",
+"text": "a wardrobe",
+"voz": "nativa"
+},
+{
+"file": "casa/desk.mp3",
+"text": "a desk",
+"voz": "nativa"
+},
+{
+"file": "casa/wall_clock.mp3",
+"text": "a clock",
+"voz": "nativa"
+},
+{
+"file": "casa/window.mp3",
+"text": "a window",
+"voz": "nativa"
+},
+{
+"file": "casa/tv.mp3",
+"text": "a TV",
+"voz": "nativa"
+},
+{
+"file": "casa/seed_jar.mp3",
+"text": "a jar of seeds",
+"voz": "nativa"
 }
 ]
